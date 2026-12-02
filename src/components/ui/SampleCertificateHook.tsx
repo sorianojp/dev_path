@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Award, CheckCircle2, ExternalLink, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Award, ShieldCheck } from 'lucide-react';
 
 const SAMPLE_TRACKS = [
   { title: 'Next.js & Full-Stack Web', accent: '#2563eb', code: 'DP-NEXT-9K4M2P' },
@@ -18,69 +18,50 @@ export default function SampleCertificateHook() {
   return (
     <section className="mx-auto max-w-[82rem] px-5 py-6 sm:px-6 lg:px-8" aria-labelledby="cert-hook-heading">
       <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-[var(--bg-elevated)] p-7 sm:p-10 lg:grid-cols-12">
-        {/* Left: Hook Copy & Credibility */}
+        {/* Left: Minimalist Hook Copy */}
         <div className="lg:col-span-5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-soft)] px-3 py-1 text-xs font-bold text-[var(--success)]">
             <Award className="h-3.5 w-3.5" />
-            <span>Earned, Not Bought · 100% Free</span>
+            <span>Free · Verifiable</span>
           </span>
 
           <h2
             id="cert-hook-heading"
             className="mt-4 text-2xl font-extrabold tracking-tight text-[var(--text)] sm:text-3xl"
           >
-            Earn a Verifiable Certificate You Can Put on LinkedIn
+            Earn a Certificate You Can Verify on LinkedIn
           </h2>
 
           <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-            Every DevPath certificate is earned by completing 100% of a track&apos;s lessons and passing a timed, randomized 15-question final exam with 80% or higher.
+            Complete any track and pass the timed exam (80%+) to unlock a public verification ID and one-click LinkedIn badge.
           </p>
 
-          <ul className="mt-5 space-y-2.5 text-sm text-[var(--text)]">
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--success)]" />
-              <span>Unique public verification ID at <code>/verify</code></span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--success)]" />
-              <span>One-click <strong>Add to LinkedIn</strong> &amp; PNG / SVG / PDF export</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--success)]" />
-              <span>Printable Official Transcript for OJT &amp; job applications</span>
-            </li>
-          </ul>
-
           {/* Interactive Name Preview Input */}
-          <div className="mt-6">
-            <label htmlFor="cert-preview-name" className="block text-xs font-bold uppercase tracking-wider text-[var(--text-subtle)]">
-              Preview your name on a certificate
-            </label>
-            <input
-              id="cert-preview-name"
-              type="text"
-              maxLength={36}
-              value={previewName}
-              onChange={(e) => setPreviewName(e.target.value)}
-              placeholder="Type your name (e.g. Juan Dela Cruz)"
-              className="mt-1.5 min-h-11 w-full rounded-2xl bg-[var(--bg-muted)] px-4 py-2.5 text-sm text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--accent)]"
-            />
-          </div>
+          <input
+            id="cert-preview-name"
+            aria-label="Preview your name on a certificate"
+            type="text"
+            maxLength={36}
+            value={previewName}
+            onChange={(e) => setPreviewName(e.target.value)}
+            placeholder="Type your name to preview..."
+            className="mt-5 min-h-11 w-full rounded-2xl bg-[var(--bg-muted)] px-4 py-2.5 text-sm text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--accent)]"
+          />
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <a
               href="/courses"
-              className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[var(--accent-strong)]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[var(--accent-strong)]"
             >
               <span>Start Earning Yours</span>
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="/verify"
-              className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[var(--bg-muted)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:text-[var(--accent)]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-muted)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] transition hover:text-[var(--accent)]"
             >
               <ShieldCheck className="h-4 w-4 text-[var(--success)]" />
-              <span>Verify an ID</span>
+              <span>Verify ID</span>
             </a>
           </div>
         </div>
@@ -180,9 +161,8 @@ export default function SampleCertificateHook() {
                 </button>
               ))}
             </div>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-subtle)]">
-              <ExternalLink className="h-3 w-3" />
-              <span>25 tracks with free certificates</span>
+            <span className="text-xs font-medium text-[var(--text-subtle)]">
+              25 tracks · PNG / SVG / PDF
             </span>
           </div>
         </div>

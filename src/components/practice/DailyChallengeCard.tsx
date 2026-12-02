@@ -46,8 +46,8 @@ export default function DailyChallengeCard() {
             )}
           </div>
 
-          <h2 className="mt-3 text-xl font-extrabold text-[var(--text)]">{challenge.title}</h2>
-          <p className="mt-1 max-w-2xl text-sm text-[var(--text-muted)]">{challenge.prompt}</p>
+          <h2 className="mt-2.5 text-lg font-extrabold text-[var(--text)]">{challenge.title}</h2>
+          <p className="mt-1 line-clamp-1 max-w-2xl text-sm text-[var(--text-muted)]">{challenge.prompt}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
