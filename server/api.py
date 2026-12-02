@@ -199,6 +199,35 @@ def get_admin_stats() -> dict:
                 "SELECT id, kind, message, page_path, contact, created_at FROM feedback ORDER BY id DESC LIMIT 20"
             ).fetchall()
         ]
+        accounts = []
+        for r in conn.execute(
+            "SELECT id, name, email, handle, is_public, progress_json, updated_at FROM users ORDER BY id DESC LIMIT 100"
+        ).fetchall():
+            try:
+                prog = json.loads(r[5] or "{}")
+            except Exception:
+                prog = {}
+            exams = prog.get("exams") or {}
+            certs = sum(
+                1
+                for rec in exams.values()
+                if isinstance(rec, dict) and rec.get("passed") and rec.get("certificateId")
+            )
+            accounts.append(
+                {
+                    "id": r[0],
+                    "name": r[1],
+                    "email": r[2],
+                    "handle": r[3] or "",
+                    "isPublic": bool(r[4]),
+                    "completedLessons": len(prog.get("completed") or {}),
+                    "solvedChallenges": len(prog.get("solvedChallenges") or {}),
+                    "totalCertificates": certs,
+                    "updatedAt": datetime.fromtimestamp(int(r[6] or 0), timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+                    if r[6]
+                    else "",
+                }
+            )
 
     return {
         "totals": {
@@ -215,6 +244,7 @@ def get_admin_stats() -> dict:
         "runnerBreakdown": runner_breakdown,
         "recentCertificates": recent_certs,
         "recentFeedback": recent_feedback,
+        "accounts": accounts,
     }
 
 

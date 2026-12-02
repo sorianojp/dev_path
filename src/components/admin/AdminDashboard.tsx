@@ -41,6 +41,17 @@ interface AdminStats {
     contact: string;
     createdAt: string;
   }>;
+  accounts?: Array<{
+    id: number;
+    name: string;
+    email: string;
+    handle: string;
+    isPublic: boolean;
+    completedLessons: number;
+    solvedChallenges: number;
+    totalCertificates: number;
+    updatedAt: string;
+  }>;
 }
 
 const ADMIN_SESSION_KEY = 'devpath_admin_key_v1';
@@ -49,6 +60,7 @@ export default function AdminDashboard() {
   const [adminKey, setAdminKey] = useState('');
   const [inputKey, setInputKey] = useState('');
   const [stats, setStats] = useState<AdminStats | null>(null);
+  const [accountQuery, setAccountQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -283,6 +295,87 @@ export default function AdminDashboard() {
             </ul>
           )}
         </div>
+      </div>
+
+      {/* Registered Learner Accounts */}
+      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-base font-extrabold text-[var(--text)]">
+            Registered Accounts ({stats.accounts?.length ?? 0})
+          </h2>
+          <input
+            type="text"
+            value={accountQuery}
+            onChange={(e) => setAccountQuery(e.target.value)}
+            placeholder="Search name, email, or handle..."
+            className="min-h-10 w-full max-w-xs rounded-2xl bg-[var(--bg-muted)] px-4 py-2 text-xs text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--accent)]"
+          />
+        </div>
+        {!stats.accounts || stats.accounts.length === 0 ? (
+          <p className="mt-4 text-sm text-[var(--text-muted)]">No registered Cloud Sync accounts yet.</p>
+        ) : (
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="text-xs uppercase text-[var(--text-subtle)]">
+                <tr>
+                  <th className="pb-3 pr-4">Name</th>
+                  <th className="pb-3 pr-4">Email</th>
+                  <th className="pb-3 pr-4">Handle / Visibility</th>
+                  <th className="pb-3 pr-4">Lessons</th>
+                  <th className="pb-3 pr-4">Challenges</th>
+                  <th className="pb-3 pr-4">Certs</th>
+                  <th className="pb-3">Last Active</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)]">
+                {stats.accounts
+                  .filter((a) => {
+                    const q = accountQuery.trim().toLowerCase();
+                    if (!q) return true;
+                    return (
+                      a.name.toLowerCase().includes(q) ||
+                      a.email.toLowerCase().includes(q) ||
+                      a.handle.toLowerCase().includes(q)
+                    );
+                  })
+                  .map((a) => (
+                    <tr key={a.id}>
+                      <td className="py-3 pr-4 font-semibold text-[var(--text)]">{a.name}</td>
+                      <td className="py-3 pr-4 font-mono text-xs text-[var(--text-muted)]">{a.email}</td>
+                      <td className="py-3 pr-4 text-xs">
+                        {a.handle ? (
+                          a.isPublic ? (
+                            <a
+                              href={`/profile?u=${encodeURIComponent(a.handle)}`}
+                              className="inline-flex items-center gap-1 rounded-full bg-[var(--success-soft)] px-2.5 py-0.5 font-mono font-bold text-[var(--success)] hover:underline"
+                            >
+                              @{a.handle} (Public)
+                            </a>
+                          ) : (
+                            <span className="rounded-full bg-[var(--bg-muted)] px-2.5 py-0.5 font-mono text-[var(--text-muted)]">
+                              @{a.handle} (Private)
+                            </span>
+                          )
+                        ) : (
+                          <span className="text-[var(--text-subtle)]">Private</span>
+                        )}
+                      </td>
+                      <td className="py-3 pr-4 font-mono text-xs font-bold text-[var(--text)]">
+                        {a.completedLessons}
+                      </td>
+                      <td className="py-3 pr-4 font-mono text-xs font-bold text-[var(--accent)]">
+                        {a.solvedChallenges}
+                      </td>
+                      <td className="py-3 pr-4 font-mono text-xs font-bold text-[var(--success)]">
+                        {a.totalCertificates}
+                      </td>
+                      <td className="py-3 font-mono text-xs text-[var(--text-subtle)]">{a.updatedAt}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       {/* Recent Feedback & Track Requests */}
