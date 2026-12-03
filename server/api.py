@@ -30,6 +30,18 @@ PORT = int(os.environ.get("SKILLFORGE_PORT", "8787"))
 DB_PATH = os.environ.get("SKILLFORGE_DB", "/var/lib/skillforge/skillforge.db")
 ADMIN_KEY = os.environ.get("DEVPATH_ADMIN_KEY", "")
 WANDBOX_URL = "https://wandbox.org/api/compile.json"
+TZ_UTC8 = timezone(timedelta(hours=8))
+
+
+def format_utc8_str(ts_str: str) -> str:
+    """Convert legacy 'YYYY-MM-DD HH:MM UTC' strings to UTC+8 on read."""
+    if ts_str and ts_str.endswith(" UTC"):
+        try:
+            dt = datetime.strptime(ts_str, "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+            return dt.astimezone(TZ_UTC8).strftime("%Y-%m-%d %H:%M UTC+8")
+        except Exception:
+            return ts_str
+    return ts_str
 
 COMPILERS = {
     "c": {"compiler": "gcc-13.2.0-c", "options": "warning,c11"},
@@ -113,7 +125,7 @@ def init_db() -> None:
 
 
 def log_event(event_type: str, path: str, course_slug: str = "", meta: str = "") -> None:
-    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    day = datetime.now(TZ_UTC8).strftime("%Y-%m-%d")
     try:
         with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
             conn.execute(
@@ -126,9 +138,9 @@ def log_event(event_type: str, path: str, course_slug: str = "", meta: str = "")
 
 
 def get_admin_stats() -> dict:
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today = datetime.now(TZ_UTC8).strftime("%Y-%m-%d")
     days = [
-        (datetime.now(timezone.utc) - timedelta(days=i)).strftime("%Y-%m-%d")
+        (datetime.now(TZ_UTC8) - timedelta(days=i)).strftime("%Y-%m-%d")
         for i in range(13, -1, -1)
     ]
     with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
@@ -193,7 +205,7 @@ def get_admin_stats() -> dict:
                 "message": r[2],
                 "pagePath": r[3],
                 "contact": r[4],
-                "createdAt": r[5],
+                "createdAt": format_utc8_str(r[5]),
             }
             for r in conn.execute(
                 "SELECT id, kind, message, page_path, contact, created_at FROM feedback ORDER BY id DESC LIMIT 20"
@@ -223,7 +235,7 @@ def get_admin_stats() -> dict:
                     "completedLessons": len(prog.get("completed") or {}),
                     "solvedChallenges": len(prog.get("solvedChallenges") or {}),
                     "totalCertificates": certs,
-                    "updatedAt": datetime.fromtimestamp(int(r[6] or 0), timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+                    "updatedAt": datetime.fromtimestamp(int(r[6] or 0), TZ_UTC8).strftime("%Y-%m-%d %H:%M UTC+8")
                     if r[6]
                     else "",
                 }
@@ -577,7 +589,7 @@ class SkillForgeHandler(BaseHTTPRequestHandler):
             if len(message) < 5:
                 self._send_json(400, {"error": "Please write at least 5 characters."})
                 return
-            created_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+            created_at = datetime.now(TZ_UTC8).strftime("%Y-%m-%d %H:%M UTC+8")
             with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
                 conn.execute(
                     "INSERT INTO feedback (kind, message, page_path, contact, created_at) VALUES (?, ?, ?, ?, ?)",
@@ -693,7 +705,7 @@ class SkillForgeHandler(BaseHTTPRequestHandler):
             course_title = str(body.get("courseTitle", "")).strip()
             score = int(body.get("score", 0))
             total = int(body.get("total", 10))
-            issued_at = str(body.get("issuedAt", "")).strip() or time.strftime("%Y-%m-%d")
+            issued_at = str(body.get("issuedAt", "")).strip() or datetime.now(TZ_UTC8).strftime("%Y-%m-%d")
             if not cert_id or not learner_name or not course_slug or not course_title:
                 self._send_json(400, {"error": "Missing required certificate fields"})
                 return

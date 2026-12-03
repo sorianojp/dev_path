@@ -188,7 +188,7 @@ export default function AdminDashboard() {
             {stats.totals.totalViews.toLocaleString()}
           </p>
           <p className="mt-1 text-xs font-medium text-[var(--success)]">
-            +{stats.totals.todayViews} today (UTC)
+            +{stats.totals.todayViews} today (UTC+8)
           </p>
         </div>
 
