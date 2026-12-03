@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Award, CheckCircle2, ExternalLink, Search, ShieldAlert } from 'lucide-react';
 import { fetchVerifiedCertificate, type VerifiedCertificate } from '@/lib/cloudSync';
+import CertificateShareBar from '@/components/progress/CertificateShareBar';
 
 export default function CertificateVerifier() {
   const [certId, setCertId] = useState('');
@@ -124,6 +125,14 @@ export default function CertificateVerifier() {
               <ExternalLink className="h-4 w-4" />
               <span>Add to LinkedIn</span>
             </a>
+          </div>
+
+          <div className="mt-4 border-t border-[var(--border)] pt-4">
+            <CertificateShareBar
+              certId={result.certId}
+              courseTitle={result.courseTitle}
+              learnerName={result.learnerName}
+            />
           </div>
         </div>
       )}

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { ExamQuestion } from '@/data/exams';
 import { registerPublicCertificate } from '@/lib/cloudSync';
+import CertificateShareBar from '@/components/progress/CertificateShareBar';
 import {
   getExamResult,
   getProgress,
@@ -466,6 +467,14 @@ export default function CourseExam({
               <ExternalLink className="h-4 w-4" />
               Add to LinkedIn
             </a>
+          </div>
+
+          <div className="mt-4 border-t border-[var(--border)] pt-4">
+            <CertificateShareBar
+              certId={certId}
+              courseTitle={courseTitle}
+              learnerName={learnerName || undefined}
+            />
           </div>
 
           <div

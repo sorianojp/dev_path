@@ -10,6 +10,7 @@ import {
   type ProgressState,
 } from '@/lib/progress';
 import { printOfficialTranscript } from '@/lib/transcript';
+import CertificateShareBar from '@/components/progress/CertificateShareBar';
 
 interface CourseSummary {
   slug: string;
@@ -153,35 +154,47 @@ export default function ProgressDashboard({ courses }: Props) {
             {earnedCertificates.map(({ course, exam }) => (
               <div
                 key={course.slug}
-                className="flex items-center justify-between gap-4 rounded-3xl bg-[var(--success-soft)] p-6"
+                className="flex flex-col justify-between gap-4 rounded-3xl bg-[var(--success-soft)] p-6"
               >
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[var(--success)]">
-                    Verified · {exam?.bestScore}%
-                  </span>
-                  <h3 className="mt-0.5 text-base font-bold text-[var(--text)]">{course.title}</h3>
-                  <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
-                    ID: {exam?.certificateId}
-                  </p>
-                </div>
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  {exam?.certificateId && (
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--success)]">
+                      Verified · {exam?.bestScore}%
+                    </span>
+                    <h3 className="mt-0.5 text-base font-bold text-[var(--text)]">{course.title}</h3>
+                    <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
+                      ID: {exam?.certificateId}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    {exam?.certificateId && (
+                      <a
+                        href={`/verify?id=${encodeURIComponent(exam.certificateId)}`}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text)] hover:opacity-90"
+                      >
+                        <ShieldCheck className="h-4 w-4 text-[var(--success)]" />
+                        <span>Verify</span>
+                      </a>
+                    )}
                     <a
-                      href={`/verify?id=${encodeURIComponent(exam.certificateId)}`}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text)] hover:opacity-90"
+                      href={`/courses/${course.slug}/exam`}
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--success)] px-5 py-3 text-sm font-semibold text-white hover:opacity-90"
                     >
-                      <ShieldCheck className="h-4 w-4 text-[var(--success)]" />
-                      <span>Verify</span>
+                      <Download className="h-4 w-4" />
+                      <span>Download</span>
                     </a>
-                  )}
-                  <a
-                    href={`/courses/${course.slug}/exam`}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--success)] px-5 py-3 text-sm font-semibold text-white hover:opacity-90"
-                  >
-                    <Download className="h-4 w-4" />
-                    <span>Download</span>
-                  </a>
+                  </div>
                 </div>
+                {exam?.certificateId && (
+                  <div className="border-t border-[var(--border)]/60 pt-3">
+                    <CertificateShareBar
+                      certId={exam.certificateId}
+                      courseTitle={course.title}
+                      learnerName={progress.learnerName || undefined}
+                      compact
+                    />
+                  </div>
+                )}
               </div>
             ))}
           </div>
