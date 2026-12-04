@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import CertificateShareBar from '@/components/progress/CertificateShareBar';
 import {
   Award,
   BookOpen,
@@ -197,26 +198,19 @@ export default function PublicProfileView() {
                     <div className="mt-4 flex flex-wrap gap-2">
                       <a
                         href={`/verify?id=${encodeURIComponent(cert.certId)}`}
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-semibold text-[var(--text)] hover:text-[var(--accent)]"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 text-xs font-semibold text-[var(--text)] transition hover:border-[var(--border-strong)] hover:text-[var(--accent)]"
                       >
                         <ShieldCheck className="h-3.5 w-3.5 text-[var(--success)]" />
                         <span>Verify</span>
                       </a>
-                      <a
-                        href={`https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${encodeURIComponent(
-                          `${cert.courseTitle} Certificate`
-                        )}&organizationName=DevPath&issueYear=${(cert.issuedAt || '2026').slice(0, 4)}&issueMonth=${
-                          parseInt((cert.issuedAt || '2026-01').slice(5, 7), 10) || 1
-                        }&certUrl=${encodeURIComponent(
-                          `https://devpath.mycampus.ph/verify?id=${cert.certId}`
-                        )}&certId=${encodeURIComponent(cert.certId)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-[#0a66c2] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#004182]"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
-                        <span>LinkedIn</span>
-                      </a>
+                    </div>
+                    <div className="mt-3 border-t border-[var(--border)] pt-3">
+                      <CertificateShareBar
+                        certId={cert.certId}
+                        courseTitle={cert.courseTitle}
+                        learnerName={profile.name}
+                        issuedAt={cert.issuedAt}
+                      />
                     </div>
                   </div>
                 ))}

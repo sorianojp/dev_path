@@ -457,16 +457,6 @@ export default function CourseExam({
               <ShieldCheck className="h-4 w-4" />
               Public Verify Link
             </a>
-
-            <a
-              href={linkedInUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[#0a66c2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#004182]"
-            >
-              <ExternalLink className="h-4 w-4" />
-              Add to LinkedIn
-            </a>
           </div>
 
           <div className="mt-4 border-t border-[var(--border)] pt-4">
@@ -474,6 +464,7 @@ export default function CourseExam({
               certId={certId}
               courseTitle={courseTitle}
               learnerName={learnerName || undefined}
+              issuedAt={record?.passedAt}
             />
           </div>
 
