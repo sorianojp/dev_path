@@ -190,7 +190,7 @@ export default function ProgressDashboard({ courses }: Props) {
                     <CertificateShareBar
                       certId={exam.certificateId}
                       courseTitle={course.title}
-                      learnerName={progress.learnerName || undefined}
+                      learnerName={exam?.learnerName || undefined}
                       compact
                     />
                   </div>
