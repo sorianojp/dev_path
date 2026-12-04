@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SkillForge lightweight API server (Python 3 stdlib + SQLite, ~15 MB RAM).
+DevPath lightweight API server (Python 3 stdlib + SQLite, ~15 MB RAM).
 Provides:
   - GET  /api/health
   - POST /api/run                 (live compiler proxy for C, C++, Java 21, C# .NET 8, TS, Node, Bash)
@@ -26,8 +26,8 @@ import time
 import urllib.error
 import urllib.request
 
-PORT = int(os.environ.get("SKILLFORGE_PORT", "8787"))
-DB_PATH = os.environ.get("SKILLFORGE_DB", "/var/lib/skillforge/skillforge.db")
+PORT = int(os.environ.get("DEVPATH_PORT", os.environ.get("SKILLFORGE_PORT", "8787")))
+DB_PATH = os.environ.get("DEVPATH_DB", os.environ.get("SKILLFORGE_DB", "/var/lib/devpath/devpath.db"))
 ADMIN_KEY = os.environ.get("DEVPATH_ADMIN_KEY", "")
 WANDBOX_URL = "https://wandbox.org/api/compile.json"
 TZ_UTC8 = timezone(timedelta(hours=8))
@@ -318,7 +318,7 @@ def run_wandbox(language: str, code: str) -> dict:
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Content-Type": "application/json",
-            "User-Agent": "SkillForge-Runner/1.0",
+            "User-Agent": "DevPath-Runner/1.0",
         },
         method="POST",
     )
@@ -347,7 +347,7 @@ def run_wandbox(language: str, code: str) -> dict:
     }
 
 
-class SkillForgeHandler(BaseHTTPRequestHandler):
+class DevPathHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args) -> None:
         return
 
@@ -836,6 +836,6 @@ class SkillForgeHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     init_db()
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), SkillForgeHandler)
-    print(f"SkillForge API listening on 127.0.0.1:{PORT}")
+    server = ThreadingHTTPServer(("127.0.0.1", PORT), DevPathHandler)
+    print(f"DevPath API listening on 127.0.0.1:{PORT}")
     server.serve_forever()

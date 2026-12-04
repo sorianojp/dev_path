@@ -1,6 +1,7 @@
 import type { ProgressState } from './progress';
 
-const SESSION_KEY = 'skillforge_session_v1';
+const SESSION_KEY = 'devpath_session_v1';
+const LEGACY_SESSION_KEY = 'skillforge_session_v1';
 const SESSION_EVENT = 'devpath:session-change';
 
 export interface CloudSession {
@@ -34,7 +35,15 @@ export function getApiBase(): string {
 export function getCloudSession(): CloudSession | null {
   if (typeof window === 'undefined') return null;
   try {
-    const raw = window.localStorage.getItem(SESSION_KEY);
+    let raw = window.localStorage.getItem(SESSION_KEY);
+    if (!raw) {
+      const legacy = window.localStorage.getItem(LEGACY_SESSION_KEY);
+      if (legacy) {
+        window.localStorage.setItem(SESSION_KEY, legacy);
+        window.localStorage.removeItem(LEGACY_SESSION_KEY);
+        raw = legacy;
+      }
+    }
     return raw ? (JSON.parse(raw) as CloudSession) : null;
   } catch {
     return null;

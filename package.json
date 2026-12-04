@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "deploy": "npm run build && rsync -avz --delete dist/ root@159.65.135.59:/var/www/skillforge/"
+    "deploy": "npm run build && rsync -avz --delete dist/ root@159.65.135.59:/var/www/devpath/"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.2.0",

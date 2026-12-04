@@ -48,13 +48,13 @@ const SQLJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/';
 async function runPythonInBrowser(code: string): Promise<{ stdout: string; stderr: string }> {
   try {
     const win = window as any;
-    if (!win.__skillforgePyodide) {
-      win.__skillforgePyodide = new Promise((resolve, reject) => {
+    if (!win.__devpathPyodide) {
+      win.__devpathPyodide = new Promise((resolve, reject) => {
         const boot = async () => {
           try {
             resolve(await win.loadPyodide({ indexURL: PYODIDE_BASE }));
           } catch (e) {
-            win.__skillforgePyodide = undefined;
+            win.__devpathPyodide = undefined;
             reject(e);
           }
         };
@@ -67,13 +67,13 @@ async function runPythonInBrowser(code: string): Promise<{ stdout: string; stder
         s.async = true;
         s.onload = () => void boot();
         s.onerror = () => {
-          win.__skillforgePyodide = undefined;
+          win.__devpathPyodide = undefined;
           reject(new Error('Could not load Python WebAssembly runtime.'));
         };
         document.head.appendChild(s);
       });
     }
-    const py = await win.__skillforgePyodide;
+    const py = await win.__devpathPyodide;
     const out: string[] = [];
     const err: string[] = [];
     py.setStdout({ batched: (msg: string) => out.push(msg) });
@@ -91,13 +91,13 @@ async function runSqlInBrowser(
 ): Promise<{ stdout: string; stderr: string }> {
   try {
     const win = window as any;
-    if (!win.__skillforgeSqlJs) {
-      win.__skillforgeSqlJs = new Promise((resolve, reject) => {
+    if (!win.__devpathSqlJs) {
+      win.__devpathSqlJs = new Promise((resolve, reject) => {
         const boot = async () => {
           try {
             resolve(await win.initSqlJs({ locateFile: (f: string) => `${SQLJS_CDN}${f}` }));
           } catch (e) {
-            win.__skillforgeSqlJs = undefined;
+            win.__devpathSqlJs = undefined;
             reject(e);
           }
         };
@@ -110,13 +110,13 @@ async function runSqlInBrowser(
         s.async = true;
         s.onload = () => void boot();
         s.onerror = () => {
-          win.__skillforgeSqlJs = undefined;
+          win.__devpathSqlJs = undefined;
           reject(new Error('Could not load SQLite WebAssembly runtime.'));
         };
         document.head.appendChild(s);
       });
     }
-    const SQL = await win.__skillforgeSqlJs;
+    const SQL = await win.__devpathSqlJs;
     const db = new SQL.Database();
     try {
       if (schemaSql) db.run(schemaSql);

@@ -31,7 +31,7 @@ interface SqlPlaygroundProps {
 declare global {
   interface Window {
     initSqlJs?: (opts?: { locateFile?: (file: string) => string }) => Promise<any>;
-    __skillforgeSqlJs?: Promise<any>;
+    __devpathSqlJs?: Promise<any>;
   }
 }
 
@@ -39,9 +39,9 @@ const SQLJS_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.12.0/';
 
 async function getSqlJs(): Promise<any> {
   if (typeof window === 'undefined') throw new Error('Browser only');
-  if (window.__skillforgeSqlJs) return window.__skillforgeSqlJs;
+  if (window.__devpathSqlJs) return window.__devpathSqlJs;
 
-  window.__skillforgeSqlJs = new Promise((resolve, reject) => {
+  window.__devpathSqlJs = new Promise((resolve, reject) => {
     const boot = async () => {
       try {
         if (!window.initSqlJs) throw new Error('sql.js loader failed');
@@ -50,7 +50,7 @@ async function getSqlJs(): Promise<any> {
         });
         resolve(SQL);
       } catch (err) {
-        window.__skillforgeSqlJs = undefined;
+        window.__devpathSqlJs = undefined;
         reject(err);
       }
     };
@@ -65,13 +65,13 @@ async function getSqlJs(): Promise<any> {
     script.async = true;
     script.onload = boot;
     script.onerror = () => {
-      window.__skillforgeSqlJs = undefined;
+      window.__devpathSqlJs = undefined;
       reject(new Error('Could not load SQLite WebAssembly runtime.'));
     };
     document.head.appendChild(script);
   });
 
-  return window.__skillforgeSqlJs;
+  return window.__devpathSqlJs;
 }
 
 export default function SqlPlayground({
@@ -131,7 +131,7 @@ export default function SqlPlayground({
     setError(null);
     setTables(null);
     setTestResults(null);
-    setStatus(window.__skillforgeSqlJs ? 'running' : 'loading');
+    setStatus(window.__devpathSqlJs ? 'running' : 'loading');
 
     try {
       const SQL = await getSqlJs();

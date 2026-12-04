@@ -21,7 +21,7 @@ interface PythonPlaygroundProps {
 declare global {
   interface Window {
     loadPyodide?: (opts?: { indexURL?: string }) => Promise<any>;
-    __skillforgePyodide?: Promise<any>;
+    __devpathPyodide?: Promise<any>;
   }
 }
 
@@ -29,9 +29,9 @@ const PYODIDE_BASE = 'https://cdn.jsdelivr.net/pyodide/v0.27.5/full/';
 
 async function getPyodide(): Promise<any> {
   if (typeof window === 'undefined') throw new Error('Browser only');
-  if (window.__skillforgePyodide) return window.__skillforgePyodide;
+  if (window.__devpathPyodide) return window.__devpathPyodide;
 
-  window.__skillforgePyodide = new Promise((resolve, reject) => {
+  window.__devpathPyodide = new Promise((resolve, reject) => {
     const boot = async () => {
       try {
         if (!window.loadPyodide) {
@@ -40,7 +40,7 @@ async function getPyodide(): Promise<any> {
         const py = await window.loadPyodide({ indexURL: PYODIDE_BASE });
         resolve(py);
       } catch (err) {
-        window.__skillforgePyodide = undefined;
+        window.__devpathPyodide = undefined;
         reject(err);
       }
     };
@@ -55,13 +55,13 @@ async function getPyodide(): Promise<any> {
     script.async = true;
     script.onload = boot;
     script.onerror = () => {
-      window.__skillforgePyodide = undefined;
+      window.__devpathPyodide = undefined;
       reject(new Error('Could not load Python runtime (check internet connection).'));
     };
     document.head.appendChild(script);
   });
 
-  return window.__skillforgePyodide;
+  return window.__devpathPyodide;
 }
 
 export default function PythonPlayground({
@@ -120,7 +120,7 @@ export default function PythonPlayground({
     setError(null);
     setOutput([]);
     setTestResults(null);
-    setStatus(window.__skillforgePyodide ? 'running' : 'loading');
+    setStatus(window.__devpathPyodide ? 'running' : 'loading');
 
     try {
       const py = await getPyodide();

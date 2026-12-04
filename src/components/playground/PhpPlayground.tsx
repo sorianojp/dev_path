@@ -23,23 +23,23 @@ interface PhpPlaygroundProps {
 
 declare global {
   interface Window {
-    __skillforgePhpWasm?: Promise<any>;
+    __devpathPhpWasm?: Promise<any>;
   }
 }
 
 async function getPhpClass(): Promise<any> {
   if (typeof window === 'undefined') throw new Error('Browser only');
-  if (window.__skillforgePhpWasm) return window.__skillforgePhpWasm;
+  if (window.__devpathPhpWasm) return window.__devpathPhpWasm;
 
   const phpCdnUrl: string = 'https://cdn.jsdelivr.net/npm/php-wasm@0.0.9-alpha-25/PhpWeb.mjs';
-  window.__skillforgePhpWasm = import(/* @vite-ignore */ phpCdnUrl)
+  window.__devpathPhpWasm = import(/* @vite-ignore */ phpCdnUrl)
     .then((mod) => mod.PhpWeb)
     .catch((err) => {
-      window.__skillforgePhpWasm = undefined;
+      window.__devpathPhpWasm = undefined;
       throw err;
     });
 
-  return window.__skillforgePhpWasm;
+  return window.__devpathPhpWasm;
 }
 
 async function runPhpSnippet(PhpWeb: any, code: string): Promise<{ stdout: string; stderr: string; exitCode: number }> {
@@ -129,7 +129,7 @@ export default function PhpPlayground({
     setError(null);
     setOutput('');
     setTestResults(null);
-    setStatus(window.__skillforgePhpWasm ? 'running' : 'loading');
+    setStatus(window.__devpathPhpWasm ? 'running' : 'loading');
 
     try {
       const PhpWeb = await getPhpClass();
