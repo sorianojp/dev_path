@@ -14,13 +14,16 @@ Provides:
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from datetime import datetime, timedelta, timezone
+from urllib.parse import parse_qs, quote, urlparse
 import hashlib
 import hmac
+import html as html_lib
 import json
 import os
 import re
 import secrets
 import sqlite3
+import subprocess
 import threading
 import time
 import urllib.error
@@ -28,9 +31,116 @@ import urllib.request
 
 PORT = int(os.environ.get("DEVPATH_PORT", os.environ.get("SKILLFORGE_PORT", "8787")))
 DB_PATH = os.environ.get("DEVPATH_DB", os.environ.get("SKILLFORGE_DB", "/var/lib/devpath/devpath.db"))
+WEB_ROOT = os.environ.get("DEVPATH_WEB_ROOT", "/var/www/devpath")
 ADMIN_KEY = os.environ.get("DEVPATH_ADMIN_KEY", "")
 WANDBOX_URL = "https://wandbox.org/api/compile.json"
 TZ_UTC8 = timezone(timedelta(hours=8))
+
+
+def render_certificate_og_svg(
+    cert_id: str,
+    learner_name: str,
+    course_title: str,
+    score: int,
+    issued_at: str,
+) -> str:
+    safe_name = html_lib.escape((learner_name or "DevPath Scholar").strip()[:60])
+    safe_course = html_lib.escape((course_title or "Software Engineering").strip()[:64])
+    safe_date = html_lib.escape((issued_at or "").strip()[:32])
+    safe_id = html_lib.escape(cert_id.strip()[:40])
+    name_size = 52 if len(safe_name) <= 24 else (42 if len(safe_name) <= 34 else 34)
+    course_size = 34 if len(safe_course) <= 34 else 28
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#eff6ff" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="#ffffff" stroke="#2563eb" stroke-width="6" />
+  <rect x="44" y="44" width="1112" height="542" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2" />
+
+  <rect x="562" y="68" width="76" height="76" rx="18" fill="#2563eb" />
+  <text x="600" y="119" text-anchor="middle" fill="#ffffff" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="34" font-weight="bold">DP</text>
+
+  <text x="600" y="182" text-anchor="middle" fill="#2563eb" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="bold" letter-spacing="4">DEVPATH · CERTIFICATE OF COMPLETION</text>
+
+  <text x="600" y="232" text-anchor="middle" fill="#475569" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="20">This certifies that</text>
+
+  <text x="600" y="298" text-anchor="middle" fill="#0f172a" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="{name_size}" font-weight="bold">{safe_name}</text>
+  <line x1="260" y1="320" x2="940" y2="320" stroke="#cbd5e1" stroke-width="2" />
+
+  <text x="600" y="366" text-anchor="middle" fill="#475569" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="20">has successfully passed the final exam with a score of {int(score)}% for</text>
+
+  <text x="600" y="420" text-anchor="middle" fill="#2563eb" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="{course_size}" font-weight="bold">{safe_course}</text>
+
+  <text x="210" y="514" text-anchor="middle" fill="#0f172a" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="bold">{safe_date}</text>
+  <line x1="110" y1="528" x2="310" y2="528" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="210" y="552" text-anchor="middle" fill="#64748b" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="14">Date Issued</text>
+
+  <text x="600" y="514" text-anchor="middle" fill="#0f172a" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="bold">{safe_id}</text>
+  <line x1="470" y1="528" x2="730" y2="528" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="600" y="552" text-anchor="middle" fill="#64748b" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="14">Verified Certificate ID</text>
+
+  <text x="990" y="514" text-anchor="middle" fill="#0f172a" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="bold">devpath.mycampus.ph</text>
+  <line x1="875" y1="528" x2="1105" y2="528" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="990" y="552" text-anchor="middle" fill="#64748b" font-family="Liberation Sans, DejaVu Sans, sans-serif" font-size="14">Verified Credential</text>
+</svg>'''
+
+
+def render_certificate_og_png(
+    cert_id: str,
+    learner_name: str,
+    course_title: str,
+    score: int,
+    issued_at: str,
+) -> bytes:
+    svg_data = render_certificate_og_svg(cert_id, learner_name, course_title, score, issued_at).encode("utf-8")
+    proc = subprocess.run(
+        ["rsvg-convert", "-w", "1200", "-h", "630", "-f", "png"],
+        input=svg_data,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=10,
+        check=True,
+    )
+    return proc.stdout
+
+
+def inject_certificate_og_html(
+    raw_html: str,
+    cert_id: str,
+    learner_name: str,
+    course_title: str,
+    score: int,
+    issued_at: str,
+) -> str:
+    safe_title = html_lib.escape(f"{learner_name} | {course_title} Certificate | DevPath", quote=True)
+    safe_desc = html_lib.escape(
+        f"Verified DevPath certificate earned by {learner_name} for completing {course_title} ({int(score)}%, issued {issued_at}).",
+        quote=True,
+    )
+    safe_alt = html_lib.escape(f"DevPath Certificate of Completion for {learner_name} in {course_title}", quote=True)
+    cert_url = f"https://devpath.mycampus.ph/verify?id={quote(cert_id, safe='')}"
+    og_img = f"https://devpath.mycampus.ph/api/certificates/{quote(cert_id, safe='')}/og.png"
+
+    out = re.sub(r"<title>[^<]*</title>", f"<title>{safe_title}</title>", raw_html, count=1)
+    replacements = [
+        (r'<meta\s+name="description"\s+content="[^"]*"\s*/?>', f'<meta name="description" content="{safe_desc}" />'),
+        (r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{safe_title}" />'),
+        (r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{safe_desc}" />'),
+        (r'<meta\s+property="og:url"\s+content="[^"]*"\s*/?>', f'<meta property="og:url" content="{cert_url}" />'),
+        (r'<meta\s+property="og:image"\s+content="[^"]*"\s*/?>', f'<meta property="og:image" content="{og_img}" />'),
+        (r'<meta\s+property="og:image:alt"\s+content="[^"]*"\s*/?>', f'<meta property="og:image:alt" content="{safe_alt}" />'),
+        (r'<meta\s+name="twitter:title"\s+content="[^"]*"\s*/?>', f'<meta name="twitter:title" content="{safe_title}" />'),
+        (r'<meta\s+name="twitter:description"\s+content="[^"]*"\s*/?>', f'<meta name="twitter:description" content="{safe_desc}" />'),
+        (r'<meta\s+name="twitter:image"\s+content="[^"]*"\s*/?>', f'<meta name="twitter:image" content="{og_img}" />'),
+    ]
+    for pattern, repl in replacements:
+        out = re.sub(pattern, repl, out, count=1)
+    return out
 
 
 def format_utc8_str(ts_str: str) -> str:
@@ -378,11 +488,51 @@ class DevPathHandler(BaseHTTPRequestHandler):
             return auth[7:].strip()
         return ""
 
+    def _send_bytes(self, status: int, content_type: str, raw: bytes, cache_control: str = "") -> None:
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(raw)))
+        if cache_control:
+            self.send_header("Cache-Control", cache_control)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.end_headers()
+        self.wfile.write(raw)
+
     def do_OPTIONS(self) -> None:
         self._send_json(200, {"ok": True})
 
     def do_GET(self) -> None:
-        path = self.path.split("?")[0]
+        parsed = urlparse(self.path)
+        path = parsed.path
+
+        if path in {"/verify", "/verify/"}:
+            verify_html_path = os.path.join(WEB_ROOT, "verify", "index.html")
+            try:
+                with open(verify_html_path, "r", encoding="utf-8") as fh:
+                    page_html = fh.read()
+            except OSError:
+                self._send_json(404, {"error": "Verify page not found"})
+                return
+            qs = parse_qs(parsed.query)
+            cert_id = (qs.get("id", [""])[0] or "").strip()
+            if cert_id:
+                with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
+                    row = conn.execute(
+                        "SELECT cert_id, learner_name, course_title, score, issued_at FROM certificates WHERE cert_id = ?",
+                        (cert_id,),
+                    ).fetchone()
+                if row:
+                    page_html = inject_certificate_og_html(
+                        page_html,
+                        cert_id=row[0],
+                        learner_name=row[1],
+                        course_title=row[2],
+                        score=row[3],
+                        issued_at=row[4],
+                    )
+            self._send_bytes(200, "text/html; charset=utf-8", page_html.encode("utf-8"), "no-cache")
+            return
+
         if path == "/api/health":
             self._send_json(200, {"ok": True, "service": "devpath-api"})
             return
@@ -396,7 +546,33 @@ class DevPathHandler(BaseHTTPRequestHandler):
             return
 
         if path.startswith("/api/certificates/"):
-            cert_id = path[len("/api/certificates/"):].strip()
+            rest = path[len("/api/certificates/"):].strip("/")
+            if rest.endswith("/og.png") or rest.endswith("/og.svg"):
+                is_png = rest.endswith("/og.png")
+                cert_id = rest[:-7].strip("/")
+                if not cert_id:
+                    self._send_json(400, {"error": "Missing certificate ID"})
+                    return
+                with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
+                    row = conn.execute(
+                        "SELECT cert_id, learner_name, course_title, score, issued_at FROM certificates WHERE cert_id = ?",
+                        (cert_id,),
+                    ).fetchone()
+                if not row:
+                    self._send_json(404, {"error": "Certificate not found"})
+                    return
+                try:
+                    if is_png:
+                        png_bytes = render_certificate_og_png(row[0], row[1], row[2], row[3], row[4])
+                        self._send_bytes(200, "image/png", png_bytes, "public, max-age=86400")
+                    else:
+                        svg_bytes = render_certificate_og_svg(row[0], row[1], row[2], row[3], row[4]).encode("utf-8")
+                        self._send_bytes(200, "image/svg+xml; charset=utf-8", svg_bytes, "public, max-age=86400")
+                except Exception as exc:
+                    self._send_json(500, {"error": f"Failed to render certificate image: {exc}"})
+                return
+
+            cert_id = rest
             if not cert_id:
                 self._send_json(400, {"error": "Missing certificate ID"})
                 return
