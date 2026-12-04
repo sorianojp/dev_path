@@ -103,7 +103,7 @@ export default function CertificateShareBar({
         href={xUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${btnBase} bg-[#0f1419] text-white hover:bg-[#272c30] dark:bg-white dark:text-[#0f1419] dark:hover:bg-white/90`}
+        className={`${btnBase} bg-[var(--text)] text-[var(--bg-elevated)] hover:opacity-90`}
         aria-label="Share certificate on X"
       >
         <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
