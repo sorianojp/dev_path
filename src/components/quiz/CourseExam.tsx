@@ -693,22 +693,17 @@ export default function CourseExam({
           )}
 
           {!canDownloadCert && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-xs text-[var(--text-muted)]">
-              <span>
-                {paymentStatus === 'pending' ? (
-                  <strong className="text-amber-600 dark:text-amber-400">
-                    Pending Verification: We received your payment reference and will unlock this certificate shortly.
-                  </strong>
-                ) : (
-                  <>
-                    One-time <strong>₱{certPricePhp}</strong> via GCash or Maya unlocks watermark-free PNG, SVG, Print PDF, and social sharing.
-                  </>
-                )}
-                {paymentMessage ? ` ${paymentMessage}` : ''}
-              </span>
-              <a href="/pro" className="font-semibold text-[var(--accent)] hover:underline">
-                DevPath Pro →
-              </a>
+            <div className="mt-3 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-xs text-[var(--text-muted)]">
+              {paymentStatus === 'pending' ? (
+                <strong className="text-amber-600 dark:text-amber-400">
+                  Pending Verification: We received your payment reference and will unlock this certificate shortly.
+                </strong>
+              ) : (
+                <>
+                  One-time <strong>₱{certPricePhp}</strong> via GCash or Maya unlocks watermark-free PNG, SVG, Print PDF, and social sharing.
+                </>
+              )}
+              {paymentMessage ? ` ${paymentMessage}` : ''}
             </div>
           )}
 
