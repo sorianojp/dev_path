@@ -1,0 +1,59 @@
+---
+title: "Database Migrations, Factories & Seeders"
+description: "Version-control your SQL schema with migrations and populate realistic test datasets using Model Factories."
+course: "laravel-fullstack"
+module: "Database & Eloquent"
+order: 4
+durationMinutes: 8
+objectives:
+  - "Define foreign keys and composite indexes inside Laravel migrations"
+  - "Generate realistic local test data with `User::factory(20)->create()`"
+  - "Keep `up()` and `down()` reversible for safe rollbacks"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Version-control your SQL schema with migrations and populate realistic test datasets using Model Factories.
+
+## Code Example
+
+```php
+<?php
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void {
+        Schema::create('lessons', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('course_id')->constrained()->cascadeOnDelete();
+            $table->string('title');
+            $table->unsignedInteger('position')->default(1);
+            $table->timestamps();
+            $table->index(['course_id', 'position']);
+        });
+    }
+};
+```
+
+<Callout type="tip" title="Production Rule">
+Never run `php artisan migrate:fresh` on production databases — it drops every table. Use additive forward migrations in production.
+</Callout>
+
+## Key Takeaways
+
+- **Define foreign keys and composite indexes inside Laravel migrations**
+- **Generate realistic local test data with `User::factory(20)->create()`**
+- **Keep `up()` and `down()` reversible for safe rollbacks**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What does `$table->foreignId('course_id')->constrained()->cascadeOnDelete()` do?", "options": ["Creates an unsigned big integer FK referencing `courses.id` that deletes child rows when the parent course is deleted", "Creates a plain text column with no index", "Deletes the entire database on migration"], "answer": 0, "explanation": "It enforces referential integrity directly at the SQL database level."}]}
+/>

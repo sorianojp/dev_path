@@ -1,0 +1,47 @@
+---
+title: "Production Deployment, Config Caching & Security"
+description: "Harden `.env`, warm Artisan caches, configure Nginx + PHP-FPM, and deploy Laravel safely."
+course: "laravel-fullstack"
+module: "Production Laravel"
+order: 12
+durationMinutes: 8
+objectives:
+  - "Set `APP_ENV=production` and `APP_DEBUG=false` on live servers"
+  - "Run `php artisan optimize` to cache config, routes, and Blade views"
+  - "Point Nginx's document root to `/public` — never the project root"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Harden `.env`, warm Artisan caches, configure Nginx + PHP-FPM, and deploy Laravel safely.
+
+## Code Example
+
+```bash
+# Production deploy checklist
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan optimize
+php artisan queue:restart
+```
+
+<Callout type="tip" title="Never Use env() in App Code">
+Always read environment variables via `config('app.url')` inside application code — once `php artisan optimize` caches config, `env()` returns `null` outside `config/*.php`.
+</Callout>
+
+## Key Takeaways
+
+- **Set `APP_ENV=production` and `APP_DEBUG=false` on live servers**
+- **Run `php artisan optimize` to cache config, routes, and Blade views**
+- **Point Nginx's document root to `/public` — never the project root**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why must Nginx point to Laravel's `public/` directory instead of the repository root?", "options": ["So sensitive files like `.env`, `composer.json`, and `storage/` are never directly reachable over HTTP", "Because Nginx cannot read PHP files outside `public/`", "To double the size of CSS files"], "answer": 0, "explanation": "Exposing the project root can leak `.env` database credentials to anyone requesting `/.env`."}]}
+/>

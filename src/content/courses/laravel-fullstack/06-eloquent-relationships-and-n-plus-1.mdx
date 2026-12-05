@@ -1,0 +1,51 @@
+---
+title: "Eloquent Relationships & Fixing N+1 Queries"
+description: "Model `hasMany`, `belongsTo`, and `belongsToMany` relations and eliminate N+1 bottlenecks with eager loading."
+course: "laravel-fullstack"
+module: "Database & Eloquent"
+order: 6
+durationMinutes: 8
+objectives:
+  - "Define `hasMany`, `belongsTo`, and `belongsToMany` relationships cleanly"
+  - "Eliminate N+1 query storms using `with()` and `withCount()`"
+  - "Select only needed columns in eager loads (`author:id,name`)"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Model `hasMany`, `belongsTo`, and `belongsToMany` relations and eliminate N+1 bottlenecks with eager loading.
+
+## Code Example
+
+```php
+<?php
+// BAD: triggers 1 query for posts + N queries for each author (N+1)
+$posts = Post::latest()->take(20)->get();
+
+// GOOD: eager load in exactly 2 SQL queries
+$posts = Post::with(['author:id,name', 'tags:id,name'])
+    ->withCount('comments')
+    ->latest()
+    ->paginate(20);
+```
+
+<Callout type="tip" title="Catch N+1 Automatically">
+Enable `Model::preventLazyLoading(!app()->isProduction())` in `AppServiceProvider::boot()` so Laravel flags N+1 bugs immediately in development.
+</Callout>
+
+## Key Takeaways
+
+- **Define `hasMany`, `belongsTo`, and `belongsToMany` relationships cleanly**
+- **Eliminate N+1 query storms using `with()` and `withCount()`**
+- **Select only needed columns in eager loads (`author:id,name`)**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "How many SQL queries does `Post::with('author')->limit(50)->get()` execute?", "options": ["2 queries (1 for posts + 1 WHERE IN for authors)", "51 queries", "100 queries"], "answer": 0, "explanation": "Eager loading batches all parent IDs into a single `WHERE id IN (...)` query."}]}
+/>

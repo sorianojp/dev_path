@@ -1,0 +1,58 @@
+---
+title: "Building REST APIs with Resources & Sanctum"
+description: "Shape predictable JSON responses with API Resources and issue scoped bearer tokens with Laravel Sanctum."
+course: "laravel-fullstack"
+module: "Security & APIs"
+order: 9
+durationMinutes: 8
+objectives:
+  - "Transform Eloquent models cleanly using `JsonResource` collections"
+  - "Issue and revoke API tokens with `Laravel Sanctum` (`$user->createToken('mobile')`)"
+  - "Apply `throttle:60,1` rate limiting on public API routes"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Shape predictable JSON responses with API Resources and issue scoped bearer tokens with Laravel Sanctum.
+
+## Code Example
+
+```php
+<?php
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class CourseResource extends JsonResource {
+    public function toArray(Request $request): array {
+        return [
+            'id' => $this->id,
+            'slug' => $this->slug,
+            'title' => $this->title,
+            'lessonsCount' => $this->whenCounted('lessons'),
+        ];
+    }
+}
+```
+
+<Callout type="tip" title="Never Leak Model Columns">
+Returning raw Eloquent models directly in JSON risks exposing internal fields later. API Resources act as an explicit public contract.
+</Callout>
+
+## Key Takeaways
+
+- **Transform Eloquent models cleanly using `JsonResource` collections**
+- **Issue and revoke API tokens with `Laravel Sanctum` (`$user->createToken('mobile')`)**
+- **Apply `throttle:60,1` rate limiting on public API routes**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What is the main advantage of returning `new UserResource($user)` instead of `return $user` from an API endpoint?", "options": ["It explicitly controls which fields are exposed in JSON, preventing accidental leakage of internal columns", "It skips HTTP headers completely", "It converts JSON into XML"], "answer": 0, "explanation": "API Resources keep your API contract stable and safe even as your database schema evolves."}]}
+/>

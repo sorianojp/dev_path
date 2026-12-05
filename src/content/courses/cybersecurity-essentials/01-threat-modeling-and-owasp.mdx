@@ -1,0 +1,49 @@
+---
+title: "Threat Modeling & the OWASP Top 10"
+description: "Learn how attackers think, how to map your attack surface, and why Broken Access Control tops OWASP."
+course: "cybersecurity-essentials"
+module: "Security Foundations"
+order: 1
+durationMinutes: 8
+objectives:
+  - "Use STRIDE to spot flaws before writing code"
+  - "Understand why client-side validation is UX, never security"
+  - "Prioritize defense-in-depth across network, app, and database layers"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Learn how attackers think, how to map your attack surface, and why Broken Access Control tops OWASP.
+
+## Code Example
+
+```text
+STRIDE Threat Checklist for Every New Endpoint:
+- Spoofing:       Can someone impersonate another user?
+- Tampering:      Can request params, IDs, or prices be modified?
+- Repudiation:    Are sensitive actions logged with timestamps?
+- Info Disclosure:Could errors or JSON responses leak secrets?
+- Denial of Svc:  Is the endpoint rate-limited and size-bounded?
+- Elevation:      Can a regular user trigger an admin action?
+```
+
+<Callout type="tip" title="Never Trust the Client">
+Anything coming from a browser — headers, cookies, hidden form inputs, prices, or user IDs — can be modified in 2 seconds with curl or DevTools.
+</Callout>
+
+## Key Takeaways
+
+- **Use STRIDE to spot flaws before writing code**
+- **Understand why client-side validation is UX, never security**
+- **Prioritize defense-in-depth across network, app, and database layers**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why is validating user input only in frontend JavaScript insufficient for security?", "options": ["Attackers can send modified HTTP requests directly to your API using curl or Postman, bypassing the browser", "JavaScript cannot validate numbers", "Browsers turn off validation over HTTPS"], "answer": 0, "explanation": "Every security check, validation rule, and authorization guard must be enforced on the server."}]}
+/>

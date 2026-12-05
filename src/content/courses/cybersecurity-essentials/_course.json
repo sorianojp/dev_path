@@ -1,0 +1,22 @@
+{
+  "slug": "cybersecurity-essentials",
+  "title": "Web & App Cybersecurity",
+  "shortTitle": "Cybersecurity",
+  "description": "Defend real-world web apps and APIs against OWASP Top 10 attacks: SQL injection, XSS, CSRF, broken auth, IDOR, password hashing, HTTPS/TLS, secrets hygiene, and security headers.",
+  "track": "Cybersecurity",
+  "difficulty": "Intermediate",
+  "estimatedHours": 6,
+  "accentColor": "#0f766e",
+  "prerequisites": [
+    "Web Fundamentals",
+    "Basic backend & SQL knowledge"
+  ],
+  "outcomes": [
+    "Identify and eliminate SQL Injection, XSS, CSRF, and IDOR flaws in real code",
+    "Implement secure password storage, session cookies, JWT hygiene, and rate limiting",
+    "Harden HTTP responses with CSP, HSTS, X-Frame-Options, and strict CORS policies",
+    "Prevent secret leaks, SSRF, and supply-chain compromises in production deployments"
+  ],
+  "featured": true,
+  "order": 27
+}

@@ -1,0 +1,59 @@
+---
+title: "Feature Testing with RefreshDatabase"
+description: "Write fast automated HTTP and database tests that catch regressions before you ever deploy."
+course: "laravel-fullstack"
+module: "Production Laravel"
+order: 11
+durationMinutes: 8
+objectives:
+  - "Use `RefreshDatabase` to isolate every test run cleanly"
+  - "Simulate logged-in requests with `$this->actingAs($user)`"
+  - "Assert both HTTP status codes and database state with `assertDatabaseHas`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Write fast automated HTTP and database tests that catch regressions before you ever deploy.
+
+## Code Example
+
+```php
+<?php
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
+test('authenticated users can create a study note', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->postJson('/api/notes', [
+        'title' => 'Eloquent Eager Loading',
+        'body' => 'Always use with() to avoid N+1 queries.',
+    ]);
+
+    $response->assertCreated();
+    $this->assertDatabaseHas('notes', ['user_id' => $user->id]);
+});
+```
+
+<Callout type="tip" title="Test Behavior, Not Internals">
+Feature tests that hit your real routes, middleware, validation, and SQLite test DB catch 90% of production bugs with minimal code.
+</Callout>
+
+## Key Takeaways
+
+- **Use `RefreshDatabase` to isolate every test run cleanly**
+- **Simulate logged-in requests with `$this->actingAs($user)`**
+- **Assert both HTTP status codes and database state with `assertDatabaseHas`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What does `$this->actingAs($user)` do inside a Laravel feature test?", "options": ["Authenticates the test HTTP request as that user without needing to manually submit the login form", "Creates a new SSH user on Linux", "Disables all validation rules"], "answer": 0, "explanation": "`actingAs()` sets the authenticated user on the guard for clean, fast authorization tests."}]}
+/>

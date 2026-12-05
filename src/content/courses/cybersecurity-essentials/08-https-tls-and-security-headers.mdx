@@ -1,0 +1,46 @@
+---
+title: "HTTPS, TLS & Essential HTTP Security Headers"
+description: "Encrypt traffic in transit and harden Nginx/API responses with HSTS, X-Content-Type-Options, and X-Frame-Options."
+course: "cybersecurity-essentials"
+module: "Infrastructure & Ops"
+order: 8
+durationMinutes: 8
+objectives:
+  - "Understand how TLS ensures confidentiality, integrity, and server identity"
+  - "Prevent clickjacking with `X-Frame-Options` / CSP `frame-ancestors`"
+  - "Stop MIME-sniffing attacks with `X-Content-Type-Options: nosniff`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Encrypt traffic in transit and harden Nginx/API responses with HSTS, X-Content-Type-Options, and X-Frame-Options.
+
+## Code Example
+
+```nginx
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+```
+
+<Callout type="tip" title="Free Auto-Renewing SSL">
+Use Let's Encrypt (`certbot --nginx`) so HTTPS is free and certificates auto-renew every 90 days.
+</Callout>
+
+## Key Takeaways
+
+- **Understand how TLS ensures confidentiality, integrity, and server identity**
+- **Prevent clickjacking with `X-Frame-Options` / CSP `frame-ancestors`**
+- **Stop MIME-sniffing attacks with `X-Content-Type-Options: nosniff`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What attack does `X-Frame-Options: SAMEORIGIN` (or CSP `frame-ancestors 'self'`) defend against?", "options": ["Clickjacking, where an attacker embeds your site in an invisible iframe on a malicious page", "SQL Injection", "Password brute-forcing"], "answer": 0, "explanation": "Blocking cross-origin framing stops attackers from tricking users into clicking hidden buttons on your app."}]}
+/>

@@ -1,0 +1,56 @@
+---
+title: "Authentication, Middleware & Authorization Policies"
+description: "Secure routes with middleware and enforce per-record ownership using Laravel Policies and Gates."
+course: "laravel-fullstack"
+module: "Security & APIs"
+order: 8
+durationMinutes: 8
+objectives:
+  - "Protect route groups using `auth` and `throttle` middleware"
+  - "Write clean `Policy` classes to prevent IDOR vulnerabilities"
+  - "Hash passwords safely using `Hash::make()` (bcrypt/Argon2)"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Secure routes with middleware and enforce per-record ownership using Laravel Policies and Gates.
+
+## Code Example
+
+```php
+<?php
+namespace App\Policies;
+
+use App\Models\Note;
+use App\Models\User;
+
+class NotePolicy {
+    public function update(User $user, Note $note): bool {
+        return $note->user_id === $user->id;
+    }
+}
+
+// In NoteController::update
+$this->authorize('update', $note);
+```
+
+<Callout type="tip" title="Prevent IDOR Bugs">
+Authentication proves WHO a user is; Policies prove WHAT they can touch. Always authorize record ownership on update and delete endpoints.
+</Callout>
+
+## Key Takeaways
+
+- **Protect route groups using `auth` and `throttle` middleware**
+- **Write clean `Policy` classes to prevent IDOR vulnerabilities**
+- **Hash passwords safely using `Hash::make()` (bcrypt/Argon2)**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why is checking `auth` middleware alone NOT enough on `DELETE /notes/{note}`?", "options": ["Any logged-in user could delete another user's note unless a Policy or ownership check verifies `$note->user_id === $user->id`", "Middleware does not work on DELETE requests", "SQL tables ignore DELETE statements when authenticated"], "answer": 0, "explanation": "Enforcing record ownership via Policies stops Insecure Direct Object Reference (IDOR) attacks."}]}
+/>

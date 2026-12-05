@@ -1,0 +1,43 @@
+---
+title: "CSRF Attacks & SameSite Cookie Defenses"
+description: "Stop malicious third-party sites from forging authenticated requests on behalf of logged-in users."
+course: "cybersecurity-essentials"
+module: "Auth & Access Control"
+order: 4
+durationMinutes: 8
+objectives:
+  - "Understand how browsers automatically attach cookies on cross-site requests"
+  - "Combine `SameSite=Lax` (or `Strict`) with synchronizer CSRF tokens"
+  - "Keep all state-changing actions on `POST`, `PUT`, `PATCH`, or `DELETE`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Stop malicious third-party sites from forging authenticated requests on behalf of logged-in users.
+
+## Code Example
+
+```http
+Set-Cookie: session_id=9f8a7c...; Path=/; HttpOnly; Secure; SameSite=Lax
+```
+
+<Callout type="tip" title="Never Mutate State on GET">
+Keep `GET` requests strictly read-only. Never delete accounts, transfer money, or approve payments via a `GET` URL.
+</Callout>
+
+## Key Takeaways
+
+- **Understand how browsers automatically attach cookies on cross-site requests**
+- **Combine `SameSite=Lax` (or `Strict`) with synchronizer CSRF tokens**
+- **Keep all state-changing actions on `POST`, `PUT`, `PATCH`, or `DELETE`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Which three cookie attributes together protect session cookies from XSS theft, network sniffing, and most CSRF attacks?", "options": ["HttpOnly, Secure, and SameSite=Lax", "Public, Max-Age, and Domain", "None of these"], "answer": 0, "explanation": "`HttpOnly` blocks JS access, `Secure` requires HTTPS, and `SameSite=Lax` blocks cross-site POST cookie sending."}]}
+/>

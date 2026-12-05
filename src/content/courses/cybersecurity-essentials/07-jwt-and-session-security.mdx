@@ -1,0 +1,46 @@
+---
+title: "Session Security & JWT Pitfalls"
+description: "Choose cleanly between server-side sessions and JWTs, and avoid common token mistakes."
+course: "cybersecurity-essentials"
+module: "Auth & Access Control"
+order: 7
+durationMinutes: 8
+objectives:
+  - "Understand the difference between Base64 encoding and encryption"
+  - "Pin expected signing algorithms to prevent `alg: none` bypasses"
+  - "Rotate session tokens on login and invalidate them on logout"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Choose cleanly between server-side sessions and JWTs, and avoid common token mistakes.
+
+## Code Example
+
+```javascript
+// JWT Safety Checklist:
+// 1. Always verify signature with an explicit allow-listed algorithm (e.g. HS256 / RS256)
+// 2. Never put passwords or secrets inside the JWT payload (Base64 != encryption!)
+// 3. Keep access token lifetimes short (e.g. 15 min) with revocable refresh tokens
+```
+
+<Callout type="tip" title="Base64 Is Not Encryption">
+Anyone can decode a JWT payload in 1 second with `atob()`. JWTs provide integrity (signed), not confidentiality (encrypted).
+</Callout>
+
+## Key Takeaways
+
+- **Understand the difference between Base64 encoding and encryption**
+- **Pin expected signing algorithms to prevent `alg: none` bypasses**
+- **Rotate session tokens on login and invalidate them on logout**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Can a regular user read the data stored inside a standard signed JWT payload?", "options": ["Yes — JWT payloads are only Base64Url-encoded, not encrypted", "No — JWT payloads are encrypted with AES-256 by default", "Only if they have the server's private key"], "answer": 0, "explanation": "Never store sensitive secrets inside a JWT payload; signing only proves the payload was not tampered with."}]}
+/>

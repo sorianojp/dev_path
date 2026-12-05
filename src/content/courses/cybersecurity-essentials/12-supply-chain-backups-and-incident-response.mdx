@@ -1,0 +1,47 @@
+---
+title: "Dependencies, Automated Backups & Incident Response"
+description: "Keep packages patched, run automated encrypted backups, and follow a calm incident playbook."
+course: "cybersecurity-essentials"
+module: "Infrastructure & Ops"
+order: 12
+durationMinutes: 8
+objectives:
+  - "Audit npm/Composer/pip dependencies and pin lockfiles (`package-lock.json`)"
+  - "Automate daily database backups with restricted permissions (`chmod 600`)"
+  - "Follow a clear incident sequence: Contain -> Rotate Secrets -> Patch -> Audit -> Notify"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Keep packages patched, run automated encrypted backups, and follow a calm incident playbook.
+
+## Code Example
+
+```bash
+# Audit dependencies regularly
+npm audit --omit=dev
+
+# Verify automated SQLite backups exist and are non-empty
+ls -lh /var/backups/devpath/
+```
+
+<Callout type="tip" title="Untested Backups Aren't Backups">
+Automate daily backups with `systemd` timers and periodically test restoring one to a temporary directory so you know recovery actually works.
+</Callout>
+
+## Key Takeaways
+
+- **Audit npm/Composer/pip dependencies and pin lockfiles (`package-lock.json`)**
+- **Automate daily database backups with restricted permissions (`chmod 600`)**
+- **Follow a clear incident sequence: Contain -> Rotate Secrets -> Patch -> Audit -> Notify**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why should `package-lock.json` (or `composer.lock`) always be committed to version control?", "options": ["It pins exact dependency versions and integrity hashes so builds are reproducible and protected from silent upstream swaps", "It stores your database password", "It disables HTTPS"], "answer": 0, "explanation": "Lockfiles ensure every developer and CI server installs the exact same verified package tree."}]}
+/>

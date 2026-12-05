@@ -1,0 +1,53 @@
+---
+title: "Blade Templates, Layouts & Reusable Components"
+description: "Build clean, XSS-safe server-rendered UIs using Blade directives, slots, and anonymous components."
+course: "laravel-fullstack"
+module: "Core Laravel"
+order: 3
+durationMinutes: 8
+objectives:
+  - "Escape output safely with `{{ }}` and avoid raw `{!! !!}` on untrusted input"
+  - "Compose reusable layouts with `<x-layout>` components and `$slot`"
+  - "Use `@forelse`, `@csrf`, and `@error` directives cleanly in views"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Build clean, XSS-safe server-rendered UIs using Blade directives, slots, and anonymous components.
+
+## Code Example
+
+```html
+<!-- resources/views/components/alert.blade.php -->
+@props(['type' => 'info'])
+
+<div {{ $attributes->merge(['class' => 'rounded-xl p-4 border']) }}>
+  {{ $slot }}
+</div>
+
+<!-- Usage in a Blade view -->
+<x-alert type="success">
+  Welcome back, {{ $user->name }}.
+</x-alert>
+```
+
+<Callout type="tip" title="XSS Safety First">
+Always use `{{ $value }}` for user data so Blade escapes HTML entities. Reserve `{!! $html !!}` strictly for trusted, sanitized markup.
+</Callout>
+
+## Key Takeaways
+
+- **Escape output safely with `{{ }}` and avoid raw `{!! !!}` on untrusted input**
+- **Compose reusable layouts with `<x-layout>` components and `$slot`**
+- **Use `@forelse`, `@csrf`, and `@error` directives cleanly in views**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why should user-submitted text always be rendered with `{{ $text }}` instead of `{!! $text !!}` in Blade?", "options": ["`{{ }}` escapes HTML entities to prevent Cross-Site Scripting (XSS)", "`{!! !!}` cannot render strings with spaces", "`{{ }}` automatically translates text to uppercase"], "answer": 0, "explanation": "Blade compiles `{{ }}` to `e()`, neutralizing `<script>` tags and event handlers."}]}
+/>

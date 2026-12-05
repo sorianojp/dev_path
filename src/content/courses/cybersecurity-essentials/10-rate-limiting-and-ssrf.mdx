@@ -1,0 +1,48 @@
+---
+title: "Rate Limiting, Request Bounds & Preventing SSRF"
+description: "Protect login, signup, and webhook endpoints from abuse, and block Server-Side Request Forgery."
+course: "cybersecurity-essentials"
+module: "Infrastructure & Ops"
+order: 10
+durationMinutes: 8
+objectives:
+  - "Throttle `/api/auth/login` and `/api/auth/register` per IP"
+  - "Bound request body sizes and execution timeouts on every endpoint"
+  - "Block private IP ranges whenever backend code fetches user-supplied URLs"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Protect login, signup, and webhook endpoints from abuse, and block Server-Side Request Forgery.
+
+## Code Example
+
+```python
+# Always cap request body size and rate-limit auth endpoints
+MAX_BODY_BYTES = 16_000  # reject oversized payloads early (413/400)
+
+# When fetching user-provided URLs on the server (webhooks/avatars):
+# 1. Allow only https:// scheme
+# 2. Resolve DNS and block private/loopback ranges (127.0.0.0/8, 10.0.0.0/8, 169.254.169.254)
+```
+
+<Callout type="tip" title="Cloud Metadata Protection">
+In SSRF attacks, attackers ask your server to fetch `http://169.254.169.254/latest/meta-data/` to steal cloud IAM credentials.
+</Callout>
+
+## Key Takeaways
+
+- **Throttle `/api/auth/login` and `/api/auth/register` per IP**
+- **Bound request body sizes and execution timeouts on every endpoint**
+- **Block private IP ranges whenever backend code fetches user-supplied URLs**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why is `169.254.169.254` a high-value target in SSRF (Server-Side Request Forgery) attacks?", "options": ["Cloud providers expose instance metadata and temporary credentials on that link-local address", "It is Google's public DNS server", "It is the default port for MySQL"], "answer": 0, "explanation": "Blocking private and link-local IP ranges prevents SSRF from reaching internal cloud metadata services."}]}
+/>

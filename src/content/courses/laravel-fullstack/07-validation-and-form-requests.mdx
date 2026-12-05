@@ -1,0 +1,59 @@
+---
+title: "Validation, Form Requests & Error Handling"
+description: "Keep controllers razor-thin by moving validation rules and authorization into dedicated Form Request classes."
+course: "laravel-fullstack"
+module: "Security & APIs"
+order: 7
+durationMinutes: 8
+objectives:
+  - "Generate dedicated Form Requests with `php artisan make:request`"
+  - "Validate foreign keys with `exists:table,column` and unique values safely"
+  - "Return automatic 422 JSON errors for API clients and flash errors for Blade forms"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Keep controllers razor-thin by moving validation rules and authorization into dedicated Form Request classes.
+
+## Code Example
+
+```php
+<?php
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreEnrollmentRequest extends FormRequest {
+    public function authorize(): bool {
+        return $this->user() !== null;
+    }
+
+    public function rules(): array {
+        return [
+            'course_id' => ['required', 'integer', 'exists:courses,id'],
+            'full_name' => ['required', 'string', 'min:2', 'max:80'],
+        ];
+    }
+}
+```
+
+<Callout type="tip" title="Thin Controllers">
+Using `$request->validated()` guarantees your controller only ever touches fields that passed every validation rule.
+</Callout>
+
+## Key Takeaways
+
+- **Generate dedicated Form Requests with `php artisan make:request`**
+- **Validate foreign keys with `exists:table,column` and unique values safely**
+- **Return automatic 422 JSON errors for API clients and flash errors for Blade forms**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What does Laravel automatically return to an `Accept: application/json` client when a Form Request fails validation?", "options": ["An HTTP 422 Unprocessable Entity JSON response with field-level error messages", "An HTTP 200 OK with an empty HTML page", "A database dump"], "answer": 0, "explanation": "Laravel inspects the `Accept` header and formats validation errors as structured 422 JSON automatically."}]}
+/>

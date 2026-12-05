@@ -1,0 +1,50 @@
+---
+title: "Cross-Site Scripting (XSS) & CSP"
+description: "Understand Reflected, Stored, and DOM XSS and defend with output escaping and Content-Security-Policy."
+course: "cybersecurity-essentials"
+module: "Injection & Input"
+order: 3
+durationMinutes: 8
+objectives:
+  - "Distinguish Stored, Reflected, and DOM-based XSS"
+  - "Use `textContent` and auto-escaping templates by default"
+  - "Add a strict `Content-Security-Policy` header as a second layer of defense"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Understand Reflected, Stored, and DOM XSS and defend with output escaping and Content-Security-Policy.
+
+## Code Example
+
+```javascript
+// VULNERABLE: executes attacker script tags
+// el.innerHTML = userComment;
+
+// SAFE: treats input strictly as plain text
+el.textContent = userComment;
+
+// Defense-in-depth HTTP header:
+// Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none';
+```
+
+<Callout type="tip" title="Dangerous Sinks">
+Audit every use of `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, and Blade `{!! !!}` — those are the top XSS entry points.
+</Callout>
+
+## Key Takeaways
+
+- **Distinguish Stored, Reflected, and DOM-based XSS**
+- **Use `textContent` and auto-escaping templates by default**
+- **Add a strict `Content-Security-Policy` header as a second layer of defense**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Which DOM property safely inserts untrusted user text without parsing HTML or executing scripts?", "options": ["element.textContent", "element.innerHTML", "document.write()"], "answer": 0, "explanation": "`textContent` inserts raw characters directly without invoking the HTML parser."}]}
+/>

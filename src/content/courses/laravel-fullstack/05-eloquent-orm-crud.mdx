@@ -1,0 +1,58 @@
+---
+title: "Eloquent ORM CRUD, Mass Assignment & Scopes"
+description: "Query, create, update, and filter records cleanly with Eloquent while preventing mass-assignment bugs."
+course: "laravel-fullstack"
+module: "Database & Eloquent"
+order: 5
+durationMinutes: 8
+objectives:
+  - "Protect models against mass-assignment with `$fillable`"
+  - "Encapsulate repeated query filters using local scopes (`scopePublished`)"
+  - "Use `paginate()` instead of `all()` on user-facing lists"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Query, create, update, and filter records cleanly with Eloquent while preventing mass-assignment bugs.
+
+## Code Example
+
+```php
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+
+class Course extends Model {
+    protected $fillable = ['title', 'slug', 'is_published'];
+
+    public function scopePublished(Builder $query): void {
+        $query->where('is_published', true);
+    }
+}
+
+// Clean reusable query
+$courses = Course::published()->latest()->paginate(12);
+```
+
+<Callout type="tip" title="Mass Assignment Protection">
+Always define `$fillable` explicitly and pass `$request->validated()` instead of `$request->all()` into `Model::create()`.
+</Callout>
+
+## Key Takeaways
+
+- **Protect models against mass-assignment with `$fillable`**
+- **Encapsulate repeated query filters using local scopes (`scopePublished`)**
+- **Use `paginate()` instead of `all()` on user-facing lists**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why is `User::create($request->all())` dangerous if `$fillable` is not properly restricted?", "options": ["Attackers can inject extra fields like `is_admin=1` or `role=admin` into the request payload", "It makes SQLite read-only", "It skips password hashing only on GET requests"], "answer": 0, "explanation": "Allow-listing fields in `$fillable` and using `$request->validated()` prevents mass-assignment exploits."}]}
+/>

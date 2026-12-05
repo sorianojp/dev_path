@@ -1,0 +1,22 @@
+{
+  "slug": "laravel-fullstack",
+  "title": "Laravel & Modern PHP",
+  "shortTitle": "Laravel",
+  "description": "Build production web apps and REST APIs fast with Laravel: routing, Blade templates, migrations, Eloquent ORM, validation, Sanctum auth, middleware, queues, and deployment.",
+  "track": "Laravel",
+  "difficulty": "Intermediate",
+  "estimatedHours": 7,
+  "accentColor": "#ef4444",
+  "prerequisites": [
+    "PHP Essentials",
+    "SQL Essentials"
+  ],
+  "outcomes": [
+    "Architect clean MVC web apps with Laravel routes, controllers, and Blade components",
+    "Design relational schemas with migrations, factories, and Eloquent relationships without N+1 bugs",
+    "Protect forms and APIs using Form Requests, CSRF tokens, Policies, and Laravel Sanctum",
+    "Ship fast production Laravel apps with queues, API Resources, and Artisan caching"
+  ],
+  "featured": true,
+  "order": 26
+}

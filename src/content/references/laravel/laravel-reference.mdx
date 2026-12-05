@@ -1,0 +1,20 @@
+---
+title: "Laravel Quick Reference"
+category: "Laravel"
+syntax: "php artisan make:model Post -mcr; Post::with('author')->paginate(15);"
+summary: "Essential Laravel Artisan commands, routing, Blade directives, Eloquent relationships, validation, Sanctum auth, and production optimization."
+browserSupport: "Laravel 11+ / PHP 8.2+"
+---
+
+## Core Laravel & Artisan Cheat Sheet
+
+| Concept | Syntax / Command |
+| :--- | :--- |
+| Model + Migration + Resource Controller | `php artisan make:model Post -mcr` |
+| Run migrations | `php artisan migrate` |
+| Eager load (avoid N+1) | `Post::with('author')->latest()->paginate(15)` |
+| Blade escaped output | `{{ $user->name }}` |
+| CSRF form directive | `@csrf` inside every POST/PUT/DELETE form |
+| Form Request validation | `php artisan make:request StorePostRequest` |
+| API Resource | `php artisan make:resource PostResource` |
+| Production cache warm | `php artisan optimize` |

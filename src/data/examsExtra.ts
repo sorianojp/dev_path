@@ -1841,4 +1841,284 @@ export const EXTRA_EXAM_QUESTIONS: Record<string, ExamQuestion[]> = {
       explanation: 'The Entry API avoids double hash lookups when updating counters or grouped values.',
     },
   ],
+  'laravel-fullstack': [
+    {
+      question: 'Which Artisan command creates a Model along with its Migration and Resource Controller in one step?',
+      options: ['php artisan make:model Post -mcr', 'php artisan new:post --all', 'composer make:model Post'],
+      answer: 0,
+      explanation: 'The -m, -c, and -r flags generate the migration, controller, and resourceful CRUD methods together.',
+    },
+    {
+      question: 'Why does Laravel require `@csrf` inside HTML POST forms?',
+      options: [
+        'To protect against Cross-Site Request Forgery by verifying a session-bound token on state-changing requests',
+        'To compress form inputs before sending',
+        'To encrypt the SQLite database file',
+      ],
+      answer: 0,
+      explanation: 'VerifyCsrfToken middleware rejects POST/PUT/DELETE requests that lack a valid session CSRF token.',
+    },
+    {
+      question: 'What problem does `Post::with("author")->get()` solve in Eloquent?',
+      options: [
+        'The N+1 query problem, by eager-loading related authors in 2 queries instead of 1 + N queries',
+        'It deletes duplicate authors automatically',
+        'It converts SQL tables to JSON files',
+      ],
+      answer: 0,
+      explanation: 'Eager loading with with() batches relationship lookups into a single WHERE IN query.',
+    },
+    {
+      question: 'Why should you define `$fillable` on an Eloquent model?',
+      options: [
+        'To prevent mass-assignment vulnerabilities by allow-listing which attributes can be set via create() or update()',
+        'To make columns nullable in MySQL',
+        'To speed up Blade template rendering',
+      ],
+      answer: 0,
+      explanation: 'Without $fillable or $guarded, attackers could inject fields like is_admin=1 into request payloads.',
+    },
+    {
+      question: 'What is the difference between `{{ $name }}` and `{!! $html !!}` in Blade?',
+      options: [
+        '{{ }} escapes HTML entities automatically to prevent XSS, whereas {!! !!} outputs raw unescaped HTML',
+        'Both escape HTML identically',
+        '{!! !!} only works for numbers',
+      ],
+      answer: 0,
+      explanation: 'Always use {{ }} for user-supplied strings so scripts cannot execute in the browser.',
+    },
+    {
+      question: 'Which Laravel feature lets you extract request validation and authorization rules out of controllers?',
+      options: ['Form Request classes (php artisan make:request)', 'Blade components', 'Database seeders'],
+      answer: 0,
+      explanation: 'Form Request classes keep controllers slim and automatically return 422 JSON or redirect errors on failure.',
+    },
+    {
+      question: 'How does Route Model Binding (`Route::get("/posts/{post}", ...)`) simplify controller code?',
+      options: [
+        'Laravel automatically queries the Post by ID (or slug) and returns 404 if not found before the controller runs',
+        'It skips all database queries',
+        'It disables middleware on that route',
+      ],
+      answer: 0,
+      explanation: 'Implicit Route Model Binding eliminates repetitive findOrFail() boilerplate.',
+    },
+    {
+      question: 'What is Laravel Sanctum primarily used for?',
+      options: [
+        'Lightweight API token authentication and SPA cookie-based authentication',
+        'Compiling Tailwind CSS assets',
+        'Sending SMS notifications',
+      ],
+      answer: 0,
+      explanation: 'Sanctum provides simple personal access tokens for mobile/API clients and first-party SPA auth.',
+    },
+    {
+      question: 'Why should `.env` values be accessed via `config("services.stripe.key")` instead of `env()` inside app code?',
+      options: [
+        'When `php artisan config:cache` is enabled in production, env() returns null outside config/ files',
+        'config() encrypts every string with AES-256',
+        'env() only works on Windows',
+      ],
+      answer: 0,
+      explanation: 'Caching config merges config/*.php into one fast file and stops loading .env on every request.',
+    },
+    {
+      question: 'What does `php artisan migrate:fresh --seed` do?',
+      options: [
+        'Drops all tables, re-runs every migration from scratch, and executes DatabaseSeeder (dev/testing only)',
+        'Backs up production data to S3',
+        'Optimizes Composer autoloader',
+      ],
+      answer: 0,
+      explanation: 'Never run migrate:fresh on production — it drops every table before recreating them.',
+    },
+    {
+      question: 'Which layer in Laravel runs before or after a controller to handle auth checks, logging, or rate limiting?',
+      options: ['Middleware', 'Migrations', 'Factories'],
+      answer: 0,
+      explanation: 'Middleware wraps the HTTP request pipeline cleanly across route groups.',
+    },
+    {
+      question: 'Why use Laravel Queues (`ShouldQueue`) for sending emails or generating PDFs?',
+      options: [
+        'To offload slow work to background workers so HTTP responses stay fast for users',
+        'To bypass database validation',
+        'To disable HTTPS on API routes',
+      ],
+      answer: 0,
+      explanation: 'Async job queues prevent timeouts and keep page loads snappy under load.',
+    },
+    {
+      question: 'What does an Eloquent API Resource (`php artisan make:resource`) provide?',
+      options: [
+        'A clean transformation layer controlling exactly which model fields are serialized to JSON',
+        'Automatic SQL table indexing',
+        'A CSS grid layout helper',
+      ],
+      answer: 0,
+      explanation: 'API Resources prevent accidentally leaking sensitive columns like password hashes or internal flags.',
+    },
+    {
+      question: 'Which helper hashes passwords safely in Laravel?',
+      options: ['Hash::make($password)', 'md5($password)', 'base64_encode($password)'],
+      answer: 0,
+      explanation: 'Hash::make uses bcrypt or Argon2 with per-password salts, unlike fast broken hashes like MD5.',
+    },
+    {
+      question: 'Which Artisan command warms route, config, and view caches for production deployment?',
+      options: ['php artisan optimize', 'php artisan serve', 'php artisan tinker'],
+      answer: 0,
+      explanation: 'php artisan optimize caches configuration, routes, events, and views for maximum production speed.',
+    },
+  ],
+  'cybersecurity-essentials': [
+    {
+      question: 'What is the most reliable defense against SQL Injection (SQLi)?',
+      options: [
+        'Parameterized queries / prepared statements that separate SQL code from user data',
+        'Hiding the database table names in CSS',
+        'Stripping spaces with string replace',
+      ],
+      answer: 0,
+      explanation: 'Prepared statements bind user input strictly as data values, never executable SQL syntax.',
+    },
+    {
+      question: 'How does Stored Cross-Site Scripting (XSS) execute malicious JavaScript?',
+      options: [
+        'Unsanitized user input is saved to the database and rendered as raw HTML in other users\' browsers',
+        'An attacker guesses your Wi-Fi password',
+        'A server runs out of disk space',
+      ],
+      answer: 0,
+      explanation: 'Context-aware output encoding (escaping HTML) plus Content-Security-Policy (CSP) stops XSS.',
+    },
+    {
+      question: 'Which cookie flags best protect a session cookie from JavaScript theft and MITM interception?',
+      options: ['HttpOnly, Secure, and SameSite=Lax (or Strict)', 'Public and Expires=never', 'None of the above'],
+      answer: 0,
+      explanation: 'HttpOnly blocks document.cookie access (XSS), Secure enforces HTTPS, and SameSite mitigates CSRF.',
+    },
+    {
+      question: 'Why must passwords be stored using Argon2id, bcrypt, or PBKDF2 instead of SHA-256?',
+      options: [
+        'Password hashing algorithms are intentionally slow and salted, resisting GPU brute-force attacks',
+        'SHA-256 cannot hash strings longer than 8 characters',
+        'bcrypt is reversible so admins can read passwords',
+      ],
+      answer: 0,
+      explanation: 'Fast hashes like SHA-256 allow billions of guesses per second on modern GPUs if a DB leaks.',
+    },
+    {
+      question: 'What is an IDOR (Insecure Direct Object Reference) vulnerability?',
+      options: [
+        'Changing an ID in a URL or request (e.g. /orders/102) lets a user access another user\'s data due to missing authorization checks',
+        'Using an outdated CSS framework',
+        'Forgetting to add alt text to images',
+      ],
+      answer: 0,
+      explanation: 'Always enforce server-side ownership checks (e.g. WHERE id = ? AND user_id = current_user).',
+    },
+    {
+      question: 'Why should `.env` files never be committed to Git repositories?',
+      options: [
+        'Secrets in Git history remain exposed to anyone with repo access (or public scanners within seconds)',
+        'Git cannot track files starting with a dot',
+        '.env files break npm install',
+      ],
+      answer: 0,
+      explanation: 'Keep .env in .gitignore and rotate any leaked key immediately — deleting it in a later commit does not erase Git history.',
+    },
+    {
+      question: 'What does a strict `Content-Security-Policy` (CSP) header help prevent?',
+      options: [
+        'Execution of unauthorized inline or third-party scripts even if an XSS injection occurs',
+        'Slow SQL queries',
+        'DNS propagation delays',
+      ],
+      answer: 0,
+      explanation: 'CSP acts as defense-in-depth by restricting which origins are allowed to load scripts, styles, and frames.',
+    },
+    {
+      question: 'What is the difference between Authentication and Authorization?',
+      options: [
+        'Authentication verifies WHO you are; Authorization verifies WHAT you are allowed to do',
+        'They are exact synonyms',
+        'Authorization happens only on the frontend',
+      ],
+      answer: 0,
+      explanation: 'A logged-in user (authenticated) still must be authorized before accessing admin routes or other users\' records.',
+    },
+    {
+      question: 'Why should secret token comparisons use `hmac.compare_digest` / `crypto.timingSafeEqual`?',
+      options: [
+        'To prevent timing side-channel attacks that leak secret bytes based on comparison duration',
+        'Because == does not work on strings',
+        'To compress the token',
+      ],
+      answer: 0,
+      explanation: 'Constant-time comparison takes the same time regardless of where two strings first differ.',
+    },
+    {
+      question: 'What does rate limiting on `/api/login` primarily defend against?',
+      options: [
+        'Credential stuffing and brute-force password guessing attacks',
+        'SQL syntax errors',
+        'Broken CSS media queries',
+      ],
+      answer: 0,
+      explanation: 'Throttling repeated login attempts per IP/account slows automated password spraying dramatically.',
+    },
+    {
+      question: 'Why is validating user input ONLY in frontend JavaScript unsafe?',
+      options: [
+        'Attackers can bypass the browser completely using curl, Postman, or modified requests',
+        'JavaScript cannot run regular expressions',
+        'Browsers disable validation on HTTPS',
+      ],
+      answer: 0,
+      explanation: 'Frontend validation is for UX; security validation and authorization must always be enforced on the server.',
+    },
+    {
+      question: 'What is the Principle of Least Privilege?',
+      options: [
+        'Granting each user, service, and API token only the minimum permissions required for its job',
+        'Giving every developer root SSH access for convenience',
+        'Storing all services under one admin password',
+      ],
+      answer: 0,
+      explanation: 'Least privilege limits blast radius if a single account, container, or API key is compromised.',
+    },
+    {
+      question: 'What does HTTPS (TLS) protect in transit?',
+      options: [
+        'Confidentiality (encryption), integrity (tamper detection), and server identity (certificates) between client and server',
+        'Only image files, not JSON payloads',
+        'SQL injection inside the database',
+      ],
+      answer: 0,
+      explanation: 'TLS prevents eavesdropping and packet modification on public Wi-Fi and intermediate networks.',
+    },
+    {
+      question: 'What is SSRF (Server-Side Request Forgery)?',
+      options: [
+        'Tricking a backend server into making HTTP requests to internal/private addresses like 169.254.169.254 or localhost',
+        'A typo in a React component',
+        'Forgetting to minify JavaScript',
+      ],
+      answer: 0,
+      explanation: 'Validate and allow-list outbound URLs and block private IP ranges whenever a server fetches user-supplied URLs.',
+    },
+    {
+      question: 'What is the first thing you should do if an API key or database password is accidentally pushed to a public GitHub repo?',
+      options: [
+        'Revoke and rotate the leaked credential immediately, then scrub history and audit access logs',
+        'Just push a second commit deleting the line and keep the same key',
+        'Rename the repository and do nothing else',
+      ],
+      answer: 0,
+      explanation: 'Automated bots scrape public GitHub commits within seconds — assume any pushed secret is compromised immediately.',
+    },
+  ],
 };

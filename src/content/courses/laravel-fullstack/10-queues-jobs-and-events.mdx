@@ -1,0 +1,60 @@
+---
+title: "Queues, Background Jobs & Scheduled Tasks"
+description: "Offload slow work like emails, webhooks, and PDF rendering to background queue workers."
+course: "laravel-fullstack"
+module: "Production Laravel"
+order: 10
+durationMinutes: 8
+objectives:
+  - "Implement `ShouldQueue` jobs with `$tries` and backoff retries"
+  - "Run queue workers reliably under Supervisor in production"
+  - "Schedule recurring maintenance tasks in `routes/console.php`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Offload slow work like emails, webhooks, and PDF rendering to background queue workers.
+
+## Code Example
+
+```php
+<?php
+namespace App\Jobs;
+
+use App\Models\Certificate;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Queue\Queueable;
+
+class SendCertificateEmail implements ShouldQueue {
+    use Queueable;
+
+    public int $tries = 3;
+
+    public function __construct(public Certificate $certificate) {}
+
+    public function handle(): void {
+        // Mail::to($this->certificate->email)->send(...);
+    }
+}
+```
+
+<Callout type="tip" title="Fast Requests">
+Never block an HTTP request waiting on an external SMTP server or third-party API — dispatch a queued job and return immediately.
+</Callout>
+
+## Key Takeaways
+
+- **Implement `ShouldQueue` jobs with `$tries` and backoff retries**
+- **Run queue workers reliably under Supervisor in production**
+- **Schedule recurring maintenance tasks in `routes/console.php`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why should sending transactional emails or generating large PDFs run on a Laravel Queue?", "options": ["So HTTP responses return in milliseconds while background workers handle slow I/O with automatic retries", "Because PHP cannot send emails synchronously", "To bypass CSRF validation"], "answer": 0, "explanation": "Queues keep user-facing latency low and recover cleanly if an external mail provider hiccups."}]}
+/>

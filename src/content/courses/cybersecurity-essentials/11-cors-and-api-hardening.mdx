@@ -1,0 +1,46 @@
+---
+title: "CORS Policies & Safe Error Handling"
+description: "Configure Cross-Origin Resource Sharing safely and stop leaking stack traces to attackers."
+course: "cybersecurity-essentials"
+module: "Infrastructure & Ops"
+order: 11
+durationMinutes: 8
+objectives:
+  - "Understand how browser CORS preflight (`OPTIONS`) checks work"
+  - "Prevent user enumeration on login and password-reset endpoints"
+  - "Hide internal stack traces and SQL errors in production responses"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Configure Cross-Origin Resource Sharing safely and stop leaking stack traces to attackers.
+
+## Code Example
+
+```text
+Safe API Error Handling:
+- Return generic client messages: { "error": "Invalid email or password." }
+- Log full stack traces ONLY to private server logs (journald / Sentry)
+- Never combine Access-Control-Allow-Origin: * with Access-Control-Allow-Credentials: true
+```
+
+<Callout type="tip" title="Avoid User Enumeration">
+Return the exact same `Invalid email or password.` message whether the email doesn't exist or the password is wrong.
+</Callout>
+
+## Key Takeaways
+
+- **Understand how browser CORS preflight (`OPTIONS`) checks work**
+- **Prevent user enumeration on login and password-reset endpoints**
+- **Hide internal stack traces and SQL errors in production responses**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why should a login endpoint return `Invalid email or password` instead of `Email not found`?", "options": ["To prevent attackers from enumerating which email addresses have registered accounts", "Because SQLite cannot tell if a row exists", "To make JSON responses smaller"], "answer": 0, "explanation": "Generic auth errors stop account enumeration used in targeted phishing and credential stuffing."}]}
+/>

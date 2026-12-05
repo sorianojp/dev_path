@@ -1,0 +1,50 @@
+---
+title: "SQL Injection (SQLi) & Parameterized Queries"
+description: "See how string concatenation turns user input into SQL commands, and eliminate SQLi permanently."
+course: "cybersecurity-essentials"
+module: "Injection & Input"
+order: 2
+durationMinutes: 8
+objectives:
+  - "Recognize how `' OR '1'='1` alters query logic when strings are concatenated"
+  - "Use prepared statements / parameterized queries in Python, PHP, Node, and Java"
+  - "Use allow-lists for dynamic table or column names"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+See how string concatenation turns user input into SQL commands, and eliminate SQLi permanently.
+
+## Code Example
+
+```python
+# VULNERABLE: attacker enters "' OR '1'='1' --"
+# cursor.execute(f"SELECT * FROM users WHERE email = '{email}'")
+
+# SAFE: parameterized query binds input strictly as data
+cursor.execute(
+    "SELECT id, email, name FROM users WHERE email = ?",
+    (email,),
+)
+```
+
+<Callout type="tip" title="Zero Exceptions">
+Never concatenate user input into SQL — not even inside `ORDER BY` or `LIMIT`. For dynamic sort columns, map against a strict server-side allow-list.
+</Callout>
+
+## Key Takeaways
+
+- **Recognize how `' OR '1'='1` alters query logic when strings are concatenated**
+- **Use prepared statements / parameterized queries in Python, PHP, Node, and Java**
+- **Use allow-lists for dynamic table or column names**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why do parameterized queries stop SQL Injection?", "options": ["The database engine compiles the SQL structure separately and treats bound parameters strictly as literal data", "They remove all vowels from the query", "They encrypt the SQL table name"], "answer": 0, "explanation": "Because the SQL grammar is parsed before parameter values are bound, injected quotes cannot change query syntax."}]}
+/>

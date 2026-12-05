@@ -1,0 +1,52 @@
+---
+title: "Routing, Route Model Binding & Controllers"
+description: "Define clean RESTful routes, group middleware, and inject Eloquent models automatically via Route Model Binding."
+course: "laravel-fullstack"
+module: "Core Laravel"
+order: 2
+durationMinutes: 8
+objectives:
+  - "Map HTTP verbs to controller actions cleanly in `routes/web.php` and `routes/api.php`"
+  - "Use implicit Route Model Binding (`{course:slug}`) to avoid manual `findOrFail()` calls"
+  - "Organize CRUD endpoints with `Route::resource()` and route groups"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Define clean RESTful routes, group middleware, and inject Eloquent models automatically via Route Model Binding.
+
+## Code Example
+
+```php
+<?php
+use App\Http\Controllers\CourseController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+Route::get('/courses/{course:slug}', [CourseController::class, 'show'])->name('courses.show');
+
+Route::middleware('auth')->group(function () {
+    Route::resource('notes', NoteController::class)->except(['show']);
+});
+```
+
+<Callout type="tip" title="Clean Routes">
+Named routes like `route('courses.show', $course)` keep your links working even if you later change the URL path.
+</Callout>
+
+## Key Takeaways
+
+- **Map HTTP verbs to controller actions cleanly in `routes/web.php` and `routes/api.php`**
+- **Use implicit Route Model Binding (`{course:slug}`) to avoid manual `findOrFail()` calls**
+- **Organize CRUD endpoints with `Route::resource()` and route groups**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What happens when a route uses `{post}` with a typed `Post $post` controller parameter and the ID does not exist?", "options": ["Laravel automatically returns a 404 Not Found response before running the controller", "Laravel passes an empty array into the controller", "The server crashes with a syntax error"], "answer": 0, "explanation": "Implicit Route Model Binding handles both the database lookup and the 404 response automatically."}]}
+/>

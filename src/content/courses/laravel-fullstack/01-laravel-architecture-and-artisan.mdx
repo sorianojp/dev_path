@@ -1,0 +1,48 @@
+---
+title: "Laravel Architecture, MVC & Artisan CLI"
+description: "Understand Laravel's request lifecycle, folder layout, Composer autoloading, and the Artisan CLI."
+course: "laravel-fullstack"
+module: "Core Laravel"
+order: 1
+durationMinutes: 8
+objectives:
+  - "Navigate `routes/`, `app/Http/Controllers`, `app/Models`, and `resources/views`"
+  - "Use `php artisan` to scaffold models, controllers, and migrations consistently"
+  - "Understand how `public/index.php` boots the HTTP kernel and middleware stack"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Understand Laravel's request lifecycle, folder layout, Composer autoloading, and the Artisan CLI.
+
+## Code Example
+
+```php
+// Create a new Laravel project and start the local server
+// composer create-project laravel/laravel devpath-app
+// cd devpath-app && php artisan serve
+
+// Inspect all registered routes from the terminal
+// php artisan route:list
+```
+
+<Callout type="tip" title="Artisan Tip">
+Run `php artisan list` whenever you forget a generator command. Using `-mcr` on `make:model` scaffolds the model, migration, and resource controller in one shot.
+</Callout>
+
+## Key Takeaways
+
+- **Navigate `routes/`, `app/Http/Controllers`, `app/Models`, and `resources/views`**
+- **Use `php artisan` to scaffold models, controllers, and migrations consistently**
+- **Understand how `public/index.php` boots the HTTP kernel and middleware stack**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Which Artisan command creates a Model, Migration, and Resource Controller together?", "options": ["php artisan make:model Post -mcr", "php artisan create:post", "composer model Post"], "answer": 0, "explanation": "The `-m`, `-c`, and `-r` flags generate the migration, controller, and standard CRUD methods."}]}
+/>

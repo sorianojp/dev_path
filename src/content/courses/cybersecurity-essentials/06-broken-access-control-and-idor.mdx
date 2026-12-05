@@ -1,0 +1,48 @@
+---
+title: "Broken Access Control, IDOR & Least Privilege"
+description: "Eliminate the #1 OWASP vulnerability by enforcing object-level authorization on every single endpoint."
+course: "cybersecurity-essentials"
+module: "Auth & Access Control"
+order: 6
+durationMinutes: 8
+objectives:
+  - "Spot and fix IDOR vulnerabilities on `/api/orders/:id` style endpoints"
+  - "Apply the Principle of Least Privilege to database users and API keys"
+  - "Deny by default on admin and internal routes"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Eliminate the #1 OWASP vulnerability by enforcing object-level authorization on every single endpoint.
+
+## Code Example
+
+```sql
+-- VULNERABLE: trusts client-supplied invoice_id alone
+-- SELECT * FROM invoices WHERE id = ?;
+
+-- SAFE: scopes query to the authenticated user
+SELECT * FROM invoices
+WHERE id = ? AND user_id = ?;
+```
+
+<Callout type="tip" title="Check Both AuthN and AuthZ">
+Being logged in (Authentication) does not mean you own resource `#42` (Authorization). Always scope queries by the authenticated `user_id`.
+</Callout>
+
+## Key Takeaways
+
+- **Spot and fix IDOR vulnerabilities on `/api/orders/:id` style endpoints**
+- **Apply the Principle of Least Privilege to database users and API keys**
+- **Deny by default on admin and internal routes**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "A user changes `/api/invoices/104` to `/api/invoices/105` and sees someone else's invoice. What vulnerability is this?", "options": ["IDOR (Insecure Direct Object Reference / Broken Access Control)", "Buffer Overflow", "DNS Spoofing"], "answer": 0, "explanation": "The server failed to verify that invoice `105` belongs to the authenticated user."}]}
+/>
