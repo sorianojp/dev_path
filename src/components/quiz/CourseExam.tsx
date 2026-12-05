@@ -162,6 +162,7 @@ export default function CourseExam({
   const [gcashName, setGcashName] = useState('JP Soriano');
   const [gcashQrUrl, setGcashQrUrl] = useState('');
   const [mayaNumber, setMayaNumber] = useState('');
+  const [mayaQrUrl, setMayaQrUrl] = useState('');
   const [showPayPanel, setShowPayPanel] = useState(false);
   const [payMethod, setPayMethod] = useState<'gcash' | 'maya'>('gcash');
   const [payRefNo, setPayRefNo] = useState('');
@@ -218,6 +219,7 @@ export default function CourseExam({
       setGcashName(cfg.gcashName || 'JP Soriano');
       setGcashQrUrl(cfg.gcashQrUrl || '');
       setMayaNumber(cfg.mayaNumber || '');
+      setMayaQrUrl(cfg.mayaQrUrl || '');
       if (session?.user?.email && !payEmail) setPayEmail(session.user.email);
       const paidNow = Boolean(verified?.isPaid);
       setCertPaid(paidNow);
@@ -616,12 +618,20 @@ export default function CourseExam({
                     )}
                   </div>
                 </div>
-                {gcashQrUrl && (
-                  <img
-                    src={gcashQrUrl}
-                    alt="GCash QR Code"
-                    className="h-36 w-36 rounded-xl border border-[var(--border)] bg-white object-contain p-1.5"
-                  />
+                {(payMethod === 'maya' ? mayaQrUrl : gcashQrUrl) && (
+                  <a
+                    href={payMethod === 'maya' ? mayaQrUrl : gcashQrUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Click to enlarge QR code"
+                    className="shrink-0"
+                  >
+                    <img
+                      src={payMethod === 'maya' ? mayaQrUrl : gcashQrUrl}
+                      alt={`${payMethod === 'maya' ? 'Maya' : 'GCash'} QR Code`}
+                      className="h-44 w-44 rounded-xl border border-[var(--border)] bg-white object-contain p-1.5 shadow-sm transition hover:scale-105"
+                    />
+                  </a>
                 )}
               </div>
 

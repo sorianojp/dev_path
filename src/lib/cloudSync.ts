@@ -24,6 +24,7 @@ export interface ProCheckoutConfig {
   gcashName?: string;
   gcashQrUrl?: string;
   mayaNumber?: string;
+  mayaQrUrl?: string;
   monthlyUrl: string;
   yearlyUrl: string;
   lifetimeUrl: string;

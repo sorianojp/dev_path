@@ -42,6 +42,7 @@ GCASH_NUMBER = os.environ.get("DEVPATH_GCASH_NUMBER", "")
 GCASH_NAME = os.environ.get("DEVPATH_GCASH_NAME", "JP Soriano")
 GCASH_QR_URL = os.environ.get("DEVPATH_GCASH_QR_URL", "")
 MAYA_NUMBER = os.environ.get("DEVPATH_MAYA_NUMBER", "")
+MAYA_QR_URL = os.environ.get("DEVPATH_MAYA_QR_URL", "")
 WANDBOX_URL = "https://wandbox.org/api/compile.json"
 TZ_UTC8 = timezone(timedelta(hours=8))
 
@@ -621,6 +622,7 @@ class DevPathHandler(BaseHTTPRequestHandler):
                     "gcashName": GCASH_NAME,
                     "gcashQrUrl": GCASH_QR_URL,
                     "mayaNumber": MAYA_NUMBER,
+                    "mayaQrUrl": MAYA_QR_URL,
                     "monthlyUrl": LS_MONTHLY_URL,
                     "yearlyUrl": LS_YEARLY_URL,
                     "lifetimeUrl": LS_LIFETIME_URL,
