@@ -22,7 +22,7 @@ export default function SampleCertificateHook() {
         <div className="lg:col-span-5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-soft)] px-3 py-1 text-xs font-bold text-[var(--success)]">
             <Award className="h-3.5 w-3.5" />
-            <span>Free · Verifiable</span>
+            <span>Verifiable</span>
           </span>
 
           <h2
