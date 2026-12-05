@@ -50,6 +50,11 @@ const palette: Record<string, string> = {
   'AI Engineering': 'from-[#ec4899] to-[#be185d]',
   Flutter: 'from-[#0284c7] to-[#0369a1]',
   Rust: 'from-[#c2410c] to-[#7c2d12]',
+  Laravel: 'from-[#ef4444] to-[#b91c1c]',
+  Cybersecurity: 'from-[#0f766e] to-[#115e59]',
+  'Tailwind CSS': 'from-[#06b6d4] to-[#0284c7]',
+  'Cloud & DevOps': 'from-[#6366f1] to-[#4338ca]',
+  'Kotlin & Android': 'from-[#7c3aed] to-[#6d28d9]',
 };
 
 const gradient = palette[track] ?? 'from-[#3b82f6] to-[#2563eb]';
@@ -115,6 +120,21 @@ const gradient = palette[track] ?? 'from-[#3b82f6] to-[#2563eb]';
     <span class={`font-mono font-black tracking-tighter ${textDims}`}>FL</span>
   ) : track === 'Rust' ? (
     <span class={`font-mono font-black tracking-tighter ${textDims}`}>RS</span>
+  ) : track === 'Laravel' ? (
+    <span class={`font-mono font-black tracking-tighter ${textDims}`}>LV</span>
+  ) : track === 'Tailwind CSS' ? (
+    <span class={`font-mono font-black tracking-tighter ${textDims}`}>TW</span>
+  ) : track === 'Kotlin & Android' ? (
+    <span class={`font-mono font-black tracking-tighter ${textDims}`}>KT</span>
+  ) : track === 'Cybersecurity' ? (
+    <svg class={iconDims} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
+  ) : track === 'Cloud & DevOps' ? (
+    <svg class={iconDims} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+    </svg>
   ) : track === 'System Design' ? (
     <svg class={iconDims} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="2" y="3" width="6" height="6" rx="1.5" />

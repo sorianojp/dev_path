@@ -1,5 +1,5 @@
-const CACHE_NAME = 'devpath-offline-v2';
-const PRECACHE_URLS = ['/', '/courses/', '/projects/', '/practice/', '/playground/', '/favicon.svg'];
+const CACHE_NAME = 'devpath-offline-v3';
+const PRECACHE_URLS = ['/', '/courses/', '/reference/', '/practice/', '/playground/', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
