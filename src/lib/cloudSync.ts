@@ -9,7 +9,42 @@ export interface CloudSession {
   user: {
     email: string;
     name: string;
+    plan?: 'free' | 'pro';
+    planStatus?: string;
+    planRenewsAt?: string;
   };
+}
+
+export interface ProCheckoutConfig {
+  enabled: boolean;
+  monthlyUrl: string;
+  yearlyUrl: string;
+  lifetimeUrl: string;
+}
+
+export async function fetchProConfig(): Promise<ProCheckoutConfig> {
+  try {
+    const res = await fetch(`${getApiBase()}/api/pro/config`);
+    if (!res.ok) return { enabled: false, monthlyUrl: '', yearlyUrl: '', lifetimeUrl: '' };
+    return (await res.json()) as ProCheckoutConfig;
+  } catch {
+    return { enabled: false, monthlyUrl: '', yearlyUrl: '', lifetimeUrl: '' };
+  }
+}
+
+export async function fetchCurrentUser(
+  token: string
+): Promise<CloudSession['user'] | null> {
+  try {
+    const res = await fetch(`${getApiBase()}/api/progress`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { user?: CloudSession['user'] };
+    return data.user ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export interface VerifiedCertificate {

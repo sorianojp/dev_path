@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Award, Bookmark, BookOpen, CheckCircle2, Download, Flame, Printer, ShieldCheck, StickyNote, Trash2 } from 'lucide-react';
+import { ArrowRight, Award, Bookmark, BookOpen, CheckCircle2, Crown, Download, FileText, Flame, Printer, ShieldCheck, StickyNote, Trash2 } from 'lucide-react';
 import CloudSyncPanel from '@/components/progress/CloudSyncPanel';
 import { getCloudSession } from '@/lib/cloudSync';
 import {
@@ -10,6 +10,7 @@ import {
   type ProgressState,
 } from '@/lib/progress';
 import { printOfficialTranscript } from '@/lib/transcript';
+import { printProDeveloperResume } from '@/lib/resume';
 import CertificateShareBar from '@/components/progress/CertificateShareBar';
 
 interface CourseSummary {
@@ -110,40 +111,82 @@ export default function ProgressDashboard({ courses }: Props) {
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-extrabold text-[var(--text)]">Earned Certificates</h2>
-          <button
-            type="button"
-            onClick={() => {
-              const session = getCloudSession();
-              const certList = earnedCertificates.map(({ course, exam }) => ({
-                certId: exam?.certificateId ?? 'VERIFIED',
-                courseTitle: course.title,
-                score: exam?.bestScore ?? 100,
-                issuedAt: exam?.passedAt?.slice(0, 10),
-              }));
-              const trackRows = courses
-                .map((c) => ({
-                  title: c.title,
-                  completedLessons: c.lessons.filter((l) => Boolean(state.completed[l.key])).length,
-                  totalLessons: c.lessons.length,
-                }))
-                .filter((t) => t.completedLessons > 0);
-              printOfficialTranscript({
-                learnerName:
-                  session?.user.name ||
-                  earnedCertificates[0]?.exam?.learnerName ||
-                  'DevPath Learner',
-                completedLessons: Object.keys(state.completed).length,
-                solvedChallenges: Object.keys(state.solvedChallenges ?? {}).length,
-                activeDays: (state.activityDays ?? []).length,
-                certificates: certList,
-                tracks: trackRows,
-              });
-            }}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
-          >
-            <Printer className="h-3.5 w-3.5" />
-            <span>Print Official Transcript (PDF)</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {getCloudSession()?.user.plan === 'pro' ? (
+              <button
+                type="button"
+                onClick={() => {
+                  const session = getCloudSession();
+                  const certList = earnedCertificates.map(({ course, exam }) => ({
+                    certId: exam?.certificateId ?? 'VERIFIED',
+                    courseTitle: course.title,
+                    score: exam?.bestScore ?? 100,
+                    issuedAt: exam?.passedAt?.slice(0, 10) ?? new Date().toISOString().slice(0, 10),
+                  }));
+                  const completedTracks = courses
+                    .filter((c) => c.lessons.some((l) => Boolean(state.completed[l.key])))
+                    .map((c) => c.title);
+                  printProDeveloperResume({
+                    fullName:
+                      session?.user.name ||
+                      earnedCertificates[0]?.exam?.learnerName ||
+                      'DevPath Learner',
+                    email: session?.user.email || '',
+                    completedTracks,
+                    completedLessonsCount: Object.keys(state.completed).length,
+                    solvedChallengesCount: Object.keys(state.solvedChallenges ?? {}).length,
+                    certificates: certList,
+                  });
+                }}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-2xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                <span>Pro ATS Resume (PDF)</span>
+              </button>
+            ) : (
+              <a
+                href="/pro"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-2xl bg-[var(--accent-soft)] px-4 py-2 text-xs font-semibold text-[var(--accent)] transition hover:opacity-90"
+              >
+                <Crown className="h-3.5 w-3.5" />
+                <span>Unlock Pro Resume PDF</span>
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                const session = getCloudSession();
+                const certList = earnedCertificates.map(({ course, exam }) => ({
+                  certId: exam?.certificateId ?? 'VERIFIED',
+                  courseTitle: course.title,
+                  score: exam?.bestScore ?? 100,
+                  issuedAt: exam?.passedAt?.slice(0, 10),
+                }));
+                const trackRows = courses
+                  .map((c) => ({
+                    title: c.title,
+                    completedLessons: c.lessons.filter((l) => Boolean(state.completed[l.key])).length,
+                    totalLessons: c.lessons.length,
+                  }))
+                  .filter((t) => t.completedLessons > 0);
+                printOfficialTranscript({
+                  learnerName:
+                    session?.user.name ||
+                    earnedCertificates[0]?.exam?.learnerName ||
+                    'DevPath Learner',
+                  completedLessons: Object.keys(state.completed).length,
+                  solvedChallenges: Object.keys(state.solvedChallenges ?? {}).length,
+                  activeDays: (state.activityDays ?? []).length,
+                  certificates: certList,
+                  tracks: trackRows,
+                });
+              }}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-4 py-2 text-xs font-semibold text-[var(--text)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              <span>Print Official Transcript (PDF)</span>
+            </button>
+          </div>
         </div>
         {earnedCertificates.length === 0 ? (
           <div className="mt-4 rounded-3xl bg-[var(--bg-elevated)] p-6 text-sm text-[var(--text-muted)]">

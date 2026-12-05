@@ -17,6 +17,7 @@ interface AdminStats {
     totalViews: number;
     todayViews: number;
     totalUsers: number;
+    totalProUsers?: number;
     totalCertificates: number;
     totalRuns: number;
     avgExamScore: number;
@@ -340,7 +341,14 @@ export default function AdminDashboard() {
                   })
                   .map((a) => (
                     <tr key={a.id}>
-                      <td className="py-3 pr-4 font-semibold text-[var(--text)]">{a.name}</td>
+                      <td className="py-3 pr-4 font-semibold text-[var(--text)]">
+                        <span>{a.name}</span>
+                        {(a as { plan?: string }).plan === 'pro' && (
+                          <span className="ml-2 inline-flex items-center rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">
+                            PRO
+                          </span>
+                        )}
+                      </td>
                       <td className="py-3 pr-4 font-mono text-xs text-[var(--text-muted)]">{a.email}</td>
                       <td className="py-3 pr-4 text-xs">
                         {a.handle ? (

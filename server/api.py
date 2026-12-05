@@ -33,6 +33,10 @@ PORT = int(os.environ.get("DEVPATH_PORT", os.environ.get("SKILLFORGE_PORT", "878
 DB_PATH = os.environ.get("DEVPATH_DB", os.environ.get("SKILLFORGE_DB", "/var/lib/devpath/devpath.db"))
 WEB_ROOT = os.environ.get("DEVPATH_WEB_ROOT", "/var/www/devpath")
 ADMIN_KEY = os.environ.get("DEVPATH_ADMIN_KEY", "")
+LS_WEBHOOK_SECRET = os.environ.get("LEMONSQUEEZY_WEBHOOK_SECRET", "")
+LS_MONTHLY_URL = os.environ.get("LEMONSQUEEZY_MONTHLY_URL", "")
+LS_YEARLY_URL = os.environ.get("LEMONSQUEEZY_YEARLY_URL", "")
+LS_LIFETIME_URL = os.environ.get("LEMONSQUEEZY_LIFETIME_URL", "")
 WANDBOX_URL = "https://wandbox.org/api/compile.json"
 TZ_UTC8 = timezone(timedelta(hours=8))
 
@@ -218,16 +222,33 @@ def init_db() -> None:
             );
             """
         )
-        # Safe additive migrations for public learner profiles
+        # Safe additive migrations for public learner profiles & DevPath Pro billing
         for col_sql in [
             "ALTER TABLE users ADD COLUMN handle TEXT",
             "ALTER TABLE users ADD COLUMN bio TEXT NOT NULL DEFAULT ''",
             "ALTER TABLE users ADD COLUMN is_public INTEGER NOT NULL DEFAULT 0",
+            "ALTER TABLE users ADD COLUMN plan TEXT NOT NULL DEFAULT 'free'",
+            "ALTER TABLE users ADD COLUMN plan_status TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE users ADD COLUMN ls_customer_id TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE users ADD COLUMN ls_subscription_id TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE users ADD COLUMN plan_renews_at TEXT NOT NULL DEFAULT ''",
         ]:
             try:
                 conn.execute(col_sql)
             except sqlite3.OperationalError:
                 pass
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS pending_pro_grants (
+                email TEXT PRIMARY KEY,
+                plan_status TEXT NOT NULL DEFAULT 'active',
+                ls_customer_id TEXT NOT NULL DEFAULT '',
+                ls_subscription_id TEXT NOT NULL DEFAULT '',
+                plan_renews_at TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL
+            )
+            """
+        )
         conn.execute(
             "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_handle ON users(handle) WHERE handle IS NOT NULL AND handle != ''"
         )
@@ -322,8 +343,9 @@ def get_admin_stats() -> dict:
             ).fetchall()
         ]
         accounts = []
+        total_pro_users = 0
         for r in conn.execute(
-            "SELECT id, name, email, handle, is_public, progress_json, updated_at FROM users ORDER BY id DESC LIMIT 100"
+            "SELECT id, name, email, handle, is_public, progress_json, updated_at, plan FROM users ORDER BY id DESC LIMIT 100"
         ).fetchall():
             try:
                 prog = json.loads(r[5] or "{}")
@@ -335,6 +357,9 @@ def get_admin_stats() -> dict:
                 for rec in exams.values()
                 if isinstance(rec, dict) and rec.get("passed") and rec.get("certificateId")
             )
+            plan = r[7] or "free"
+            if plan == "pro":
+                total_pro_users += 1
             accounts.append(
                 {
                     "id": r[0],
@@ -342,6 +367,7 @@ def get_admin_stats() -> dict:
                     "email": r[2],
                     "handle": r[3] or "",
                     "isPublic": bool(r[4]),
+                    "plan": plan,
                     "completedLessons": len(prog.get("completed") or {}),
                     "solvedChallenges": len(prog.get("solvedChallenges") or {}),
                     "totalCertificates": certs,
@@ -356,6 +382,7 @@ def get_admin_stats() -> dict:
             "totalViews": int(total_views),
             "todayViews": int(today_views),
             "totalUsers": int(total_users),
+            "totalProUsers": int(total_pro_users),
             "totalCertificates": int(total_certs),
             "totalRuns": int(total_runs),
             "avgExamScore": avg_exam_score,
@@ -535,6 +562,18 @@ class DevPathHandler(BaseHTTPRequestHandler):
 
         if path == "/api/health":
             self._send_json(200, {"ok": True, "service": "devpath-api"})
+            return
+
+        if path == "/api/pro/config":
+            self._send_json(
+                200,
+                {
+                    "enabled": bool(LS_MONTHLY_URL or LS_YEARLY_URL or LS_LIFETIME_URL),
+                    "monthlyUrl": LS_MONTHLY_URL,
+                    "yearlyUrl": LS_YEARLY_URL,
+                    "lifetimeUrl": LS_LIFETIME_URL,
+                },
+            )
             return
 
         if path == "/api/admin/stats":
@@ -727,7 +766,7 @@ class DevPathHandler(BaseHTTPRequestHandler):
                 return
             with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
                 row = conn.execute(
-                    "SELECT email, name, progress_json FROM users WHERE token = ?",
+                    "SELECT email, name, progress_json, plan, plan_status, plan_renews_at FROM users WHERE token = ?",
                     (token,),
                 ).fetchone()
             if not row:
@@ -736,7 +775,13 @@ class DevPathHandler(BaseHTTPRequestHandler):
             self._send_json(
                 200,
                 {
-                    "user": {"email": row[0], "name": row[1]},
+                    "user": {
+                        "email": row[0],
+                        "name": row[1],
+                        "plan": row[3] or "free",
+                        "planStatus": row[4] or "",
+                        "planRenewsAt": row[5] or "",
+                    },
                     "progress": json.loads(row[2] or "{}"),
                 },
             )
@@ -747,6 +792,96 @@ class DevPathHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:
         path = self.path.split("?")[0]
         ip = self.headers.get("X-Forwarded-For", self.client_address[0]).split(",")[0].strip()
+
+        if path == "/api/webhooks/lemonsqueezy":
+            if not LS_WEBHOOK_SECRET:
+                self._send_json(503, {"error": "Webhook secret not configured"})
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+            except ValueError:
+                self._send_json(400, {"error": "Invalid Content-Length"})
+                return
+            if length <= 0 or length > 256_000:
+                self._send_json(400, {"error": "Invalid payload size"})
+                return
+            raw_body = self.rfile.read(length)
+            sig = self.headers.get("X-Signature", "").strip()
+            expected = hmac.new(LS_WEBHOOK_SECRET.encode("utf-8"), raw_body, hashlib.sha256).hexdigest()
+            if not sig or not hmac.compare_digest(sig, expected):
+                self._send_json(401, {"error": "Invalid webhook signature"})
+                return
+            try:
+                payload = json.loads(raw_body.decode("utf-8"))
+            except Exception:
+                self._send_json(400, {"error": "Invalid JSON"})
+                return
+
+            meta = payload.get("meta") or {}
+            event_name = str(meta.get("event_name", "")).strip().lower()
+            custom_data = meta.get("custom_data") or {}
+            data = payload.get("data") or {}
+            attrs = data.get("attributes") or {}
+
+            email = str(
+                custom_data.get("user_email") or attrs.get("user_email") or ""
+            ).strip().lower()
+            if not email:
+                self._send_json(200, {"ok": True, "ignored": "no_email"})
+                return
+
+            ls_customer_id = str(attrs.get("customer_id") or "")
+            ls_sub_id = str(data.get("id") or "")
+            status = str(attrs.get("status") or "active").strip().lower()
+            renews_at = str(attrs.get("renews_at") or attrs.get("ends_at") or "")[:10]
+
+            grant_events = {"order_created", "subscription_created", "subscription_updated", "subscription_resumed"}
+            revoke_events = {"subscription_expired", "order_refunded"}
+
+            if event_name in grant_events and status not in {"expired", "refunded"}:
+                new_plan = "pro"
+            elif event_name in revoke_events or status in {"expired", "refunded"}:
+                new_plan = "free"
+            elif event_name in {"subscription_cancelled", "subscription_paused"}:
+                new_plan = "pro" if status == "cancelled" else "free"
+            else:
+                self._send_json(200, {"ok": True, "ignored": event_name})
+                return
+
+            with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
+                cur = conn.execute(
+                    """
+                    UPDATE users
+                    SET plan = ?, plan_status = ?, ls_customer_id = ?, ls_subscription_id = ?, plan_renews_at = ?, updated_at = ?
+                    WHERE email = ?
+                    """,
+                    (new_plan, status, ls_customer_id, ls_sub_id, renews_at, int(time.time()), email),
+                )
+                if cur.rowcount == 0 and new_plan == "pro":
+                    conn.execute(
+                        """
+                        INSERT INTO pending_pro_grants (email, plan_status, ls_customer_id, ls_subscription_id, plan_renews_at, created_at)
+                        VALUES (?, ?, ?, ?, ?, ?)
+                        ON CONFLICT(email) DO UPDATE SET
+                            plan_status=excluded.plan_status,
+                            ls_customer_id=excluded.ls_customer_id,
+                            ls_subscription_id=excluded.ls_subscription_id,
+                            plan_renews_at=excluded.plan_renews_at
+                        """,
+                        (
+                            email,
+                            status,
+                            ls_customer_id,
+                            ls_sub_id,
+                            renews_at,
+                            datetime.now(TZ_UTC8).strftime("%Y-%m-%d %H:%M UTC+8"),
+                        ),
+                    )
+                elif new_plan == "free":
+                    conn.execute("DELETE FROM pending_pro_grants WHERE email = ?", (email,))
+                conn.commit()
+            self._send_json(200, {"ok": True, "event": event_name, "plan": new_plan})
+            return
 
         if path == "/api/feedback":
             if not check_rate_limit(f"fb:{ip}", limit=10, window=300.0):
@@ -832,17 +967,51 @@ class DevPathHandler(BaseHTTPRequestHandler):
             pw_hash = hash_password(password, salt)
             token = secrets.token_urlsafe(32)
             progress = json.dumps(body.get("progress") or {})
+            plan = "free"
+            plan_status = ""
+            ls_cust = ""
+            ls_sub = ""
+            renews_at = ""
             try:
                 with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
+                    pending = conn.execute(
+                        "SELECT plan_status, ls_customer_id, ls_subscription_id, plan_renews_at FROM pending_pro_grants WHERE email = ?",
+                        (email,),
+                    ).fetchone()
+                    if pending:
+                        plan = "pro"
+                        plan_status, ls_cust, ls_sub, renews_at = pending
                     conn.execute(
-                        "INSERT INTO users (email, name, password_hash, salt, token, progress_json, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-                        (email, name, pw_hash, salt, token, progress, int(time.time())),
+                        """
+                        INSERT INTO users (
+                            email, name, password_hash, salt, token, progress_json, updated_at,
+                            plan, plan_status, ls_customer_id, ls_subscription_id, plan_renews_at
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        (
+                            email, name, pw_hash, salt, token, progress, int(time.time()),
+                            plan, plan_status, ls_cust, ls_sub, renews_at,
+                        ),
                     )
+                    if pending:
+                        conn.execute("DELETE FROM pending_pro_grants WHERE email = ?", (email,))
                     conn.commit()
             except sqlite3.IntegrityError:
                 self._send_json(409, {"error": "An account with this email already exists. Try signing in."})
                 return
-            self._send_json(201, {"token": token, "user": {"email": email, "name": name}})
+            self._send_json(
+                201,
+                {
+                    "token": token,
+                    "user": {
+                        "email": email,
+                        "name": name,
+                        "plan": plan,
+                        "planStatus": plan_status,
+                        "planRenewsAt": renews_at,
+                    },
+                },
+            )
             return
 
         if path == "/api/auth/login":
@@ -854,7 +1023,7 @@ class DevPathHandler(BaseHTTPRequestHandler):
             password = str(body.get("password", ""))
             with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
                 row = conn.execute(
-                    "SELECT id, email, name, password_hash, salt, token, progress_json FROM users WHERE email = ?",
+                    "SELECT id, email, name, password_hash, salt, token, progress_json, plan, plan_status, plan_renews_at FROM users WHERE email = ?",
                     (email,),
                 ).fetchone()
             if not row or hash_password(password, row[4]) != row[3]:
@@ -864,7 +1033,13 @@ class DevPathHandler(BaseHTTPRequestHandler):
                 200,
                 {
                     "token": row[5],
-                    "user": {"email": row[1], "name": row[2]},
+                    "user": {
+                        "email": row[1],
+                        "name": row[2],
+                        "plan": row[7] or "free",
+                        "planStatus": row[8] or "",
+                        "planRenewsAt": row[9] or "",
+                    },
                     "progress": json.loads(row[6] or "{}"),
                 },
             )
