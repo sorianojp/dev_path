@@ -17,6 +17,9 @@ export interface CloudSession {
 
 export interface ProCheckoutConfig {
   enabled: boolean;
+  certEnabled?: boolean;
+  certUrl?: string;
+  certPricePhp?: number;
   monthlyUrl: string;
   yearlyUrl: string;
   lifetimeUrl: string;
@@ -25,10 +28,10 @@ export interface ProCheckoutConfig {
 export async function fetchProConfig(): Promise<ProCheckoutConfig> {
   try {
     const res = await fetch(`${getApiBase()}/api/pro/config`);
-    if (!res.ok) return { enabled: false, monthlyUrl: '', yearlyUrl: '', lifetimeUrl: '' };
+    if (!res.ok) return { enabled: false, certEnabled: false, certUrl: '', certPricePhp: 49, monthlyUrl: '', yearlyUrl: '', lifetimeUrl: '' };
     return (await res.json()) as ProCheckoutConfig;
   } catch {
-    return { enabled: false, monthlyUrl: '', yearlyUrl: '', lifetimeUrl: '' };
+    return { enabled: false, certEnabled: false, certUrl: '', certPricePhp: 49, monthlyUrl: '', yearlyUrl: '', lifetimeUrl: '' };
   }
 }
 
@@ -55,6 +58,7 @@ export interface VerifiedCertificate {
   score: number;
   total: number;
   issuedAt: string;
+  isPaid?: boolean;
 }
 
 export function getApiBase(): string {

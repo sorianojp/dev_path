@@ -34,6 +34,7 @@ DB_PATH = os.environ.get("DEVPATH_DB", os.environ.get("SKILLFORGE_DB", "/var/lib
 WEB_ROOT = os.environ.get("DEVPATH_WEB_ROOT", "/var/www/devpath")
 ADMIN_KEY = os.environ.get("DEVPATH_ADMIN_KEY", "")
 LS_WEBHOOK_SECRET = os.environ.get("LEMONSQUEEZY_WEBHOOK_SECRET", "")
+LS_CERT_URL = os.environ.get("LEMONSQUEEZY_CERT_URL", "")
 LS_MONTHLY_URL = os.environ.get("LEMONSQUEEZY_MONTHLY_URL", "")
 LS_YEARLY_URL = os.environ.get("LEMONSQUEEZY_YEARLY_URL", "")
 LS_LIFETIME_URL = os.environ.get("LEMONSQUEEZY_LIFETIME_URL", "")
@@ -232,6 +233,8 @@ def init_db() -> None:
             "ALTER TABLE users ADD COLUMN ls_customer_id TEXT NOT NULL DEFAULT ''",
             "ALTER TABLE users ADD COLUMN ls_subscription_id TEXT NOT NULL DEFAULT ''",
             "ALTER TABLE users ADD COLUMN plan_renews_at TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE certificates ADD COLUMN is_paid INTEGER NOT NULL DEFAULT 0",
+            "ALTER TABLE certificates ADD COLUMN ls_order_id TEXT NOT NULL DEFAULT ''",
         ]:
             try:
                 conn.execute(col_sql)
@@ -569,6 +572,9 @@ class DevPathHandler(BaseHTTPRequestHandler):
                 200,
                 {
                     "enabled": bool(LS_MONTHLY_URL or LS_YEARLY_URL or LS_LIFETIME_URL),
+                    "certEnabled": bool(LS_CERT_URL),
+                    "certUrl": LS_CERT_URL,
+                    "certPricePhp": 49,
                     "monthlyUrl": LS_MONTHLY_URL,
                     "yearlyUrl": LS_YEARLY_URL,
                     "lifetimeUrl": LS_LIFETIME_URL,
@@ -617,7 +623,7 @@ class DevPathHandler(BaseHTTPRequestHandler):
                 return
             with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
                 row = conn.execute(
-                    "SELECT cert_id, learner_name, course_slug, course_title, score, total, issued_at FROM certificates WHERE cert_id = ?",
+                    "SELECT cert_id, learner_name, course_slug, course_title, score, total, issued_at, is_paid FROM certificates WHERE cert_id = ?",
                     (cert_id,),
                 ).fetchone()
             if not row:
@@ -633,6 +639,7 @@ class DevPathHandler(BaseHTTPRequestHandler):
                     "score": row[4],
                     "total": row[5],
                     "issuedAt": row[6],
+                    "isPaid": bool(row[7]),
                 },
             )
             return
@@ -823,6 +830,28 @@ class DevPathHandler(BaseHTTPRequestHandler):
             data = payload.get("data") or {}
             attrs = data.get("attributes") or {}
 
+            # 1) One-time per-certificate download unlock (₱49)
+            custom_cert_id = str(custom_data.get("cert_id") or "").strip()
+            if custom_cert_id:
+                ls_order_id = str(data.get("id") or "")
+                status = str(attrs.get("status") or "paid").strip().lower()
+                if event_name == "order_created" and status != "refunded":
+                    paid_flag = 1
+                elif event_name == "order_refunded" or status == "refunded":
+                    paid_flag = 0
+                else:
+                    self._send_json(200, {"ok": True, "ignored": event_name})
+                    return
+                with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
+                    conn.execute(
+                        "UPDATE certificates SET is_paid = ?, ls_order_id = ? WHERE cert_id = ?",
+                        (paid_flag, ls_order_id, custom_cert_id),
+                    )
+                    conn.commit()
+                self._send_json(200, {"ok": True, "event": event_name, "certId": custom_cert_id, "isPaid": bool(paid_flag)})
+                return
+
+            # 2) DevPath Pro subscription / lifetime grant
             email = str(
                 custom_data.get("user_email") or attrs.get("user_email") or ""
             ).strip().lower()
@@ -881,6 +910,27 @@ class DevPathHandler(BaseHTTPRequestHandler):
                     conn.execute("DELETE FROM pending_pro_grants WHERE email = ?", (email,))
                 conn.commit()
             self._send_json(200, {"ok": True, "event": event_name, "plan": new_plan})
+            return
+
+        if path.startswith("/api/admin/certificates/") and path.endswith("/unlock"):
+            provided = self.headers.get("X-Admin-Key", "").strip()
+            if not ADMIN_KEY or not provided or not hmac.compare_digest(provided, ADMIN_KEY):
+                self._send_json(401, {"error": "Invalid admin key"})
+                return
+            cert_id = path[len("/api/admin/certificates/"):-len("/unlock")].strip("/")
+            if not cert_id:
+                self._send_json(400, {"error": "Missing certificate ID"})
+                return
+            with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
+                cur = conn.execute(
+                    "UPDATE certificates SET is_paid = 1, ls_order_id = 'admin-manual' WHERE cert_id = ?",
+                    (cert_id,),
+                )
+                conn.commit()
+            if cur.rowcount == 0:
+                self._send_json(404, {"error": "Certificate not found"})
+                return
+            self._send_json(200, {"ok": True, "certId": cert_id, "isPaid": True})
             return
 
         if path == "/api/feedback":

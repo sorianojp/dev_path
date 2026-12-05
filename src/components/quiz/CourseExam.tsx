@@ -13,7 +13,14 @@ import {
   XCircle,
 } from 'lucide-react';
 import type { ExamQuestion } from '@/data/exams';
-import { registerPublicCertificate } from '@/lib/cloudSync';
+import {
+  fetchCurrentUser,
+  fetchProConfig,
+  fetchVerifiedCertificate,
+  getCloudSession,
+  registerPublicCertificate,
+  setCloudSession,
+} from '@/lib/cloudSync';
 import CertificateShareBar from '@/components/progress/CertificateShareBar';
 import {
   getExamResult,
@@ -146,6 +153,12 @@ export default function CourseExam({
   const [learnerName, setLearnerName] = useState('');
   const [downloading, setDownloading] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(EXAM_DURATION_SECONDS);
+  const [certPaid, setCertPaid] = useState(false);
+  const [isProUser, setIsProUser] = useState(false);
+  const [certCheckoutUrl, setCertCheckoutUrl] = useState('');
+  const [certPricePhp, setCertPricePhp] = useState(49);
+  const [checkingPayment, setCheckingPayment] = useState(false);
+  const [paymentMessage, setPaymentMessage] = useState('');
   const certRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -177,6 +190,58 @@ export default function CourseExam({
   const currentPercent = questions.length > 0 ? Math.round((correctCount / questions.length) * 100) : 0;
   const passedThisRun = submitted && currentPercent >= PASSING_PERCENT;
   const isUnlocked = Boolean(record?.passed || passedThisRun);
+  const activeCertId = record?.certificateId ?? `DP-${courseSlug.slice(0, 4).toUpperCase()}-VERIFIED`;
+  const canDownloadCert = Boolean(certPaid || isProUser);
+
+  const refreshPaymentStatus = async (showFeedback = false) => {
+    setCheckingPayment(true);
+    setPaymentMessage('');
+    try {
+      const session = getCloudSession();
+      const [cfg, verified, freshUser] = await Promise.all([
+        fetchProConfig(),
+        record?.certificateId ? fetchVerifiedCertificate(record.certificateId) : Promise.resolve(null),
+        session ? fetchCurrentUser(session.token) : Promise.resolve(null),
+      ]);
+      setCertCheckoutUrl(cfg.certUrl || '');
+      setCertPricePhp(cfg.certPricePhp || 49);
+      const paidNow = Boolean(verified?.isPaid);
+      setCertPaid(paidNow);
+      let proNow = session?.user?.plan === 'pro';
+      if (session && freshUser) {
+        setCloudSession({ token: session.token, user: freshUser });
+        proNow = freshUser.plan === 'pro';
+      }
+      setIsProUser(proNow);
+      if (showFeedback) {
+        setPaymentMessage(
+          paidNow || proNow
+            ? 'Payment verified! Full certificate downloads are now unlocked.'
+            : 'Payment not detected yet. Complete checkout in Lemon Squeezy, then click Check Payment Status again.'
+        );
+      }
+    } finally {
+      setCheckingPayment(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!isUnlocked) return;
+    void refreshPaymentStatus(false);
+  }, [isUnlocked, record?.certificateId]);
+
+  const buildCertCheckoutHref = () => {
+    if (!certCheckoutUrl) return '';
+    const session = getCloudSession();
+    const sep = certCheckoutUrl.includes('?') ? '&' : '?';
+    const params = new URLSearchParams();
+    params.set('checkout[custom][cert_id]', activeCertId);
+    if (session?.user?.email) {
+      params.set('checkout[email]', session.user.email);
+      params.set('checkout[custom][user_email]', session.user.email);
+    }
+    return `${certCheckoutUrl}${sep}${params.toString()}`;
+  };
 
   const handleSubmit = () => {
     if (submitted) return;
@@ -422,57 +487,119 @@ export default function CourseExam({
               />
             </div>
 
-            <button
-              type="button"
-              onClick={handleDownloadPng}
-              disabled={downloading}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-strong)] disabled:opacity-60"
-            >
-              <Download className="h-4 w-4" />
-              {downloading ? 'Rendering...' : 'Download PNG'}
-            </button>
+            {canDownloadCert ? (
+              <>
+                <button
+                  type="button"
+                  onClick={handleDownloadPng}
+                  disabled={downloading}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-strong)] disabled:opacity-60"
+                >
+                  <Download className="h-4 w-4" />
+                  {downloading ? 'Rendering...' : 'Download PNG'}
+                </button>
 
-            <button
-              type="button"
-              onClick={handleDownloadSvg}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:opacity-85"
-            >
-              <Download className="h-4 w-4" />
-              Download SVG
-            </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadSvg}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:opacity-85"
+                >
+                  <Download className="h-4 w-4" />
+                  Download SVG
+                </button>
 
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:opacity-85"
-            >
-              <Printer className="h-4 w-4" />
-              Print / PDF
-            </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-5 py-3 text-sm font-semibold text-[var(--text)] transition hover:opacity-85"
+                >
+                  <Printer className="h-4 w-4" />
+                  Print / PDF
+                </button>
 
-            <a
-              href={`/verify?id=${encodeURIComponent(certId)}`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-5 py-3 text-sm font-semibold text-[var(--success)] transition hover:opacity-85"
-            >
-              <ShieldCheck className="h-4 w-4" />
-              Public Verify Link
-            </a>
+                <a
+                  href={`/verify?id=${encodeURIComponent(certId)}`}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-5 py-3 text-sm font-semibold text-[var(--success)] transition hover:opacity-85"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                  Public Verify Link
+                </a>
+              </>
+            ) : (
+              <>
+                {certCheckoutUrl ? (
+                  <a
+                    href={buildCertCheckoutHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-white transition hover:opacity-90"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Unlock &amp; Download Certificate (₱{certPricePhp})</span>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <span className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[var(--accent)]/60 px-5 py-3 text-sm font-bold text-white">
+                    <Lock className="h-4 w-4" />
+                    <span>Certificate Download — ₱{certPricePhp} (Checkout Activating Soon)</span>
+                  </span>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => void refreshPaymentStatus(true)}
+                  disabled={checkingPayment}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text)] transition hover:opacity-85 disabled:opacity-60"
+                >
+                  <RotateCcw className={`h-4 w-4 ${checkingPayment ? 'animate-spin' : ''}`} />
+                  <span>{checkingPayment ? 'Checking...' : 'Check Payment Status'}</span>
+                </button>
+              </>
+            )}
           </div>
 
-          <div className="mt-4 border-t border-[var(--border)] pt-4">
-            <CertificateShareBar
-              certId={certId}
-              courseTitle={courseTitle}
-              learnerName={learnerName || undefined}
-              issuedAt={record?.passedAt}
+          {!canDownloadCert && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-xs text-[var(--text-muted)]">
+              <span>
+                One-time <strong>₱{certPricePhp}</strong> fee unlocks watermark-free PNG, SVG, Print PDF, and social sharing for this certificate.
+                {paymentMessage ? ` ${paymentMessage}` : ''}
+              </span>
+              <a href="/pro" className="font-semibold text-[var(--accent)] hover:underline">
+                Or unlock unlimited certificates with DevPath Pro →
+              </a>
+            </div>
+          )}
+
+          {canDownloadCert && (
+            <div className="mt-4 border-t border-[var(--border)] pt-4">
+              <CertificateShareBar
+                certId={certId}
+                courseTitle={courseTitle}
+                learnerName={learnerName || undefined}
+                issuedAt={record?.passedAt}
+              />
+            </div>
+          )}
+
+          <div className="relative mt-6 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-white shadow-md">
+            <div
+              ref={certRef}
+              className={`[&>svg]:h-auto [&>svg]:w-full ${!canDownloadCert ? 'select-none' : ''}`}
+              dangerouslySetInnerHTML={{ __html: svgMarkup }}
             />
+            {!canDownloadCert && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white/25 backdrop-blur-[1px]"
+              >
+                <div className="-rotate-12 rounded-2xl border-2 border-[#2563eb]/50 bg-white/90 px-6 py-3 text-center shadow-sm">
+                  <p className="text-sm font-extrabold uppercase tracking-widest text-[#2563eb]">
+                    Preview Only · Unlock Full Certificate (₱{certPricePhp})
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
-
-          <div
-            ref={certRef}
-            className="mt-6 overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-white shadow-md [&>svg]:h-auto [&>svg]:w-full"
-            dangerouslySetInnerHTML={{ __html: svgMarkup }}
-          />
         </section>
       )}
 
