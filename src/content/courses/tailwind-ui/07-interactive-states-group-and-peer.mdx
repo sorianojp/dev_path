@@ -1,0 +1,46 @@
+---
+title: "Hover, Focus-Visible, Group & Peer States"
+description: "Craft tactile buttons, interactive cards, and zero-JS form states using Tailwind state modifiers."
+course: "tailwind-ui"
+module: "Interactivity"
+order: 7
+durationMinutes: 8
+objectives:
+  - "Animate child icons on parent hover using `group` + `group-hover:`"
+  - "React to checkbox/input states without JS using `peer` + `peer-checked:`"
+  - "Style disabled buttons cleanly with `disabled:opacity-50 disabled:cursor-not-allowed`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Craft tactile buttons, interactive cards, and zero-JS form states using Tailwind state modifiers.
+
+## Code Example
+
+```html
+<a href="/courses" class="group flex items-center justify-between rounded-2xl border p-5 transition hover:border-blue-500">
+  <span class="font-bold group-hover:text-blue-600">Explore Tracks</span>
+  <span class="transition group-hover:translate-x-1">-&gt;</span>
+</a>
+```
+
+<Callout type="tip" title="Use focus-visible">
+Always prefer `focus-visible:ring-2` over `focus:ring-2` so keyboard Tab users get a clear focus ring without noisy rings on mouse click.
+</Callout>
+
+## Key Takeaways
+
+- **Animate child icons on parent hover using `group` + `group-hover:`**
+- **React to checkbox/input states without JS using `peer` + `peer-checked:`**
+- **Style disabled buttons cleanly with `disabled:opacity-50 disabled:cursor-not-allowed`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What is the difference between `focus:` and `focus-visible:`?", "options": ["`focus-visible:` applies focus styles primarily for keyboard navigation, avoiding distracting rings on mouse clicks", "`focus-visible:` hides the element", "They are identical in all browsers"], "answer": 0, "explanation": "`focus-visible:` gives keyboard users crisp accessibility while keeping mouse interactions clean."}]}
+/>

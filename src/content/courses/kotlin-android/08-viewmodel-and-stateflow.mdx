@@ -1,0 +1,46 @@
+---
+title: "ViewModel, StateFlow & Lifecycle Safety"
+description: "Survive screen rotations and expose immutable `StateFlow` UI state from Android ViewModels."
+course: "kotlin-android"
+module: "Architecture"
+order: 8
+durationMinutes: 8
+objectives:
+  - "Keep mutable `_uiState` private and expose read-only `StateFlow`"
+  - "Update state atomically with `_uiState.update { ... }`"
+  - "Never hold `Activity` or `View` references inside a `ViewModel`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Survive screen rotations and expose immutable `StateFlow` UI state from Android ViewModels.
+
+## Code Example
+
+```kotlin
+class CoursesViewModel : ViewModel() {
+    private val _uiState = MutableStateFlow<UiState>(UiState.Loading)
+    val uiState: StateFlow<UiState> = _uiState.asStateFlow()
+}
+```
+
+<Callout type="tip" title="Lifecycle-Aware Collection">
+Use `collectAsStateWithLifecycle()` in Compose so flows pause cleanly when the app goes to the background.
+</Callout>
+
+## Key Takeaways
+
+- **Keep mutable `_uiState` private and expose read-only `StateFlow`**
+- **Update state atomically with `_uiState.update { ... }`**
+- **Never hold `Activity` or `View` references inside a `ViewModel`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why does Android put screen state inside a `ViewModel` rather than directly in an `Activity`?", "options": ["`ViewModel` survives configuration changes like screen rotation and separates business logic from Android lifecycle callbacks", "`Activity` cannot store strings", "`ViewModel` runs on a separate remote server"], "answer": 0, "explanation": "ViewModels preserve UI state across Activity recreations cleanly."}]}
+/>

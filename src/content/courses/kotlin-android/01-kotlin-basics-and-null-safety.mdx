@@ -1,0 +1,46 @@
+---
+title: "Kotlin Basics, `val`/`var` & Null Safety"
+description: "Write clean, expressive Kotlin and eliminate NullPointerExceptions at compile time."
+course: "kotlin-android"
+module: "Kotlin Core"
+order: 1
+durationMinutes: 8
+objectives:
+  - "Use `val` by default and `var` only when reassignment is required"
+  - "Handle nullable types safely with `?.` and `?:`"
+  - "Use string templates (`\"Hello, $name\"`) cleanly"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Write clean, expressive Kotlin and eliminate NullPointerExceptions at compile time.
+
+## Code Example
+
+```kotlin
+fun greet(name: String?): String {
+    val display = name?.trim()?.takeIf { it.isNotEmpty() } ?: "Developer"
+    return "Hello, $display"
+}
+```
+
+<Callout type="tip" title="Avoid `!!`">
+Treat the non-null assertion operator (`!!`) as a code smell — prefer safe calls (`?.`), Elvis (`?:`), or `let`.
+</Callout>
+
+## Key Takeaways
+
+- **Use `val` by default and `var` only when reassignment is required**
+- **Handle nullable types safely with `?.` and `?:`**
+- **Use string templates (`"Hello, $name"`) cleanly**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What does `val display = user?.name ?: \"Guest\"` return when `user` is `null`?", "options": ["\"Guest\"", "Throws a NullPointerException", "Returns `0`"], "answer": 0, "explanation": "Safe call `?.` short-circuits to `null` and the Elvis operator `?:` supplies the fallback `\"Guest\"`."}]}
+/>

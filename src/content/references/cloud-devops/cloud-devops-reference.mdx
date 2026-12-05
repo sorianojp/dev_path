@@ -1,0 +1,20 @@
+---
+title: "Cloud & DevOps Quick Reference"
+category: "Cloud & DevOps"
+syntax: "nginx -t && systemctl reload nginx; journalctl -u app -f"
+summary: "Production VPS & cloud commands for Nginx, Certbot SSL, systemd services, UFW firewall, rsync deploys, and GitHub Actions CI/CD."
+browserSupport: "Ubuntu / Linux Cloud / Nginx"
+---
+
+## Core Cloud & DevOps Cheat Sheet
+
+| Task | Command |
+| :--- | :--- |
+| Validate & reload Nginx safely | `nginx -t && systemctl reload nginx` |
+| Issue free HTTPS cert | `certbot --nginx -d app.example.com` |
+| Restart & check systemd service | `systemctl restart my-api && systemctl is-active my-api` |
+| Stream live service logs | `journalctl -u my-api -f` |
+| Sync static build to server | `rsync -az --delete dist/ root@SERVER:/var/www/app/` |
+| Check open listening ports | `ss -tulpn` |
+| Check disk & RAM usage | `df -h && free -h` |
+| Configure UFW firewall | `ufw allow 22,80,443/tcp && ufw enable` |

@@ -1,0 +1,48 @@
+---
+title: "VPS Hardening: SSH Keys & UFW Firewall"
+description: "Lock down a fresh Ubuntu cloud droplet in 5 minutes using SSH keys, UFW firewall, and unattended security updates."
+course: "cloud-devops"
+module: "Server Security"
+order: 3
+durationMinutes: 8
+objectives:
+  - "Generate ed25519 SSH keys (`ssh-keygen -t ed25519`)"
+  - "Restrict exposed ports strictly to 22, 80, and 443 with UFW"
+  - "Keep backend ports bound to `127.0.0.1` so the firewall never exposes them"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Lock down a fresh Ubuntu cloud droplet in 5 minutes using SSH keys, UFW firewall, and unattended security updates.
+
+## Code Example
+
+```bash
+# Allow SSH, HTTP, and HTTPS before enabling firewall
+ufw allow 22/tcp
+ufw allow 80/tcp
+ufw allow 443/tcp
+ufw --force enable
+ufw status
+```
+
+<Callout type="tip" title="Never Lock Yourself Out">
+Always run `ufw allow 22/tcp` and verify SSH key login works in a second terminal BEFORE turning off password login.
+</Callout>
+
+## Key Takeaways
+
+- **Generate ed25519 SSH keys (`ssh-keygen -t ed25519`)**
+- **Restrict exposed ports strictly to 22, 80, and 443 with UFW**
+- **Keep backend ports bound to `127.0.0.1` so the firewall never exposes them**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why should backend APIs bind to `127.0.0.1:8787` instead of `0.0.0.0:8787`?", "options": ["So external clients cannot bypass Nginx HTTPS and hit the raw backend port directly", "Because `0.0.0.0` disables TCP", "Because localhost is faster than RAM"], "answer": 0, "explanation": "Loopback binding forces every external request through Nginx TLS and rate/header policies."}]}
+/>

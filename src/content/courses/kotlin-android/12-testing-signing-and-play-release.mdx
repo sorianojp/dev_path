@@ -1,0 +1,47 @@
+---
+title: "Testing, ProGuard/R8 & Play Store `.aab` Release"
+description: "Shrink release builds with R8, protect your upload keystore, and ship signed Android App Bundles."
+course: "kotlin-android"
+module: "Release"
+order: 12
+durationMinutes: 8
+objectives:
+  - "Enable `isMinifyEnabled = true` (R8) for smaller, obfuscated release builds"
+  - "Keep `.jks` keystores and signing passwords out of version control"
+  - "Upload `.aab` bundles to Google Play Internal Testing before production rollout"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Shrink release builds with R8, protect your upload keystore, and ship signed Android App Bundles.
+
+## Code Example
+
+```bash
+# Build a signed Android App Bundle (.aab) for Google Play
+./gradlew bundleRelease
+
+# Run local JVM unit tests
+./gradlew testDebugUnitTest
+```
+
+<Callout type="tip" title="Guard Your Keystore">
+Back up your `.jks` upload keystore securely offline and NEVER commit it or `keystore.properties` to Git.
+</Callout>
+
+## Key Takeaways
+
+- **Enable `isMinifyEnabled = true` (R8) for smaller, obfuscated release builds**
+- **Keep `.jks` keystores and signing passwords out of version control**
+- **Upload `.aab` bundles to Google Play Internal Testing before production rollout**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why does Google Play require `.aab` (Android App Bundle) for production releases?", "options": ["Play generates smaller device-specific APKs per CPU architecture and screen density", "`.aab` files do not need signing", "`.aab` runs natively on iOS"], "answer": 0, "explanation": "Dynamic APK splitting reduces download sizes significantly for end users."}]}
+/>

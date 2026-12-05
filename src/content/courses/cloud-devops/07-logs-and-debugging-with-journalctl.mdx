@@ -1,0 +1,48 @@
+---
+title: "Debugging Live Services with journalctl"
+description: "Inspect service logs, filter by time window, and diagnose 502 Bad Gateway errors calmly."
+course: "cloud-devops"
+module: "Operations"
+order: 7
+durationMinutes: 8
+objectives:
+  - "Stream live logs with `journalctl -u <unit> -f`"
+  - "Inspect recent failures with `--since \"15 minutes ago\"`"
+  - "Check `/var/log/nginx/error.log` for upstream timeouts or permission errors"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Inspect service logs, filter by time window, and diagnose 502 Bad Gateway errors calmly.
+
+## Code Example
+
+```bash
+# Follow live logs for your API
+journalctl -u devpath-api -f
+
+# Check the last 100 lines and Nginx error log
+journalctl -u devpath-api -n 100 --no-pager
+tail -n 50 /var/log/nginx/error.log
+```
+
+<Callout type="tip" title="502 Bad Gateway Checklist">
+When Nginx returns 502, check two things first: `systemctl status <api>` and `ss -tulpn | grep 8787`.
+</Callout>
+
+## Key Takeaways
+
+- **Stream live logs with `journalctl -u <unit> -f`**
+- **Inspect recent failures with `--since "15 minutes ago"`**
+- **Check `/var/log/nginx/error.log` for upstream timeouts or permission errors**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What usually causes an Nginx `502 Bad Gateway` response?", "options": ["The upstream backend service on `127.0.0.1` is stopped, crashed, or listening on a different port", "A typo in a CSS color", "A missing favicon.ico"], "answer": 0, "explanation": "502 means Nginx could not get a valid response from the proxied backend server."}]}
+/>

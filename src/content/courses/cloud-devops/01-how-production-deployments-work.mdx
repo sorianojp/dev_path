@@ -1,0 +1,45 @@
+---
+title: "How Production Web Deployments Work"
+description: "Map the full request path from DNS lookup and TLS handshake to Nginx, static files, backend APIs, and database."
+course: "cloud-devops"
+module: "Cloud Foundations"
+order: 1
+durationMinutes: 8
+objectives:
+  - "Trace a real HTTPS request from browser to database"
+  - "Understand when to use static hosting vs. VPS vs. managed containers"
+  - "Separate static CDN/Nginx delivery from dynamic API processes"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Map the full request path from DNS lookup and TLS handshake to Nginx, static files, backend APIs, and database.
+
+## Code Example
+
+```text
+Browser -> DNS (A Record) -> HTTPS :443 (Nginx)
+  ├─ /            -> Static files (/var/www/app/)
+  └─ /api/*       -> Proxy to 127.0.0.1:8787 (Backend API -> SQLite/Postgres)
+```
+
+<Callout type="tip" title="Keep Architecture Simple First">
+A single well-configured Linux VPS running Nginx + your API + automated backups handles tens of thousands of daily users for ~$6/month.
+</Callout>
+
+## Key Takeaways
+
+- **Trace a real HTTPS request from browser to database**
+- **Understand when to use static hosting vs. VPS vs. managed containers**
+- **Separate static CDN/Nginx delivery from dynamic API processes**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why does Nginx typically sit in front of a Node.js, Python, or Go backend server?", "options": ["To terminate HTTPS/TLS, serve static files at high speed, and proxy `/api/` requests cleanly to localhost", "To replace the programming language runtime", "To compile SQL queries"], "answer": 0, "explanation": "Nginx handles TLS, compression, caching, and connection buffering far more efficiently than app runtimes."}]}
+/>

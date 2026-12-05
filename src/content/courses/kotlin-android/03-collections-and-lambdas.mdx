@@ -1,0 +1,46 @@
+---
+title: "Collections, Extension Functions & Lambdas"
+description: "Transform lists concisely with `filter`, `map`, `sortedBy`, and custom Kotlin extension functions."
+course: "kotlin-android"
+module: "Kotlin Core"
+order: 3
+durationMinutes: 8
+objectives:
+  - "Chain `filter`, `map`, and `associateBy` cleanly"
+  - "Write focused extension functions (`fun String.toSlug()`) for reusable helpers"
+  - "Understand trailing lambda syntax (`items.forEach { ... }`)"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Transform lists concisely with `filter`, `map`, `sortedBy`, and custom Kotlin extension functions.
+
+## Code Example
+
+```kotlin
+val completed = lessons
+    .filter { it.isDone }
+    .map { it.title }
+    .sorted()
+```
+
+<Callout type="tip" title="Immutable Lists by Default">
+Kotlin's `listOf()` is read-only by default, preventing accidental UI state mutations in Jetpack Compose.
+</Callout>
+
+## Key Takeaways
+
+- **Chain `filter`, `map`, and `associateBy` cleanly**
+- **Write focused extension functions (`fun String.toSlug()`) for reusable helpers**
+- **Understand trailing lambda syntax (`items.forEach { ... }`)**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What type does `listOf(\"A\", \"B\")` return in Kotlin?", "options": ["A read-only `List<String>` (cannot call `.add()` on it)", "A mutable array that auto-sorts", "A `HashMap`"], "answer": 0, "explanation": "Use `mutableListOf()` only when mutation is explicitly needed."}]}
+/>

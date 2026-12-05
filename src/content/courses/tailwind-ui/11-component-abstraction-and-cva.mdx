@@ -1,0 +1,50 @@
+---
+title: "Reusable Components & Avoiding Dynamic Class Bugs"
+description: "Build clean variant props in React/Astro components without breaking Tailwind's static scanner."
+course: "tailwind-ui"
+module: "Design Systems"
+order: 11
+durationMinutes: 8
+objectives:
+  - "Extract repeated card/button patterns into React or Astro components"
+  - "Use static lookup objects (`TONES[tone]`) for variants"
+  - "Keep `@apply` minimal and prefer component composition"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Build clean variant props in React/Astro components without breaking Tailwind's static scanner.
+
+## Code Example
+
+```tsx
+const TONES = {
+  primary: 'bg-blue-600 text-white hover:bg-blue-700',
+  ghost: 'bg-slate-100 text-slate-900 hover:bg-slate-200',
+} as const;
+
+export function Button({ tone = 'primary', children }: { tone?: keyof typeof TONES; children: React.ReactNode }) {
+  return <button className={`inline-flex min-h-11 items-center rounded-2xl px-5 font-semibold transition ${TONES[tone]}`}>{children}</button>;
+}
+```
+
+<Callout type="tip" title="Static Class Maps">
+Never write ``bg-${color}-500`` — always map variant keys to complete literal class strings so Tailwind detects them at build time.
+</Callout>
+
+## Key Takeaways
+
+- **Extract repeated card/button patterns into React or Astro components**
+- **Use static lookup objects (`TONES[tone]`) for variants**
+- **Keep `@apply` minimal and prefer component composition**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why does ``bg-${status}-500`` fail to render styles in production Tailwind builds?", "options": ["Tailwind extracts class names statically from source text and cannot evaluate runtime JS template strings", "Template strings are invalid in React", "Tailwind blocks all `-500` shades"], "answer": 0, "explanation": "Always include full static class names in your source files so the scanner includes them in the generated CSS."}]}
+/>

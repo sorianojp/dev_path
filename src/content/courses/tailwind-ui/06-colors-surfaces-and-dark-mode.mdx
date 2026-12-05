@@ -1,0 +1,54 @@
+---
+title: "Color Tokens, Surfaces & Dark Mode Systems"
+description: "Build effortless light and dark themes using semantic CSS variables and Tailwind's `dark:` modifier."
+course: "tailwind-ui"
+module: "Design Systems"
+order: 6
+durationMinutes: 8
+objectives:
+  - "Separate background, elevated card, border, and muted text layers"
+  - "Guarantee WCAG AA 4.5:1 contrast in both light and dark themes"
+  - "Avoid pure `#000000` dark surfaces — deep slate (`#0b0f14`) reads cleaner"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Build effortless light and dark themes using semantic CSS variables and Tailwind's `dark:` modifier.
+
+## Code Example
+
+```css
+:root {
+  --bg: #ffffff;
+  --bg-elevated: #f8fafc;
+  --text: #0f172a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0f14;
+    --bg-elevated: #141b24;
+    --text: #f8fafc;
+  }
+}
+```
+
+<Callout type="tip" title="Semantic Tokens Win">
+Using `bg-[var(--bg-elevated)] text-[var(--text)]` means you never have to duplicate `dark:bg-... dark:text-...` on hundreds of elements.
+</Callout>
+
+## Key Takeaways
+
+- **Separate background, elevated card, border, and muted text layers**
+- **Guarantee WCAG AA 4.5:1 contrast in both light and dark themes**
+- **Avoid pure `#000000` dark surfaces — deep slate (`#0b0f14`) reads cleaner**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why are semantic tokens like `--bg-elevated` and `--text-muted` easier to maintain than raw colors?", "options": ["Changing a theme or adding dark mode updates every component from one central definition", "Browsers reject hex colors in dark mode", "CSS variables disable animations"], "answer": 0, "explanation": "Semantic tokens decouple visual intent from raw palette values."}]}
+/>

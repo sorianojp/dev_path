@@ -1,0 +1,51 @@
+---
+title: "Compose State, Recomposition & State Hoisting"
+description: "Manage interactive inputs cleanly with `remember`, `mutableStateOf`, and stateless hoisted composables."
+course: "kotlin-android"
+module: "Jetpack Compose"
+order: 5
+durationMinutes: 8
+objectives:
+  - "Use `remember` (or `rememberSaveable` across rotations) for local UI state"
+  - "Follow Unidirectional Data Flow: state flows down, events flow up"
+  - "Avoid heavy computations directly inside composables without `remember(key)`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Manage interactive inputs cleanly with `remember`, `mutableStateOf`, and stateless hoisted composables.
+
+## Code Example
+
+```kotlin
+@Composable
+fun SearchBar(query: String, onQueryChange: (String) -> Unit) {
+    OutlinedTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        label = { Text("Search tracks") },
+        singleLine = true,
+    )
+}
+```
+
+<Callout type="tip" title="Hoist State Up">
+Pass `(value, onValueChange)` into child composables so they stay stateless, reusable, and easy to test.
+</Callout>
+
+## Key Takeaways
+
+- **Use `remember` (or `rememberSaveable` across rotations) for local UI state**
+- **Follow Unidirectional Data Flow: state flows down, events flow up**
+- **Avoid heavy computations directly inside composables without `remember(key)`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What happens if you declare `val count = mutableStateOf(0)` inside a composable WITHOUT `remember`?", "options": ["`count` resets back to `0` on every recomposition", "Compose persists it to disk automatically", "The app refuses to compile"], "answer": 0, "explanation": "`remember` preserves state in the composition tree across recompositions."}]}
+/>

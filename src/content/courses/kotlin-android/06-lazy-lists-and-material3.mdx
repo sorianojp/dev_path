@@ -1,0 +1,50 @@
+---
+title: "LazyColumn, Keys & Material 3 Layouts"
+description: "Render smooth 60fps scrolling feeds with `LazyColumn`, `Scaffold`, and stable item keys."
+course: "kotlin-android"
+module: "Jetpack Compose"
+order: 6
+durationMinutes: 8
+objectives:
+  - "Use `LazyColumn` / `LazyRow` instead of scrollable `Column` for dynamic lists"
+  - "Provide stable `key` lambdas for fast diffing"
+  - "Structure screens with Material 3 `Scaffold`, `TopAppBar`, and `NavigationBar`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Render smooth 60fps scrolling feeds with `LazyColumn`, `Scaffold`, and stable item keys.
+
+## Code Example
+
+```kotlin
+@Composable
+fun TrackList(tracks: List<Track>, onOpen: (String) -> Unit) {
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        items(tracks, key = { it.slug }) { track ->
+            TrackCard(track.title, track.lessonCount) { onOpen(track.slug) }
+        }
+    }
+}
+```
+
+<Callout type="tip" title="Always Pass Stable Keys">
+Passing `key = { it.id }` to `LazyColumn`'s `items()` lets Compose reuse item state and animate list changes smoothly.
+</Callout>
+
+## Key Takeaways
+
+- **Use `LazyColumn` / `LazyRow` instead of scrollable `Column` for dynamic lists**
+- **Provide stable `key` lambdas for fast diffing**
+- **Structure screens with Material 3 `Scaffold`, `TopAppBar`, and `NavigationBar`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why should you use `LazyColumn` instead of `Column(Modifier.verticalScroll(...))` for 500 items?", "options": ["`LazyColumn` composes only the items visible on screen, keeping memory low and scrolling smooth", "`Column` cannot display more than 10 children", "`LazyColumn` automatically fetches from REST APIs"], "answer": 0, "explanation": "Lazy layouts recycle composition work just like RecyclerView did in XML views."}]}
+/>

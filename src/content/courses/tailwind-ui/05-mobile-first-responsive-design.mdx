@@ -1,0 +1,46 @@
+---
+title: "Mobile-First Breakpoints & Container Queries"
+description: "Design for 375px screens first and progressively enhance for tablets, laptops, and ultrawide monitors."
+course: "tailwind-ui"
+module: "Layouts"
+order: 5
+durationMinutes: 8
+objectives:
+  - "Switch stacked mobile buttons (`w-full`) to inline desktop buttons (`sm:w-auto`)"
+  - "Hide secondary desktop nav links cleanly with `hidden md:flex`"
+  - "Test every component at 375px, 768px, and 1280px"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Design for 375px screens first and progressively enhance for tablets, laptops, and ultrawide monitors.
+
+## Code Example
+
+```html
+<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <h2 class="text-xl font-bold sm:text-2xl">Dashboard</h2>
+  <button class="w-full rounded-2xl bg-blue-600 px-5 py-3 text-white sm:w-auto">New Project</button>
+</div>
+```
+
+<Callout type="tip" title="Mobile-First Rule">
+Unprefixed utilities apply to ALL screens. Add `sm:`, `md:`, `lg:`, `xl:` only when the layout should change at wider widths.
+</Callout>
+
+## Key Takeaways
+
+- **Switch stacked mobile buttons (`w-full`) to inline desktop buttons (`sm:w-auto`)**
+- **Hide secondary desktop nav links cleanly with `hidden md:flex`**
+- **Test every component at 375px, 768px, and 1280px**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "At what viewport width does `md:flex` take effect in Tailwind CSS?", "options": ["768px and wider", "Only below 768px", "Only on 1440px screens"], "answer": 0, "explanation": "Tailwind breakpoints are min-width media queries (`sm` 640px, `md` 768px, `lg` 1024px, `xl` 1280px)."}]}
+/>

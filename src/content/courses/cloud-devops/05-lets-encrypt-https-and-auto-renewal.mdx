@@ -1,0 +1,47 @@
+---
+title: "Free HTTPS with Let's Encrypt & Certbot"
+description: "Enable automatic HTTPS redirects, TLS 1.2/1.3, and hands-free 90-day certificate renewal."
+course: "cloud-devops"
+module: "Nginx & HTTPS"
+order: 5
+durationMinutes: 8
+objectives:
+  - "Automate TLS provisioning with Certbot and Nginx"
+  - "Redirect all HTTP port 80 requests to HTTPS with `301`"
+  - "Monitor SSL expiry dates proactively"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Enable automatic HTTPS redirects, TLS 1.2/1.3, and hands-free 90-day certificate renewal.
+
+## Code Example
+
+```bash
+# Issue and install HTTPS certificate for Nginx
+certbot --nginx -d devpath.mycampus.ph
+
+# Verify automatic renewal works cleanly
+certbot renew --dry-run
+```
+
+<Callout type="tip" title="Auto-Renewal Verification">
+Always run `certbot renew --dry-run` right after setup so you never wake up to an expired SSL certificate 90 days later.
+</Callout>
+
+## Key Takeaways
+
+- **Automate TLS provisioning with Certbot and Nginx**
+- **Redirect all HTTP port 80 requests to HTTPS with `301`**
+- **Monitor SSL expiry dates proactively**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "How often do Let's Encrypt certificates expire if not renewed?", "options": ["Every 90 days (automated by Certbot's timer)", "Every 10 years", "Every 24 hours"], "answer": 0, "explanation": "Short 90-day lifetimes encourage automation and limit damage if a private key is compromised."}]}
+/>

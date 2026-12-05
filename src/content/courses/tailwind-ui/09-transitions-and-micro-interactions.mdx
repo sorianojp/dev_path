@@ -1,0 +1,45 @@
+---
+title: "Smooth Transitions & Micro-Interactions"
+description: "Add purposeful motion using GPU-friendly `transform` and `opacity` transitions while respecting `motion-reduce:`."
+course: "tailwind-ui"
+module: "Polish & Motion"
+order: 9
+durationMinutes: 8
+objectives:
+  - "Animate `transform` and `opacity` instead of `width` or `top` for 60fps smoothness"
+  - "Keep UI transitions snappy (`duration-150` or `duration-200`)"
+  - "Use `active:scale-95` for subtle tactile button press feedback"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Add purposeful motion using GPU-friendly `transform` and `opacity` transitions while respecting `motion-reduce:`.
+
+## Code Example
+
+```html
+<button class="rounded-2xl bg-blue-600 px-5 py-3 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-blue-700 active:translate-y-0 motion-reduce:transition-none">
+  Start Learning
+</button>
+```
+
+<Callout type="tip" title="Respect Reduced Motion">
+Add `motion-reduce:transition-none` or `motion-reduce:animate-none` on larger animations for users sensitive to motion.
+</Callout>
+
+## Key Takeaways
+
+- **Animate `transform` and `opacity` instead of `width` or `top` for 60fps smoothness**
+- **Keep UI transitions snappy (`duration-150` or `duration-200`)**
+- **Use `active:scale-95` for subtle tactile button press feedback**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Which two CSS properties are cheapest for browsers to animate smoothly at 60fps?", "options": ["`transform` and `opacity`", "`width` and `margin-left`", "`font-size` and `border-width`"], "answer": 0, "explanation": "`transform` and `opacity` run on the GPU compositor without triggering expensive layout recalculations."}]}
+/>

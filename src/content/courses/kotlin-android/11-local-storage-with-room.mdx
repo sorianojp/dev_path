@@ -1,0 +1,50 @@
+---
+title: "Offline Persistence with Room SQLite"
+description: "Cache data locally with Room `@Entity` tables, `@Dao` queries, and reactive `Flow` streams."
+course: "kotlin-android"
+module: "Data & Networking"
+order: 11
+durationMinutes: 8
+objectives:
+  - "Define SQLite tables with `@Entity` and queries with `@Dao`"
+  - "Return `Flow<List<T>>` from DAOs so Compose UI updates automatically on writes"
+  - "Write explicit Room migrations whenever you bump the database version"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Cache data locally with Room `@Entity` tables, `@Dao` queries, and reactive `Flow` streams.
+
+## Code Example
+
+```kotlin
+@Dao
+interface NoteDao {
+    @Query("SELECT * FROM notes ORDER BY updated_at DESC")
+    fun observeNotes(): Flow<List<NoteEntity>>
+
+    @Upsert
+    suspend fun save(note: NoteEntity)
+}
+```
+
+<Callout type="tip" title="Compile-Time SQL Checks">
+Room verifies your SQL column and table names at compile time — typos fail the build instead of crashing on a user's phone.
+</Callout>
+
+## Key Takeaways
+
+- **Define SQLite tables with `@Entity` and queries with `@Dao`**
+- **Return `Flow<List<T>>` from DAOs so Compose UI updates automatically on writes**
+- **Write explicit Room migrations whenever you bump the database version**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What happens when a Room `@Dao` query returns `Flow<List<NoteEntity>>`?", "options": ["Room automatically emits a fresh list whenever the `notes` table changes", "It only runs once when the app is installed", "It blocks the Main thread forever"], "answer": 0, "explanation": "Reactive Room Flows keep your Compose UI in sync with local SQLite automatically."}]}
+/>

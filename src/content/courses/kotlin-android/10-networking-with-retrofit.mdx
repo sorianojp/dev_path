@@ -1,0 +1,46 @@
+---
+title: "Calling REST APIs with Retrofit & Serialization"
+description: "Fetch typed JSON responses from your backend API cleanly using Retrofit interfaces and `suspend` calls."
+course: "kotlin-android"
+module: "Data & Networking"
+order: 10
+durationMinutes: 8
+objectives:
+  - "Declare typed REST endpoints with `@GET`, `@POST`, `@Path`, and `@Query`"
+  - "Use `kotlinx.serialization` or Moshi for safe JSON decoding"
+  - "Set reasonable connect/read timeouts on OkHttpClient"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Fetch typed JSON responses from your backend API cleanly using Retrofit interfaces and `suspend` calls.
+
+## Code Example
+
+```kotlin
+interface DevPathApi {
+    @GET("api/leaderboard")
+    suspend fun getLeaderboard(): LeaderboardResponse
+}
+```
+
+<Callout type="tip" title="Repository Pattern">
+Wrap Retrofit calls inside a `Repository` class so your ViewModel never cares whether data comes from the network or local cache.
+</Callout>
+
+## Key Takeaways
+
+- **Declare typed REST endpoints with `@GET`, `@POST`, `@Path`, and `@Query`**
+- **Use `kotlinx.serialization` or Moshi for safe JSON decoding**
+- **Set reasonable connect/read timeouts on OkHttpClient**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What does adding `suspend` to a Retrofit interface method enable?", "options": ["Calling the API directly inside a Kotlin coroutine without nested callback hell", "Skipping HTTPS verification", "Running SQLite queries inside HTTP headers"], "answer": 0, "explanation": "Retrofit natively supports Kotlin coroutines for clean sequential async code."}]}
+/>

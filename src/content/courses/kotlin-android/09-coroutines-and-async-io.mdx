@@ -1,0 +1,54 @@
+---
+title: "Kotlin Coroutines & Structured Concurrency"
+description: "Run network and disk work off the Main thread with `suspend` functions, `Dispatchers.IO`, and `viewModelScope`."
+course: "kotlin-android"
+module: "Data & Networking"
+order: 9
+durationMinutes: 8
+objectives:
+  - "Mark async functions with `suspend`"
+  - "Switch threads cleanly with `withContext(Dispatchers.IO)`"
+  - "Handle errors explicitly with `runCatching` or `try/catch`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Run network and disk work off the Main thread with `suspend` functions, `Dispatchers.IO`, and `viewModelScope`.
+
+## Code Example
+
+```kotlin
+fun loadCourses() {
+    viewModelScope.launch {
+        _uiState.value = UiState.Loading
+        val result = runCatching {
+            withContext(Dispatchers.IO) { repository.fetchCourses() }
+        }
+        _uiState.value = result.fold(
+            onSuccess = { UiState.Success(it) },
+            onFailure = { UiState.Error(it.message ?: "Network error") },
+        )
+    }
+}
+```
+
+<Callout type="tip" title="Never Use GlobalScope">
+Launch coroutines inside `viewModelScope` so in-flight requests cancel automatically when the user leaves the screen.
+</Callout>
+
+## Key Takeaways
+
+- **Mark async functions with `suspend`**
+- **Switch threads cleanly with `withContext(Dispatchers.IO)`**
+- **Handle errors explicitly with `runCatching` or `try/catch`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What happens if an Android app runs a 6-second blocking network call directly on the Main thread?", "options": ["The UI freezes and Android throws an ANR (Application Not Responding) dialog", "Android automatically moves it to a background thread", "The network request finishes faster"], "answer": 0, "explanation": "Android requires blocking I/O to run on background dispatchers like `Dispatchers.IO`."}]}
+/>

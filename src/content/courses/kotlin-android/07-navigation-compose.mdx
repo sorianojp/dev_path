@@ -1,0 +1,49 @@
+---
+title: "Screen Navigation with Navigation Compose"
+description: "Wire multi-screen flows with type-safe routes, back-stack handling, and deep links."
+course: "kotlin-android"
+module: "Architecture"
+order: 7
+durationMinutes: 8
+objectives:
+  - "Define clear routes inside `NavHost`"
+  - "Handle back-stack pops cleanly with `popUpTo` and `launchSingleTop`"
+  - "Keep screen composables decoupled from `NavController`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Wire multi-screen flows with type-safe routes, back-stack handling, and deep links.
+
+## Code Example
+
+```kotlin
+NavHost(navController = navController, startDestination = "home") {
+    composable("home") { HomeScreen(onOpen = { slug -> navController.navigate("course/$slug") }) }
+    composable("course/{slug}") { backStack ->
+        val slug = backStack.arguments?.getString("slug").orEmpty()
+        CourseScreen(slug = slug)
+    }
+}
+```
+
+<Callout type="tip" title="Single Source of Navigation">
+Pass simple navigation callbacks (`onOpenCourse: (String) -> Unit`) into screens instead of passing `NavController` everywhere.
+</Callout>
+
+## Key Takeaways
+
+- **Define clear routes inside `NavHost`**
+- **Handle back-stack pops cleanly with `popUpTo` and `launchSingleTop`**
+- **Keep screen composables decoupled from `NavController`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why is passing navigation callback lambdas (`onBack: () -> Unit`) better than passing `NavController` into every screen?", "options": ["Screens stay decoupled, previewable, and easy to unit-test without mocking a NavController", "Compose forbids passing objects to functions", "It doubles frame rate"], "answer": 0, "explanation": "Callback lambdas keep UI screens pure and independent of the navigation library."}]}
+/>

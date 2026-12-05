@@ -1,0 +1,54 @@
+---
+title: "CI/CD Pipelines with GitHub Actions"
+description: "Automate builds, tests, and SSH deployments on every push to `main` using GitHub Actions."
+course: "cloud-devops"
+module: "Automation"
+order: 9
+durationMinutes: 8
+objectives:
+  - "Run build and test gates automatically on every pull request"
+  - "Store SSH deploy keys strictly in GitHub Actions Secrets"
+  - "Fail the deploy step immediately if tests or builds fail"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Automate builds, tests, and SSH deployments on every push to `main` using GitHub Actions.
+
+## Code Example
+
+```yaml
+name: Build & Verify
+on:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci && npm run build
+```
+
+<Callout type="tip" title="Use npm ci in CI">
+Always run `npm ci` instead of `npm install` in pipelines — it installs exact lockfile versions faster and fails if `package-lock.json` is out of sync.
+</Callout>
+
+## Key Takeaways
+
+- **Run build and test gates automatically on every pull request**
+- **Store SSH deploy keys strictly in GitHub Actions Secrets**
+- **Fail the deploy step immediately if tests or builds fail**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why is `npm ci` preferred over `npm install` inside CI/CD pipelines?", "options": ["It performs a clean, deterministic install strictly from `package-lock.json` without mutating it", "It skips installing dependencies", "It publishes your package to npm automatically"], "answer": 0, "explanation": "`npm ci` guarantees reproducible builds across every pipeline run."}]}
+/>

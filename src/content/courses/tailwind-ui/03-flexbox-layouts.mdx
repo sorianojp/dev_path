@@ -1,0 +1,48 @@
+---
+title: "Flexbox Layouts: Navbars, Toolbars & Alignment"
+description: "Build sticky headers, button groups, and vertically centered rows cleanly with Tailwind Flexbox utilities."
+course: "tailwind-ui"
+module: "Layouts"
+order: 3
+durationMinutes: 8
+objectives:
+  - "Align axes with `items-center`, `justify-between`, and `flex-wrap`"
+  - "Use `shrink-0` on icons and avatars so text never crushes them"
+  - "Use `flex-1` to let search inputs expand naturally"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Build sticky headers, button groups, and vertically centered rows cleanly with Tailwind Flexbox utilities.
+
+## Code Example
+
+```html
+<header class="flex h-16 items-center justify-between gap-4 px-6">
+  <a href="/" class="flex items-center gap-2 font-extrabold">DevPath</a>
+  <nav class="flex items-center gap-2">
+    <a href="/courses" class="rounded-xl px-3 py-2 text-sm font-semibold">Courses</a>
+  </nav>
+</header>
+```
+
+<Callout type="tip" title="Prefer gap Over Margin">
+Use `flex items-center gap-3` instead of adding `mr-3` on every child — it wraps cleanly with zero trailing margin bugs.
+</Callout>
+
+## Key Takeaways
+
+- **Align axes with `items-center`, `justify-between`, and `flex-wrap`**
+- **Use `shrink-0` on icons and avatars so text never crushes them**
+- **Use `flex-1` to let search inputs expand naturally**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What does `shrink-0` prevent on an icon inside a flex row?", "options": ["Prevents the icon from being squished narrower when neighboring text wraps or overflows", "Hides the icon on mobile", "Centers the icon vertically"], "answer": 0, "explanation": "`flex-shrink: 0` keeps icons and badges at their crisp intended dimensions."}]}
+/>

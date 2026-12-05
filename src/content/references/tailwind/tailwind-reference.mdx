@@ -1,0 +1,20 @@
+---
+title: "Tailwind CSS Quick Reference"
+category: "Tailwind CSS"
+syntax: "grid grid-cols-1 gap-6 md:grid-cols-3; focus-visible:ring-2"
+summary: "Core Tailwind CSS v4 layout utilities, responsive breakpoints, state modifiers (`hover:`, `group-hover:`, `peer-checked:`), dark mode, and `@theme` tokens."
+browserSupport: "Tailwind CSS v4 / Modern Browsers"
+---
+
+## Core Tailwind CSS v4 Cheat Sheet
+
+| Pattern | Utility Classes |
+| :--- | :--- |
+| Centered container | `mx-auto max-w-6xl px-5 sm:px-6 lg:px-8` |
+| Responsive 1 -> 2 -> 3 grid | `grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3` |
+| Navbar row | `flex h-16 items-center justify-between gap-4` |
+| Accessible focus ring | `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500` |
+| Mobile touch target (44px) | `inline-flex min-h-11 items-center gap-2 rounded-2xl px-5` |
+| Parent hover reaction | `group` on parent + `group-hover:translate-x-1` on child |
+| Multi-line truncation | `line-clamp-2` |
+| Screen-reader only label | `sr-only` |

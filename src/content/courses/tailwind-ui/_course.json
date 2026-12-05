@@ -1,0 +1,22 @@
+{
+  "slug": "tailwind-ui",
+  "title": "Tailwind CSS & UI Systems",
+  "shortTitle": "Tailwind CSS",
+  "description": "Design crisp, responsive, accessible interfaces at production speed with Tailwind CSS v4: utility-first spacing, Flexbox/Grid, dark mode, `@theme` tokens, animations, and reusable UI components.",
+  "track": "Tailwind CSS",
+  "difficulty": "Beginner",
+  "estimatedHours": 5,
+  "accentColor": "#0ea5e9",
+  "prerequisites": [
+    "HTML Fundamentals",
+    "CSS Layout & Styling"
+  ],
+  "outcomes": [
+    "Build mobile-first responsive layouts using Tailwind Flexbox, Grid, and breakpoint modifiers",
+    "Design consistent color, typography, and dark-mode systems with Tailwind v4 `@theme` tokens",
+    "Implement accessible focus rings, touch targets, `group`/`peer` states, and smooth micro-interactions",
+    "Extract clean reusable UI components without bloated CSS stylesheets"
+  ],
+  "featured": true,
+  "order": 28
+}

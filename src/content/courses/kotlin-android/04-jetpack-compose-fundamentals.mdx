@@ -1,0 +1,51 @@
+---
+title: "Jetpack Compose: Declarative Android UI"
+description: "Build native Material 3 screens with `@Composable` functions, `Column`, `Row`, `Box`, and `Modifier` chains."
+course: "kotlin-android"
+module: "Jetpack Compose"
+order: 4
+durationMinutes: 8
+objectives:
+  - "Compose UIs declaratively as pure functions of state"
+  - "Order `Modifier` chains intentionally (`padding`, `clickable`, `background`)"
+  - "Preview screens rapidly using `@Preview` annotations"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Build native Material 3 screens with `@Composable` functions, `Column`, `Row`, `Box`, and `Modifier` chains.
+
+## Code Example
+
+```kotlin
+@Composable
+fun TrackCard(title: String, lessons: Int, onClick: () -> Unit) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(text = title, style = MaterialTheme.typography.titleMedium)
+            Text(text = "$lessons lessons", style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+```
+
+<Callout type="tip" title="Modifier Order Matters">
+In Compose, `Modifier.padding(16.dp).background(Color.White)` pads OUTSIDE the background, whereas `.background().padding()` pads INSIDE.
+</Callout>
+
+## Key Takeaways
+
+- **Compose UIs declaratively as pure functions of state**
+- **Order `Modifier` chains intentionally (`padding`, `clickable`, `background`)**
+- **Preview screens rapidly using `@Preview` annotations**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why does the order of `Modifier.clickable { ... }.padding(16.dp)` vs `Modifier.padding(16.dp).clickable { ... }` matter?", "options": ["Modifiers wrap sequentially: placing `clickable` before `padding` includes the padded area in the touch target", "Order has zero effect in Compose", "Kotlin rejects `padding` after `clickable`"], "answer": 0, "explanation": "Placing `clickable` before `padding` creates a larger, friendlier touch target."}]}
+/>

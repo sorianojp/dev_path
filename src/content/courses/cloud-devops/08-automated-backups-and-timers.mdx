@@ -1,0 +1,51 @@
+---
+title: "Automated Database Backups with systemd Timers"
+description: "Schedule daily online backups, prune old snapshots, and verify restores before you ever need them."
+course: "cloud-devops"
+module: "Operations"
+order: 8
+durationMinutes: 8
+objectives:
+  - "Use SQLite `.backup()` or `pg_dump` for crash-consistent snapshots"
+  - "Retain rolling 14-day backups so disk space never fills up"
+  - "Protect backup files with `chmod 600`"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Schedule daily online backups, prune old snapshots, and verify restores before you ever need them.
+
+## Code Example
+
+```ini
+[Unit]
+Description=Daily SQLite Online Backup Timer
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+```
+
+<Callout type="tip" title="Test Your Restores">
+A backup you have never restored is just a wish. Verify file size and table row counts periodically.
+</Callout>
+
+## Key Takeaways
+
+- **Use SQLite `.backup()` or `pg_dump` for crash-consistent snapshots**
+- **Retain rolling 14-day backups so disk space never fills up**
+- **Protect backup files with `chmod 600`**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why is SQLite's online `.backup()` API safer than `cp app.db backup.db` on a live server?", "options": ["It coordinates with active write transactions so the backup file is never half-written or corrupted", "`cp` cannot copy `.db` files", "Online backup skips all tables"], "answer": 0, "explanation": "Copying a live database file mid-write can produce a corrupted SQLite file."}]}
+/>

@@ -1,0 +1,45 @@
+---
+title: "Fast Static & API Deploys with rsync"
+description: "Ship frontend updates in 2 seconds with delta transfers and verify live HTTP health right after deploy."
+course: "cloud-devops"
+module: "Automation"
+order: 10
+durationMinutes: 8
+objectives:
+  - "Use `rsync -az --delete` to upload only changed files and purge stale assets"
+  - "Keep API restarts fast and verify `systemctl is-active`"
+  - "Tag release commits so rollbacks take seconds"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Ship frontend updates in 2 seconds with delta transfers and verify live HTTP health right after deploy.
+
+## Code Example
+
+```bash
+npm run build
+rsync -az --delete dist/ root@159.65.135.59:/var/www/devpath/
+curl -sSf -o /dev/null https://devpath.mycampus.ph/api/health && echo "Deploy OK"
+```
+
+<Callout type="tip" title="Always Run a Smoke Check">
+End every deploy script with a `curl` check against `/api/health` and the homepage so broken releases are caught immediately.
+</Callout>
+
+## Key Takeaways
+
+- **Use `rsync -az --delete` to upload only changed files and purge stale assets**
+- **Keep API restarts fast and verify `systemctl is-active`**
+- **Tag release commits so rollbacks take seconds**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What does the `--delete` flag in `rsync -az --delete dist/ server:/var/www/app/` do?", "options": ["Removes old files on the server that no longer exist in the fresh `dist/` build", "Deletes your local source code", "Wipes the SQLite database"], "answer": 0, "explanation": "Pruning old hashed bundles keeps `/var/www/` clean over hundreds of deploys."}]}
+/>

@@ -1,0 +1,45 @@
+---
+title: "Forms, Inputs & Accessible Validation UI"
+description: "Style crisp inputs, selects, inline errors, and loading states that feel native on desktop and mobile."
+course: "tailwind-ui"
+module: "Interactivity"
+order: 8
+durationMinutes: 8
+objectives:
+  - "Always pair `<label htmlFor>` with input `id` for click and screen-reader support"
+  - "Show clear inline error states with high-contrast rose/red text"
+  - "Disable submit buttons during async requests to prevent double submits"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Style crisp inputs, selects, inline errors, and loading states that feel native on desktop and mobile.
+
+## Code Example
+
+```html
+<label class="block text-xs font-bold uppercase tracking-wider text-slate-500" for="email">Email</label>
+<input id="email" type="email" required
+  class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" />
+```
+
+<Callout type="tip" title="Prevent iOS Auto-Zoom">
+Use at least `text-sm` (`14px`) or `text-base` (`16px`) on mobile form inputs so iOS Safari does not awkwardly zoom the viewport on focus.
+</Callout>
+
+## Key Takeaways
+
+- **Always pair `<label htmlFor>` with input `id` for click and screen-reader support**
+- **Show clear inline error states with high-contrast rose/red text**
+- **Disable submit buttons during async requests to prevent double submits**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why should every form input have an explicit `<label>` tied to its `id`?", "options": ["Clicking the label focuses the input and screen readers announce the field's purpose clearly", "HTML forms fail to POST without labels", "Labels encrypt the input value"], "answer": 0, "explanation": "Proper labels improve both accessibility and mobile tap ergonomics."}]}
+/>

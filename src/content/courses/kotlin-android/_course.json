@@ -1,0 +1,21 @@
+{
+  "slug": "kotlin-android",
+  "title": "Kotlin & Android Development",
+  "shortTitle": "Kotlin & Android",
+  "description": "Build modern native Android apps with Kotlin and Jetpack Compose: null safety, data classes, coroutines, declarative UI, state hoisting, ViewModel/StateFlow, Room SQLite, Retrofit APIs, and Play Store release.",
+  "track": "Kotlin & Android",
+  "difficulty": "Intermediate",
+  "estimatedHours": 7,
+  "accentColor": "#7c3aed",
+  "prerequisites": [
+    "OOP Fundamentals"
+  ],
+  "outcomes": [
+    "Write concise, crash-resistant Kotlin using null safety, data classes, and sealed hierarchies",
+    "Build responsive Material 3 Android UIs with Jetpack Compose, `LazyColumn`, and state hoisting",
+    "Manage screen state and async I/O cleanly using `ViewModel`, `StateFlow`, and Kotlin Coroutines",
+    "Persist local data with Room, call REST APIs with Retrofit, and package signed `.aab` releases"
+  ],
+  "featured": true,
+  "order": 30
+}

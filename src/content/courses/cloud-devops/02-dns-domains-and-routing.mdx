@@ -1,0 +1,47 @@
+---
+title: "DNS Records, Domains & Subdomains"
+description: "Configure `A`, `AAAA`, `CNAME`, `MX`, and `TXT` records without breaking live traffic or email."
+course: "cloud-devops"
+module: "Cloud Foundations"
+order: 2
+durationMinutes: 8
+objectives:
+  - "Use `A` records for IPv4 addresses and `CNAME` for aliases"
+  - "Verify live DNS propagation with `dig +short domain.com`"
+  - "Keep email `MX`/`SPF`/`DKIM` records untouched when moving web hosting"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Configure `A`, `AAAA`, `CNAME`, `MX`, and `TXT` records without breaking live traffic or email.
+
+## Code Example
+
+```text
+# Point devpath.mycampus.ph to your VPS IPv4 address
+Type: A
+Name: devpath
+Value: 159.65.135.59
+TTL: 300
+```
+
+<Callout type="tip" title="Lower TTL Before Migrations">
+Drop your DNS TTL to `300` seconds (5 minutes) a day before switching servers so traffic cuts over fast.
+</Callout>
+
+## Key Takeaways
+
+- **Use `A` records for IPv4 addresses and `CNAME` for aliases**
+- **Verify live DNS propagation with `dig +short domain.com`**
+- **Keep email `MX`/`SPF`/`DKIM` records untouched when moving web hosting**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Which DNS record maps a hostname like `api.example.com` directly to an IPv4 address?", "options": ["A record", "MX record", "TXT record"], "answer": 0, "explanation": "`A` records resolve hostnames to IPv4 addresses (`AAAA` resolves to IPv6)."}]}
+/>

@@ -1,0 +1,47 @@
+---
+title: "Sticky Headers, Glassmorphism & Overlays"
+description: "Layer navbars, search modals, and dropdowns cleanly using `sticky`, `z-index` discipline, and `backdrop-blur`."
+course: "tailwind-ui"
+module: "Polish & Motion"
+order: 10
+durationMinutes: 8
+objectives:
+  - "Combine `bg-white/85` with `backdrop-blur-md` for frosted sticky navbars"
+  - "Lock modal overlays with `fixed inset-0 z-50 flex items-center justify-center bg-black/60`"
+  - "Trap focus and allow `Escape` to close modals cleanly"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Layer navbars, search modals, and dropdowns cleanly using `sticky`, `z-index` discipline, and `backdrop-blur`.
+
+## Code Example
+
+```html
+<header class="sticky top-0 z-40 border-b bg-white/85 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+    <span class="font-extrabold">DevPath</span>
+  </div>
+</header>
+```
+
+<Callout type="tip" title="Z-Index Scale">
+Keep a simple z-index ladder: `z-10` sticky tables, `z-40` navbar, `z-50` modals & toasts — never use random `z-[99999]`.
+</Callout>
+
+## Key Takeaways
+
+- **Combine `bg-white/85` with `backdrop-blur-md` for frosted sticky navbars**
+- **Lock modal overlays with `fixed inset-0 z-50 flex items-center justify-center bg-black/60`**
+- **Trap focus and allow `Escape` to close modals cleanly**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why does `backdrop-blur-md` require a semi-transparent background like `bg-white/80`?", "options": ["An opaque background completely hides what is behind the element, so the blur would be invisible", "Browsers disable blur on light colors", "It only works on `<canvas>` elements"], "answer": 0, "explanation": "Translucent backgrounds let the blurred content underneath show through cleanly."}]}
+/>

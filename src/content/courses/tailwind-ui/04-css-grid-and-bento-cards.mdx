@@ -1,0 +1,46 @@
+---
+title: "CSS Grid, Bento Layouts & Responsive Columns"
+description: "Compose adaptive card grids, asymmetric dashboards, and sidebar layouts with Tailwind Grid."
+course: "tailwind-ui"
+module: "Layouts"
+order: 4
+durationMinutes: 8
+objectives:
+  - "Build responsive multi-column card grids in one line"
+  - "Create bento layouts using `md:col-span-2` and `row-span-2`"
+  - "Prevent grid blowout with `min-w-0` on flex/grid children containing code blocks"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Compose adaptive card grids, asymmetric dashboards, and sidebar layouts with Tailwind Grid.
+
+## Code Example
+
+```html
+<section class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+  <div class="rounded-3xl border p-6 md:col-span-2">Featured Card</div>
+  <div class="rounded-3xl border p-6">Sidebar Metric</div>
+</section>
+```
+
+<Callout type="tip" title="Clean Grid Gaps">
+Start with `grid-cols-1` for phones, then expand at `md:grid-cols-2` and `lg:grid-cols-3`.
+</Callout>
+
+## Key Takeaways
+
+- **Build responsive multi-column card grids in one line**
+- **Create bento layouts using `md:col-span-2` and `row-span-2`**
+- **Prevent grid blowout with `min-w-0` on flex/grid children containing code blocks**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Which class stops a `<pre>` code block inside a CSS Grid column from stretching the entire column past the viewport?", "options": ["min-w-0", "w-screen", "shrink-0"], "answer": 0, "explanation": "Grid items default to `min-width: auto`; adding `min-w-0` allows horizontal scrolling inside the child instead of overflowing the grid."}]}
+/>

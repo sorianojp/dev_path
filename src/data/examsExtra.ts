@@ -2121,4 +2121,432 @@ export const EXTRA_EXAM_QUESTIONS: Record<string, ExamQuestion[]> = {
       explanation: 'Automated bots scrape public GitHub commits within seconds — assume any pushed secret is compromised immediately.',
     },
   ],
+  'tailwind-ui': [
+    {
+      question: 'How does Tailwind CSS handle responsive breakpoints like `md:grid-cols-3`?',
+      options: [
+        'Mobile-first: unprefixed utilities apply to all screens, and `md:` applies from 768px and wider',
+        'Desktop-first: `md:` only applies to screens smaller than 768px',
+        'It requires writing separate @media CSS files manually',
+      ],
+      answer: 0,
+      explanation: 'Tailwind uses min-width media queries, so you design for mobile first and layer on larger breakpoints.',
+    },
+    {
+      question: 'Why does Tailwind CSS ship very small production CSS bundles?',
+      options: [
+        'It scans your source files and generates only the utility classes you actually used',
+        'It deletes all CSS colors at runtime',
+        'It converts CSS into PNG images',
+      ],
+      answer: 0,
+      explanation: 'Just-In-Time (JIT) scanning tree-shakes unused utilities automatically.',
+    },
+    {
+      question: 'What does `flex items-center justify-between` do on a horizontal container?',
+      options: [
+        'Vertically centers children and pushes the first and last items to opposite horizontal edges',
+        'Stacks items vertically with zero gap',
+        'Hides overflowing text',
+      ],
+      answer: 0,
+      explanation: 'In a flex row, `items-center` aligns along the cross-axis (vertical) and `justify-between` spreads along the main axis.',
+    },
+    {
+      question: 'Why should you avoid constructing dynamic Tailwind class names like ``bg-${color}-500``?',
+      options: [
+        'Tailwind scans source files statically as plain strings, so concatenated class names will not be generated',
+        'JavaScript template literals are forbidden in HTML',
+        'It breaks dark mode only on Safari',
+      ],
+      answer: 0,
+      explanation: 'Always write complete static class names (e.g. a lookup map object) so Tailwind detects them at build time.',
+    },
+    {
+      question: 'What is the purpose of `group` and `group-hover:translate-x-1`?',
+      options: [
+        'Style a child element whenever its parent `group` container is hovered',
+        'Group multiple CSS files into one zip',
+        'Disable pointer events on buttons',
+      ],
+      answer: 0,
+      explanation: 'Parent-state styling with `group` and `group-hover:` keeps interactive cards clean without custom JS.',
+    },
+    {
+      question: 'How do you preserve keyboard accessibility while removing the default browser focus outline in Tailwind?',
+      options: [
+        'Use `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500` so keyboard users still see a clear focus ring',
+        'Use `outline-none` alone with no replacement',
+        'Set `tabindex="-1"` on every button',
+      ],
+      answer: 0,
+      explanation: 'Never remove focus indicators without a visible `focus-visible:ring-*` replacement for keyboard navigation.',
+    },
+    {
+      question: 'In Tailwind CSS v4, how do you define custom theme design tokens directly in CSS?',
+      options: ['Using the `@theme { --color-brand: #2563eb; }` directive in your CSS file', 'Editing node_modules directly', 'Writing inline XML'],
+      answer: 0,
+      explanation: 'Tailwind v4 replaces much of tailwind.config.js with CSS-first `@theme` variables.',
+    },
+    {
+      question: 'What does `grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3` create?',
+      options: [
+        'A 1-column mobile grid that expands to 2 columns on tablets and 3 columns on desktops with 1.5rem spacing',
+        'A fixed 3-column layout that overflows on phones',
+        'A single horizontal scrolling row',
+      ],
+      answer: 0,
+      explanation: 'Responsive grid columns with `gap-*` adapt cleanly across every viewport width.',
+    },
+    {
+      question: 'What does `line-clamp-2` do on a card description paragraph?',
+      options: [
+        'Truncates multi-line text cleanly after 2 lines with an ellipsis',
+        'Adds 2px borders around every word',
+        'Converts text to 2 columns',
+      ],
+      answer: 0,
+      explanation: 'Line clamping keeps card grids aligned even when descriptions vary in length.',
+    },
+    {
+      question: 'When should you extract a reusable UI pattern in a Tailwind + React/Astro project?',
+      options: [
+        'Extract a reusable component (e.g. `<Button />` or `<Card />`) instead of duplicating long utility strings or overusing `@apply`',
+        'Copy-paste 25 classes into 40 files',
+        'Put every single class into `@apply`',
+      ],
+      answer: 0,
+      explanation: 'Component extraction keeps a single source of truth for markup, accessibility attributes, and styles.',
+    },
+    {
+      question: 'What does `sr-only` do in Tailwind CSS?',
+      options: [
+        'Visually hides an element while keeping it accessible to screen readers',
+        'Deletes the element from the DOM',
+        'Shows the element only on dark mode',
+      ],
+      answer: 0,
+      explanation: '`sr-only` is essential for accessible icon-only buttons and skip-to-content links.',
+    },
+    {
+      question: 'How does `space-y-4` differ from `gap-4`?',
+      options: [
+        '`gap-4` works on flex/grid containers cleanly even with wrapping; `space-y-4` adds top margin to every child except the first',
+        'They are identical in wrapped grids',
+        '`gap-4` only works on tables',
+      ],
+      answer: 0,
+      explanation: 'Prefer `flex flex-col gap-4` or `grid gap-4` for predictable spacing without margin edge cases.',
+    },
+    {
+      question: 'What does `min-h-11` (`44px`) help satisfy on mobile buttons?',
+      options: [
+        'Accessible touch-target sizing so mobile users can tap comfortably without mis-clicks',
+        'Maximum text length validation',
+        'Automatic image compression',
+      ],
+      answer: 0,
+      explanation: 'WCAG and mobile HIG recommend at least 44x44px touch targets for interactive controls.',
+    },
+    {
+      question: 'How do you style an input based on a sibling checkbox state in Tailwind?',
+      options: ['Add `peer` on the checkbox and `peer-checked:...` on the following sibling', 'Use `group-checked:` on the checkbox', 'Use `hover:` on the body'],
+      answer: 0,
+      explanation: 'The `peer` modifier lets subsequent siblings react to `:checked`, `:invalid`, or `:focus` states without JavaScript.',
+    },
+    {
+      question: 'What does `backdrop-blur-md bg-white/80` produce on a sticky navbar?',
+      options: [
+        'A frosted-glass translucent header that softly blurs scrolling content behind it',
+        'A completely opaque black bar',
+        'A drop shadow with no background',
+      ],
+      answer: 0,
+      explanation: 'Combining opacity (`bg-white/80`) with `backdrop-blur-*` creates modern glassmorphism headers.',
+    },
+  ],
+  'cloud-devops': [
+    {
+      question: 'What is the role of Nginx as a reverse proxy in front of a backend API (Node, Python, or Go)?',
+      options: [
+        'Terminates HTTPS/TLS, serves static files directly, compresses responses, and forwards `/api/` traffic to localhost',
+        'Replaces the SQL database',
+        'Compiles TypeScript inside the browser',
+      ],
+      answer: 0,
+      explanation: 'Nginx excels at TLS termination, static file delivery, and proxying cleanly to internal app ports.',
+    },
+    {
+      question: 'Why should backend services bind to `127.0.0.1:8787` instead of `0.0.0.0:8787` when sitting behind Nginx?',
+      options: [
+        'So only Nginx on the same machine can reach the backend port, preventing direct unencrypted external access',
+        'Because `0.0.0.0` disables SQLite',
+        'Because `127.0.0.1` doubles CPU speed',
+      ],
+      answer: 0,
+      explanation: 'Binding to loopback ensures all public traffic passes through Nginx TLS and security headers.',
+    },
+    {
+      question: 'What does `Restart=always` inside a `systemd` service unit guarantee?',
+      options: [
+        'If the API process crashes or exits unexpectedly, systemd automatically restarts it within seconds',
+        'The server reboots every hour',
+        'Git pushes run automatically',
+      ],
+      answer: 0,
+      explanation: 'Systemd supervises long-running daemons and brings them back on crashes and server reboots.',
+    },
+    {
+      question: 'Which command checks Nginx configuration syntax BEFORE reloading production traffic?',
+      options: ['nginx -t', 'nginx --force-restart', 'systemctl kill nginx'],
+      answer: 0,
+      explanation: 'Always run `nginx -t` first so a typo never takes down live traffic on reload.',
+    },
+    {
+      question: 'What is the difference between `systemctl reload nginx` and `systemctl restart nginx`?',
+      options: [
+        '`reload` applies config changes gracefully without dropping active connections; `restart` stops and starts the process',
+        'They do the exact same thing',
+        '`reload` clears the Linux firewall',
+      ],
+      answer: 0,
+      explanation: 'Graceful reloads enable zero-downtime Nginx configuration updates.',
+    },
+    {
+      question: 'What is the purpose of a CI/CD pipeline (such as GitHub Actions) on push to `main`?',
+      options: [
+        'Automatically install dependencies, run tests/builds, and deploy verified artifacts without manual copy-paste errors',
+        'Replace version control completely',
+        'Disable HTTPS checks',
+      ],
+      answer: 0,
+      explanation: 'CI/CD catches broken builds early and makes deployments repeatable and auditable.',
+    },
+    {
+      question: 'Which DNS record maps a domain name like `devpath.mycampus.ph` to an IPv4 server address?',
+      options: ['An `A` record', 'An `MX` record', 'A `TXT` record'],
+      answer: 0,
+      explanation: '`A` records map hostnames to IPv4 addresses (`AAAA` for IPv6, `CNAME` for aliases).',
+    },
+    {
+      question: 'Why should SSH servers disable password authentication in favor of SSH keys (`PasswordAuthentication no`)?',
+      options: [
+        'Bots constantly brute-force SSH passwords; cryptographic SSH keys make password-guessing attacks impossible',
+        'SSH keys compress HTML files',
+        'Linux does not support user passwords',
+      ],
+      answer: 0,
+      explanation: 'Key-based SSH auth plus UFW firewall rules (allowing only ports 22, 80, 443) dramatically harden any VPS.',
+    },
+    {
+      question: 'Which command inspects live logs of a `systemd` service named `devpath-api`?',
+      options: ['journalctl -u devpath-api -f', 'cat /etc/passwd', 'ls -la /tmp'],
+      answer: 0,
+      explanation: '`journalctl -u <service> -f` streams stdout/stderr logs in real time for fast debugging.',
+    },
+    {
+      question: 'What does `rsync -az --delete dist/ root@server:/var/www/app/` do?',
+      options: [
+        'Transfers only changed files compressed over SSH and removes stale files on the server that no longer exist in `dist/`',
+        'Deletes the local `dist/` folder',
+        'Restarts PostgreSQL automatically',
+      ],
+      answer: 0,
+      explanation: 'Rsync delta syncs make static frontend deploys fast and keep the web root clean.',
+    },
+    {
+      question: 'Why use a `systemd` timer (or cron) running SQLite online `.backup()` instead of raw `cp` while a database is active?',
+      options: [
+        'SQLite online backup creates a consistent snapshot even during concurrent writes, avoiding corrupted backup files',
+        '`cp` cannot copy files larger than 1 MB',
+        'Online backups skip table indexes',
+      ],
+      answer: 0,
+      explanation: 'Using SQLite\'s backup API guarantees transactionally consistent snapshots.',
+    },
+    {
+      question: 'What does `ufw allow 80,443/tcp` followed by `ufw enable` accomplish?',
+      options: [
+        'Allows HTTP/HTTPS (and SSH if allowed) while blocking unsolicited traffic to all other ports by default',
+        'Opens every TCP port to the internet',
+        'Installs Let\'s Encrypt certificates',
+      ],
+      answer: 0,
+      explanation: 'Always allow SSH (port 22) BEFORE enabling UFW so you do not lock yourself out.',
+    },
+    {
+      question: 'Why should immutable hashed assets under `/_astro/` carry `Cache-Control: public, immutable` with a 1-year expiry?',
+      options: [
+        'Browsers cache them locally without re-downloading because every code change produces a brand-new filename hash',
+        'So HTML pages never update',
+        'To disable gzip compression',
+      ],
+      answer: 0,
+      explanation: 'Long-term caching of content-hashed assets speeds up repeat visits while guaranteeing instant updates on deploy.',
+    },
+    {
+      question: 'What is a health check endpoint like `GET /api/health` used for?',
+      options: [
+        'Letting uptime monitors, load balancers, and deploy scripts verify that the service is up and responding',
+        'Resetting user passwords',
+        'Serving static CSS',
+      ],
+      answer: 0,
+      explanation: 'Simple 200 OK health checks catch outages immediately and gate automated rollouts.',
+    },
+    {
+      question: 'How do Let\'s Encrypt SSL certificates stay valid without manual renewal every 90 days?',
+      options: [
+        'Certbot installs an automated `systemd` timer/cron job that renews certificates before expiry and reloads Nginx',
+        'They never expire',
+        'Browsers renew them automatically',
+      ],
+      answer: 0,
+      explanation: 'Run `certbot renew --dry-run` to confirm auto-renewal works cleanly.',
+    },
+  ],
+  'kotlin-android': [
+    {
+      question: 'How does Kotlin prevent NullPointerExceptions at compile time?',
+      options: [
+        'Types are non-nullable by default (`String`); nullable types must be explicitly marked `String?` and safely handled with `?.` or `?:`',
+        'Kotlin deletes all null values at runtime',
+        'Kotlin does not support strings',
+      ],
+      answer: 0,
+      explanation: 'Compile-time null safety eliminates the most common crash category in Android apps.',
+    },
+    {
+      question: 'What is the difference between `val` and `var` in Kotlin?',
+      options: [
+        '`val` is a read-only (immutable reference) binding; `var` can be reassigned',
+        '`var` is constant and `val` is mutable',
+        'They are identical',
+      ],
+      answer: 0,
+      explanation: 'Prefer `val` by default for safer, more predictable Android state.',
+    },
+    {
+      question: 'What does a Kotlin `data class User(val id: Int, val name: String)` generate automatically?',
+      options: [
+        '`equals()`, `hashCode()`, `toString()`, `copy()`, and destructuring `componentN()` functions',
+        'A full SQLite table and REST server',
+        'An XML layout file',
+      ],
+      answer: 0,
+      explanation: 'Data classes remove dozens of lines of Java boilerplate and work cleanly with immutable UI state.',
+    },
+    {
+      question: 'In Jetpack Compose, why must UI state inside a composable be wrapped in `remember { mutableStateOf(...) }`?',
+      options: [
+        'So Compose preserves the value across recompositions and automatically redraws only what depends on it when it changes',
+        'To save it permanently to Google Drive',
+        'To disable touch events',
+      ],
+      answer: 0,
+      explanation: 'Without `remember`, the state resets to its initial value on every recomposition.',
+    },
+    {
+      question: 'Why should network or database calls NEVER run on Android\'s Main (UI) thread?',
+      options: [
+        'Blocking the Main thread freezes animations and triggers an ANR (Application Not Responding) crash',
+        'The Main thread cannot read JSON',
+        'Android disables Wi-Fi on the Main thread',
+      ],
+      answer: 0,
+      explanation: 'Use Kotlin Coroutines (`withContext(Dispatchers.IO)`) to keep I/O off the UI thread.',
+    },
+    {
+      question: 'Why should screen state live in a `ViewModel` (`StateFlow`) instead of only inside a composable?',
+      options: [
+        '`ViewModel` survives configuration changes like screen rotation and separates business logic from UI rendering',
+        'Composables cannot render text without a ViewModel',
+        'ViewModels run on the backend server',
+      ],
+      answer: 0,
+      explanation: 'Pairing `ViewModel` + `StateFlow` + `collectAsStateWithLifecycle()` is the modern Android architecture standard.',
+    },
+    {
+      question: 'What is the Elvis operator (`?:`) used for in Kotlin?',
+      options: [
+        'Providing a fallback value when a nullable expression evaluates to `null` (e.g. `user?.name ?: "Guest"`)',
+        'Throwing a syntax error on every string',
+        'Multiplying two integers',
+      ],
+      answer: 0,
+      explanation: 'The Elvis operator keeps null-handling concise and expressive.',
+    },
+    {
+      question: 'Which Jetpack Compose layout efficiently renders a scrollable list of 1,000 items without lagging?',
+      options: ['LazyColumn', 'Column with verticalScroll', 'Box'],
+      answer: 0,
+      explanation: '`LazyColumn` composes and lays out only the items currently visible on screen.',
+    },
+    {
+      question: 'What is Room used for in Android development?',
+      options: [
+        'A type-safe SQLite persistence library with compile-time SQL verification and Flow/Coroutines support',
+        'Drawing 3D OpenGL shaders',
+        'Sending push notifications',
+      ],
+      answer: 0,
+      explanation: 'Room validates your SQL queries at compile time and maps rows cleanly into Kotlin data classes.',
+    },
+    {
+      question: 'Why is `viewModelScope.launch` safer than `GlobalScope.launch` for coroutines?',
+      options: [
+        '`viewModelScope` automatically cancels running coroutines when the ViewModel is cleared, preventing memory leaks',
+        '`GlobalScope` cannot make HTTP requests',
+        '`viewModelScope` runs on the GPU',
+      ],
+      answer: 0,
+      explanation: 'Structured concurrency ensures background work stops cleanly when the user leaves a screen.',
+    },
+    {
+      question: 'What is State Hoisting in Jetpack Compose?',
+      options: [
+        'Moving state up to a caller and passing `(value, onValueChange)` down so child composables stay stateless and reusable',
+        'Storing every variable in a global static map',
+        'Converting Kotlin to XML',
+      ],
+      answer: 0,
+      explanation: 'Stateless hoisted composables are easy to preview, test, and reuse across screens.',
+    },
+    {
+      question: 'Which library is the standard declarative HTTP client for calling REST APIs in Kotlin/Android?',
+      options: ['Retrofit (or Ktor Client)', 'SQLiteOpenHelper', 'Gradle Wrapper'],
+      answer: 0,
+      explanation: 'Retrofit maps typed Kotlin `suspend` interface methods cleanly onto REST endpoints with JSON serialization.',
+    },
+    {
+      question: 'Why does Google Play require an `.aab` (Android App Bundle) instead of a universal `.apk` for new releases?',
+      options: [
+        'Google Play generates optimized per-device APKs (ABI, screen density, language), shrinking user download sizes',
+        '`.aab` files skip code signing',
+        '`.apk` files cannot run on Android 14',
+      ],
+      answer: 0,
+      explanation: 'App Bundles reduce download size by delivering only the resources each user\'s phone needs.',
+    },
+    {
+      question: 'What does a `sealed interface UiState` enable when combined with Kotlin\'s `when` expression?',
+      options: [
+        'Exhaustive compile-time handling of every state (Loading, Success, Error) without needing an unsafe `else` branch',
+        'Automatic network retries',
+        'Dynamic reflection at runtime',
+      ],
+      answer: 0,
+      explanation: 'Sealed hierarchies guarantee the compiler reminds you whenever a new UI state is added.',
+    },
+    {
+      question: 'Why must your Android upload keystore (`.jks`) NEVER be committed to a public Git repo?',
+      options: [
+        'Anyone with your keystore and passwords can sign malicious updates impersonating your app',
+        'Git cannot store binary files',
+        'Gradle deletes `.jks` files on build',
+      ],
+      answer: 0,
+      explanation: 'Keep `.jks` files out of Git and store signing credentials safely in encrypted CI secrets.',
+    },
+  ],
 };

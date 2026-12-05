@@ -1,0 +1,48 @@
+---
+title: "Utility-First Thinking & Tailwind v4 Setup"
+description: "Understand why utility-first CSS eliminates dead stylesheets and how Tailwind v4 configures tokens directly in CSS."
+course: "tailwind-ui"
+module: "Core Tailwind"
+order: 1
+durationMinutes: 8
+objectives:
+  - "Understand JIT utility scanning and tiny production CSS bundles"
+  - "Define brand colors and fonts with `@theme`"
+  - "Stop fighting specificity wars across global CSS files"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Understand why utility-first CSS eliminates dead stylesheets and how Tailwind v4 configures tokens directly in CSS.
+
+## Code Example
+
+```css
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #2563eb;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+```
+
+<Callout type="tip" title="CSS-First v4">
+Tailwind v4 replaces heavy JS config with `@import "tailwindcss";` and `@theme` custom properties directly in CSS.
+</Callout>
+
+## Key Takeaways
+
+- **Understand JIT utility scanning and tiny production CSS bundles**
+- **Define brand colors and fonts with `@theme`**
+- **Stop fighting specificity wars across global CSS files**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "Why are production Tailwind CSS bundles usually under 15 KB?", "options": ["Tailwind scans your templates and emits only the utility classes you actually used", "It strips out all colors automatically", "It disables responsive breakpoints"], "answer": 0, "explanation": "Static file scanning removes every unused utility at build time."}]}
+/>

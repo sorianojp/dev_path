@@ -1,0 +1,47 @@
+---
+title: "Spacing Scale, Sizing & Visual Hierarchy"
+description: "Master Tailwind's 4px spacing rhythm (`p-4`, `gap-6`), container widths, and readable typographic scale."
+course: "tailwind-ui"
+module: "Core Tailwind"
+order: 2
+durationMinutes: 8
+objectives:
+  - "Use `max-w-*` and `mx-auto` for comfortable reading line lengths"
+  - "Combine `font-extrabold tracking-tight` on headings with `leading-relaxed` on body copy"
+  - "Use `min-h-11` (`44px`) for thumb-friendly mobile buttons"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Master Tailwind's 4px spacing rhythm (`p-4`, `gap-6`), container widths, and readable typographic scale.
+
+## Code Example
+
+```html
+<article class="mx-auto max-w-3xl px-6 py-12">
+  <p class="text-xs font-bold uppercase tracking-widest text-blue-600">Guide</p>
+  <h1 class="mt-2 text-4xl font-extrabold tracking-tight text-slate-900">Clean UI Hierarchy</h1>
+  <p class="mt-4 text-base leading-relaxed text-slate-600">Consistent spacing makes interfaces effortless to scan.</p>
+</article>
+```
+
+<Callout type="tip" title="4px Rhythm">
+Every unit equals `0.25rem` (`4px`): `p-4` is `16px`, `p-6` is `24px`, `gap-8` is `32px`. Sticking to this scale keeps UIs harmonious.
+</Callout>
+
+## Key Takeaways
+
+- **Use `max-w-*` and `mx-auto` for comfortable reading line lengths**
+- **Combine `font-extrabold tracking-tight` on headings with `leading-relaxed` on body copy**
+- **Use `min-h-11` (`44px`) for thumb-friendly mobile buttons**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "How many pixels is `p-6` in Tailwind's default spacing scale?", "options": ["24px (1.5rem)", "6px", "60px"], "answer": 0, "explanation": "Each spacing unit is 4px (`0.25rem`), so `6 x 4px = 24px`."}]}
+/>

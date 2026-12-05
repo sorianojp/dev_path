@@ -1,0 +1,47 @@
+---
+title: "Cloud Cost Control & Vertical vs. Horizontal Scaling"
+description: "Know when to scale up one server vs. add load balancers, CDNs, and managed databases without wasting budget."
+course: "cloud-devops"
+module: "Reliability"
+order: 12
+durationMinutes: 8
+objectives:
+  - "Put static assets behind Cloudflare/CDN caching first"
+  - "Measure real bottlenecks before splitting into microservices"
+  - "Set cloud billing alerts so surprises never happen"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Know when to scale up one server vs. add load balancers, CDNs, and managed databases without wasting budget.
+
+## Code Example
+
+```text
+Scaling Ladder:
+1. Static CDN / Cloudflare in front of Nginx (free, huge offload)
+2. SQLite WAL mode + indexes + query caching (handles 10k+ daily users)
+3. Vertical scale VPS (2GB -> 4GB -> 8GB RAM)
+4. Managed Postgres + multiple stateless app instances behind a load balancer
+```
+
+<Callout type="tip" title="Don't Over-Engineer Day 1">
+Premature Kubernetes clusters burn time and money. Scale one simple bottleneck at a time based on real metrics.
+</Callout>
+
+## Key Takeaways
+
+- **Put static assets behind Cloudflare/CDN caching first**
+- **Measure real bottlenecks before splitting into microservices**
+- **Set cloud billing alerts so surprises never happen**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What is usually the cheapest, highest-impact first step to handle a sudden viral traffic spike on a web app?", "options": ["Serve static assets and pages behind a CDN/edge cache with proper `Cache-Control` headers", "Rewrite the backend in assembly", "Buy 20 empty database servers"], "answer": 0, "explanation": "Edge caching absorbs 90%+ of read traffic before it ever touches your origin server."}]}
+/>

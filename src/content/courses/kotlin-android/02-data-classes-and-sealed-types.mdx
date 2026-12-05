@@ -1,0 +1,47 @@
+---
+title: "Data Classes, Sealed Hierarchies & `when`"
+description: "Model immutable Android UI states cleanly using `data class` and exhaustive `sealed interface`."
+course: "kotlin-android"
+module: "Kotlin Core"
+order: 2
+durationMinutes: 8
+objectives:
+  - "Use `data class` + `.copy()` for immutable state updates"
+  - "Model mutually exclusive screen states with `sealed interface`"
+  - "Use expression-body `when` without error-prone `else` fallbacks"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Model immutable Android UI states cleanly using `data class` and exhaustive `sealed interface`.
+
+## Code Example
+
+```kotlin
+sealed interface UiState {
+    data object Loading : UiState
+    data class Success(val tracks: List<String>) : UiState
+    data class Error(val message: String) : UiState
+}
+```
+
+<Callout type="tip" title="Exhaustive UI States">
+Pairing `sealed interface` with `when (state)` forces the compiler to verify you handled Loading, Success, and Error.
+</Callout>
+
+## Key Takeaways
+
+- **Use `data class` + `.copy()` for immutable state updates**
+- **Model mutually exclusive screen states with `sealed interface`**
+- **Use expression-body `when` without error-prone `else` fallbacks**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What advantage does a `sealed interface UiState` give inside a `when (state)` expression?", "options": ["The Kotlin compiler verifies every subtype is handled at compile time", "It automatically caches network responses", "It disables type checking"], "answer": 0, "explanation": "Sealed hierarchies guarantee exhaustive handling whenever new states are introduced."}]}
+/>

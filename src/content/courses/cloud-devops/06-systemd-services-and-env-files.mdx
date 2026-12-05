@@ -1,0 +1,54 @@
+---
+title: "Supervising Backend Apps with systemd"
+description: "Run Python, Node.js, or Go APIs reliably as self-healing background daemons with locked-down environment files."
+course: "cloud-devops"
+module: "Operations"
+order: 6
+durationMinutes: 8
+objectives:
+  - "Enable boot startup with `systemctl enable --now <service>`"
+  - "Reload systemd definitions with `systemctl daemon-reload` after editing unit files"
+  - "Keep `Restart=always` so crashes recover in 3 seconds"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Run Python, Node.js, or Go APIs reliably as self-healing background daemons with locked-down environment files.
+
+## Code Example
+
+```ini
+[Unit]
+Description=DevPath API Server
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/devpath-api.env
+ExecStart=/usr/bin/python3 /opt/devpath-api/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+```
+
+<Callout type="tip" title="Lock Down Env Files">
+Store production secrets in `/etc/app.env` with `chmod 600` instead of hardcoding them in systemd unit files.
+</Callout>
+
+## Key Takeaways
+
+- **Enable boot startup with `systemctl enable --now <service>`**
+- **Reload systemd definitions with `systemctl daemon-reload` after editing unit files**
+- **Keep `Restart=always` so crashes recover in 3 seconds**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What command must you run after editing a `.service` file in `/etc/systemd/system/`?", "options": ["systemctl daemon-reload", "git init", "nginx -t"], "answer": 0, "explanation": "Systemd caches unit files in memory until `daemon-reload` tells it to re-read them."}]}
+/>

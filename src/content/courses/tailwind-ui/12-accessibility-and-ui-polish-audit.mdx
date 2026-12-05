@@ -1,0 +1,45 @@
+---
+title: "Accessibility & Production UI Polish Audit"
+description: "Ship interfaces that pass keyboard navigation, contrast ratios, truncation, and mobile overflow checks."
+course: "tailwind-ui"
+module: "Design Systems"
+order: 12
+durationMinutes: 8
+objectives:
+  - "Add a `sr-only focus:not-sr-only` Skip-to-Content link"
+  - "Prevent long URLs/emails from breaking cards with `break-all` or `truncate`"
+  - "Use `overflow-x-auto` wrappers around wide data tables"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Ship interfaces that pass keyboard navigation, contrast ratios, truncation, and mobile overflow checks.
+
+## Code Example
+
+```html
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-white">
+  Skip to content
+</a>
+```
+
+<Callout type="tip" title="5-Minute Ship Checklist">
+Before shipping any UI: Tab through every control, check 375px width for horizontal scroll, verify dark mode contrast, and add `aria-label` on icon-only buttons.
+</Callout>
+
+## Key Takeaways
+
+- **Add a `sr-only focus:not-sr-only` Skip-to-Content link**
+- **Prevent long URLs/emails from breaking cards with `break-all` or `truncate`**
+- **Use `overflow-x-auto` wrappers around wide data tables**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What does `sr-only focus:not-sr-only` do on a Skip-to-Content link?", "options": ["Keeps it invisible for mouse users until a keyboard user presses Tab, then reveals it prominently", "Hides the link permanently from everyone", "Removes the link on mobile devices"], "answer": 0, "explanation": "It provides an unobtrusive, WCAG-compliant keyboard shortcut straight to main content."}]}
+/>

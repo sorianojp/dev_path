@@ -1,0 +1,22 @@
+{
+  "slug": "cloud-devops",
+  "title": "Cloud & DevOps Essentials",
+  "shortTitle": "Cloud & DevOps",
+  "description": "Deploy, secure, and operate real production web apps on Linux VPS and cloud infrastructure: DNS, Nginx reverse proxies, Let's Encrypt HTTPS, systemd daemons, CI/CD GitHub Actions, backups, and monitoring.",
+  "track": "Cloud & DevOps",
+  "difficulty": "Intermediate",
+  "estimatedHours": 6,
+  "accentColor": "#0284c7",
+  "prerequisites": [
+    "Linux CLI",
+    "Git Essentials"
+  ],
+  "outcomes": [
+    "Provision and harden a Linux cloud server with SSH keys, UFW firewall, and non-root practices",
+    "Configure Nginx reverse proxies with HTTPS/TLS, gzip compression, and static asset caching",
+    "Supervise backend services with `systemd`, environment files, and `journalctl` live logs",
+    "Automate deployments with GitHub Actions CI/CD, `rsync`, health checks, and daily backups"
+  ],
+  "featured": true,
+  "order": 29
+}

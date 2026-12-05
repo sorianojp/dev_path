@@ -1,0 +1,46 @@
+---
+title: "Monitoring Uptime, Disk Space & Memory"
+description: "Catch disk-full crashes, memory leaks, and SSL issues before users ever notice."
+course: "cloud-devops"
+module: "Reliability"
+order: 11
+durationMinutes: 8
+objectives:
+  - "Monitor `/api/health` externally every 5 minutes (e.g. UptimeRobot)"
+  - "Check `df -h` and `journalctl --disk-usage` periodically"
+  - "Keep RAM lean by avoiding unnecessary heavy background services"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+Catch disk-full crashes, memory leaks, and SSL issues before users ever notice.
+
+## Code Example
+
+```bash
+# Quick server health snapshot
+df -h /          # disk usage (alert above 80%)
+free -h          # RAM & swap usage
+uptime           # CPU load averages
+```
+
+<Callout type="tip" title="Watch Disk Space">
+A 100% full disk silently breaks SQLite writes, logs, and SSL renewals. Monitor disk usage and rotate logs regularly.
+</Callout>
+
+## Key Takeaways
+
+- **Monitor `/api/health` externally every 5 minutes (e.g. UptimeRobot)**
+- **Check `df -h` and `journalctl --disk-usage` periodically**
+- **Keep RAM lean by avoiding unnecessary heavy background services**
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question": "What happens to a database-backed web app when the server root disk hits 100% full?", "options": ["Database writes, session updates, and log writes begin failing immediately", "Linux automatically buys more storage", "The site runs twice as fast"], "answer": 0, "explanation": "Always keep headroom on disk and prune old logs/backups automatically."}]}
+/>
