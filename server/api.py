@@ -351,7 +351,7 @@ def get_admin_stats() -> dict:
                 "issuedAt": r[5],
             }
             for r in conn.execute(
-                "SELECT cert_id, learner_name, course_slug, course_title, score, issued_at FROM certificates ORDER BY rowid DESC LIMIT 12"
+                "SELECT cert_id, learner_name, course_slug, course_title, score, issued_at FROM certificates ORDER BY rowid DESC LIMIT 500"
             ).fetchall()
         ]
         recent_feedback = [
@@ -364,13 +364,13 @@ def get_admin_stats() -> dict:
                 "createdAt": format_utc8_str(r[5]),
             }
             for r in conn.execute(
-                "SELECT id, kind, message, page_path, contact, created_at FROM feedback ORDER BY id DESC LIMIT 20"
+                "SELECT id, kind, message, page_path, contact, created_at FROM feedback ORDER BY id DESC LIMIT 200"
             ).fetchall()
         ]
         accounts = []
         total_pro_users = 0
         for r in conn.execute(
-            "SELECT id, name, email, handle, is_public, progress_json, updated_at, plan FROM users ORDER BY id DESC LIMIT 100"
+            "SELECT id, name, email, handle, is_public, progress_json, updated_at, plan FROM users ORDER BY id DESC LIMIT 500"
         ).fetchall():
             try:
                 prog = json.loads(r[5] or "{}")
@@ -416,7 +416,7 @@ def get_admin_stats() -> dict:
                 "createdAt": r[9],
             }
             for r in conn.execute(
-                "SELECT id, cert_id, learner_name, course_title, email, method, reference_no, amount_php, status, created_at FROM cert_payments ORDER BY id DESC LIMIT 50"
+                "SELECT id, cert_id, learner_name, course_title, email, method, reference_no, amount_php, status, created_at FROM cert_payments ORDER BY id DESC LIMIT 200"
             ).fetchall()
         ]
         pending_payments = sum(1 for p in cert_payments if p["status"] == "pending")
@@ -1031,6 +1031,43 @@ class DevPathHandler(BaseHTTPRequestHandler):
                     conn.execute("UPDATE cert_payments SET status = 'rejected' WHERE id = ?", (pay_id,))
                 conn.commit()
             self._send_json(200, {"ok": True, "id": pay_id, "certId": cert_id, "status": "approved" if is_approve else "rejected"})
+            return
+
+        if path.startswith("/api/admin/users/") and path.endswith("/delete"):
+            provided = self.headers.get("X-Admin-Key", "").strip()
+            if not ADMIN_KEY or not provided or not hmac.compare_digest(provided, ADMIN_KEY):
+                self._send_json(401, {"error": "Invalid admin key"})
+                return
+            user_id_str = path[len("/api/admin/users/"):-len("/delete")].strip("/")
+            if not user_id_str.isdigit():
+                self._send_json(400, {"error": "Invalid user ID"})
+                return
+            with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
+                cur = conn.execute("DELETE FROM users WHERE id = ?", (int(user_id_str),))
+                conn.commit()
+            if cur.rowcount == 0:
+                self._send_json(404, {"error": "User not found"})
+                return
+            self._send_json(200, {"ok": True, "deletedUserId": int(user_id_str)})
+            return
+
+        if path.startswith("/api/admin/certificates/") and path.endswith("/delete"):
+            provided = self.headers.get("X-Admin-Key", "").strip()
+            if not ADMIN_KEY or not provided or not hmac.compare_digest(provided, ADMIN_KEY):
+                self._send_json(401, {"error": "Invalid admin key"})
+                return
+            cert_id = path[len("/api/admin/certificates/"):-len("/delete")].strip("/")
+            if not cert_id:
+                self._send_json(400, {"error": "Missing certificate ID"})
+                return
+            with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
+                cur = conn.execute("DELETE FROM certificates WHERE cert_id = ?", (cert_id,))
+                conn.execute("DELETE FROM cert_payments WHERE cert_id = ?", (cert_id,))
+                conn.commit()
+            if cur.rowcount == 0:
+                self._send_json(404, {"error": "Certificate not found"})
+                return
+            self._send_json(200, {"ok": True, "deletedCertId": cert_id})
             return
 
         if path.startswith("/api/admin/certificates/") and path.endswith("/unlock"):

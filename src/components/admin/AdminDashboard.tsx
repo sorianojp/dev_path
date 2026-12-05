@@ -8,6 +8,7 @@ import {
   RefreshCw,
   ShieldCheck,
   Terminal,
+  Trash2,
   Users,
 } from 'lucide-react';
 import { getApiBase } from '@/lib/cloudSync';
@@ -69,14 +70,104 @@ interface AdminStats {
 }
 
 const ADMIN_SESSION_KEY = 'devpath_admin_key_v1';
+const PAGE_SIZE = 10;
+
+function Pager({
+  page,
+  totalItems,
+  pageSize = PAGE_SIZE,
+  onChange,
+}: {
+  page: number;
+  totalItems: number;
+  pageSize?: number;
+  onChange: (nextPage: number) => void;
+}) {
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  if (totalPages <= 1) return null;
+  const start = (page - 1) * pageSize + 1;
+  const end = Math.min(totalItems, page * pageSize);
+  return (
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4 text-xs">
+      <span className="text-[var(--text-muted)]">
+        Showing <strong>{start}-{end}</strong> of <strong>{totalItems}</strong>
+      </span>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          disabled={page <= 1}
+          onClick={() => onChange(page - 1)}
+          className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-semibold text-[var(--text)] transition hover:bg-[var(--bg-muted)] disabled:opacity-40"
+        >
+          Previous
+        </button>
+        <span className="font-mono text-[var(--text-subtle)]">
+          Page {page} / {totalPages}
+        </span>
+        <button
+          type="button"
+          disabled={page >= totalPages}
+          onClick={() => onChange(page + 1)}
+          className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-semibold text-[var(--text)] transition hover:bg-[var(--bg-muted)] disabled:opacity-40"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function AdminDashboard() {
   const [adminKey, setAdminKey] = useState('');
   const [inputKey, setInputKey] = useState('');
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [accountQuery, setAccountQuery] = useState('');
+  const [certQuery, setCertQuery] = useState('');
+  const [paymentsPage, setPaymentsPage] = useState(1);
+  const [accountsPage, setAccountsPage] = useState(1);
+  const [feedbackPage, setFeedbackPage] = useState(1);
+  const [certsPage, setCertsPage] = useState(1);
+  const [busyAction, setBusyAction] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleDeleteUser = async (userId: number, name: string, email: string) => {
+    if (!window.confirm(`Delete account "${name}" (${email})? This cannot be undone.`)) return;
+    setBusyAction(`user:${userId}`);
+    try {
+      const res = await fetch(`${getApiBase()}/api/admin/users/${userId}/delete`, {
+        method: 'POST',
+        headers: { 'X-Admin-Key': adminKey },
+      });
+      if (res.ok) {
+        await loadStats(adminKey);
+      } else {
+        const d = await res.json().catch(() => ({}));
+        setError(d.error || 'Failed to delete user.');
+      }
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleDeleteCert = async (certId: string, learnerName: string) => {
+    if (!window.confirm(`Delete certificate ${certId} for "${learnerName}"? This permanently removes it from /verify.`)) return;
+    setBusyAction(`cert:${certId}`);
+    try {
+      const res = await fetch(`${getApiBase()}/api/admin/certificates/${encodeURIComponent(certId)}/delete`, {
+        method: 'POST',
+        headers: { 'X-Admin-Key': adminKey },
+      });
+      if (res.ok) {
+        await loadStats(adminKey);
+      } else {
+        const d = await res.json().catch(() => ({}));
+        setError(d.error || 'Failed to delete certificate.');
+      }
+    } finally {
+      setBusyAction(null);
+    }
+  };
 
   const loadStats = async (key: string) => {
     const trimmed = key.trim();
@@ -270,7 +361,9 @@ export default function AdminDashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
-                {stats.certPayments.map((p) => (
+                {stats.certPayments
+                  .slice((paymentsPage - 1) * PAGE_SIZE, paymentsPage * PAGE_SIZE)
+                  .map((p) => (
                   <tr key={p.id}>
                     <td className="py-3 pr-4">
                       <div className="font-semibold text-[var(--text)]">{p.learnerName}</div>
@@ -334,6 +427,11 @@ export default function AdminDashboard() {
                 ))}
               </tbody>
             </table>
+            <Pager
+              page={paymentsPage}
+              totalItems={stats.certPayments.length}
+              onChange={setPaymentsPage}
+            />
           </div>
         )}
       </div>
@@ -416,14 +514,28 @@ export default function AdminDashboard() {
           <input
             type="text"
             value={accountQuery}
-            onChange={(e) => setAccountQuery(e.target.value)}
+            onChange={(e) => {
+              setAccountQuery(e.target.value);
+              setAccountsPage(1);
+            }}
             placeholder="Search name, email, or handle..."
             className="min-h-10 w-full max-w-xs rounded-2xl bg-[var(--bg-muted)] px-4 py-2 text-xs text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--accent)]"
           />
         </div>
         {!stats.accounts || stats.accounts.length === 0 ? (
           <p className="mt-4 text-sm text-[var(--text-muted)]">No registered Cloud Sync accounts yet.</p>
-        ) : (
+        ) : (() => {
+          const q = accountQuery.trim().toLowerCase();
+          const filteredAccounts = stats.accounts.filter((a) =>
+            !q
+              ? true
+              : a.name.toLowerCase().includes(q) ||
+                a.email.toLowerCase().includes(q) ||
+                a.handle.toLowerCase().includes(q)
+          );
+          const safeAccPage = Math.min(accountsPage, Math.max(1, Math.ceil(filteredAccounts.length / PAGE_SIZE)));
+          const pagedAccounts = filteredAccounts.slice((safeAccPage - 1) * PAGE_SIZE, safeAccPage * PAGE_SIZE);
+          return (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="text-xs uppercase text-[var(--text-subtle)]">
@@ -434,21 +546,12 @@ export default function AdminDashboard() {
                   <th className="pb-3 pr-4">Lessons</th>
                   <th className="pb-3 pr-4">Challenges</th>
                   <th className="pb-3 pr-4">Certs</th>
-                  <th className="pb-3">Last Active</th>
+                  <th className="pb-3 pr-4">Last Active</th>
+                  <th className="pb-3 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
-                {stats.accounts
-                  .filter((a) => {
-                    const q = accountQuery.trim().toLowerCase();
-                    if (!q) return true;
-                    return (
-                      a.name.toLowerCase().includes(q) ||
-                      a.email.toLowerCase().includes(q) ||
-                      a.handle.toLowerCase().includes(q)
-                    );
-                  })
-                  .map((a) => (
+                {pagedAccounts.map((a) => (
                     <tr key={a.id}>
                       <td className="py-3 pr-4 font-semibold text-[var(--text)]">
                         <span>{a.name}</span>
@@ -486,13 +589,30 @@ export default function AdminDashboard() {
                       <td className="py-3 pr-4 font-mono text-xs font-bold text-[var(--success)]">
                         {a.totalCertificates}
                       </td>
-                      <td className="py-3 font-mono text-xs text-[var(--text-subtle)]">{a.updatedAt}</td>
+                      <td className="py-3 pr-4 font-mono text-xs text-[var(--text-subtle)]">{a.updatedAt}</td>
+                      <td className="py-3 text-right">
+                        <button
+                          type="button"
+                          disabled={busyAction === `user:${a.id}`}
+                          onClick={() => void handleDeleteUser(a.id, a.name, a.email)}
+                          className="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-rose-500 transition hover:bg-rose-500/10 disabled:opacity-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>Delete</span>
+                        </button>
+                      </td>
                     </tr>
                   ))}
               </tbody>
             </table>
+            <Pager
+              page={safeAccPage}
+              totalItems={filteredAccounts.length}
+              onChange={setAccountsPage}
+            />
           </div>
-        )}
+          );
+        })()}
       </div>
 
       {/* Recent Feedback & Track Requests */}
@@ -503,33 +623,67 @@ export default function AdminDashboard() {
         {!stats.recentFeedback || stats.recentFeedback.length === 0 ? (
           <p className="mt-4 text-sm text-[var(--text-muted)]">No feedback submissions yet.</p>
         ) : (
-          <ul className="mt-4 space-y-2.5">
-            {stats.recentFeedback.map((fb) => (
-              <li key={fb.id} className="rounded-2xl bg-[var(--bg-muted)] p-4 text-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-bold uppercase text-[var(--accent)]">
-                    {fb.kind}
-                  </span>
-                  <span className="font-mono text-[var(--text-subtle)]">
-                    {fb.pagePath} · {fb.createdAt}
-                  </span>
-                </div>
-                <p className="mt-2 whitespace-pre-wrap text-[var(--text)]">{fb.message}</p>
-                {fb.contact && (
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">Contact: {fb.contact}</p>
-                )}
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="mt-4 space-y-2.5">
+              {stats.recentFeedback
+                .slice((feedbackPage - 1) * PAGE_SIZE, feedbackPage * PAGE_SIZE)
+                .map((fb) => (
+                <li key={fb.id} className="rounded-2xl bg-[var(--bg-muted)] p-4 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-bold uppercase text-[var(--accent)]">
+                      {fb.kind}
+                    </span>
+                    <span className="font-mono text-[var(--text-subtle)]">
+                      {fb.pagePath} · {fb.createdAt}
+                    </span>
+                  </div>
+                  <p className="mt-2 whitespace-pre-wrap text-[var(--text)]">{fb.message}</p>
+                  {fb.contact && (
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">Contact: {fb.contact}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <Pager
+              page={feedbackPage}
+              totalItems={stats.recentFeedback.length}
+              onChange={setFeedbackPage}
+            />
+          </>
         )}
       </div>
 
-      {/* Recent Certificates */}
+      {/* Verified Certificates */}
       <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
-        <h2 className="text-base font-extrabold text-[var(--text)]">Recent Verified Certificates</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-base font-extrabold text-[var(--text)]">
+            Verified Certificates ({stats.recentCertificates.length})
+          </h2>
+          <input
+            type="text"
+            value={certQuery}
+            onChange={(e) => {
+              setCertQuery(e.target.value);
+              setCertsPage(1);
+            }}
+            placeholder="Search learner, track, or cert ID..."
+            className="min-h-10 w-full max-w-xs rounded-2xl bg-[var(--bg-muted)] px-4 py-2 text-xs text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--accent)]"
+          />
+        </div>
         {stats.recentCertificates.length === 0 ? (
           <p className="mt-4 text-sm text-[var(--text-muted)]">No certificates issued yet.</p>
-        ) : (
+        ) : (() => {
+          const cq = certQuery.trim().toLowerCase();
+          const filteredCerts = stats.recentCertificates.filter((c) =>
+            !cq
+              ? true
+              : c.learnerName.toLowerCase().includes(cq) ||
+                c.courseTitle.toLowerCase().includes(cq) ||
+                c.certId.toLowerCase().includes(cq)
+          );
+          const safeCertPage = Math.min(certsPage, Math.max(1, Math.ceil(filteredCerts.length / PAGE_SIZE)));
+          const pagedCerts = filteredCerts.slice((safeCertPage - 1) * PAGE_SIZE, safeCertPage * PAGE_SIZE);
+          return (
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
@@ -538,17 +692,18 @@ export default function AdminDashboard() {
                   <th className="pb-3 pr-4">Track</th>
                   <th className="pb-3 pr-4">Score</th>
                   <th className="pb-3 pr-4">Issued</th>
-                  <th className="pb-3 text-right">Verify</th>
+                  <th className="pb-3 pr-4 text-right">Verify</th>
+                  <th className="pb-3 text-right">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
-                {stats.recentCertificates.map((c) => (
+                {pagedCerts.map((c) => (
                   <tr key={c.certId}>
                     <td className="py-3 pr-4 font-semibold text-[var(--text)]">{c.learnerName}</td>
                     <td className="py-3 pr-4 text-[var(--text-muted)]">{c.courseTitle}</td>
                     <td className="py-3 pr-4 font-bold text-[var(--success)]">{c.score}%</td>
                     <td className="py-3 pr-4 font-mono text-xs text-[var(--text-muted)]">{c.issuedAt}</td>
-                    <td className="py-3 text-right">
+                    <td className="py-3 pr-4 text-right">
                       <a
                         href={`/verify?id=${encodeURIComponent(c.certId)}`}
                         className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[var(--accent)] hover:underline"
@@ -557,12 +712,29 @@ export default function AdminDashboard() {
                         {c.certId}
                       </a>
                     </td>
+                    <td className="py-3 text-right">
+                      <button
+                        type="button"
+                        disabled={busyAction === `cert:${c.certId}`}
+                        onClick={() => void handleDeleteCert(c.certId, c.learnerName)}
+                        className="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-rose-500 transition hover:bg-rose-500/10 disabled:opacity-50"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Delete</span>
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            <Pager
+              page={safeCertPage}
+              totalItems={filteredCerts.length}
+              onChange={setCertsPage}
+            />
           </div>
-        )}
+          );
+        })()}
       </div>
     </div>
   );
