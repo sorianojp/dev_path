@@ -242,75 +242,6 @@ export default function AdminDashboard() {
         </div>
       </div>
 
-      {/* 14-Day Traffic Bar Chart */}
-      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
-        <h2 className="text-base font-extrabold text-[var(--text)]">Page Views (Last 14 Days)</h2>
-        <div className="mt-6 flex h-44 items-end gap-2">
-          {stats.viewsByDay.map((d) => {
-            const pct = Math.max(4, Math.round((d.views / maxDayViews) * 100));
-            return (
-              <div key={d.day} className="group flex flex-1 flex-col items-center gap-2">
-                <div className="relative flex h-36 w-full items-end">
-                  <div
-                    style={{ height: `${pct}%` }}
-                    title={`${d.day}: ${d.views} views`}
-                    className="w-full rounded-t-xl bg-[var(--accent)]/85 transition group-hover:bg-[var(--accent)]"
-                  />
-                </div>
-                <span className="text-[10px] font-medium text-[var(--text-subtle)]">
-                  {d.day.slice(5)}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Popular Tracks + Compiler Breakdown */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
-          <h2 className="text-base font-extrabold text-[var(--text)]">Most Popular Tracks</h2>
-          {stats.topCourses.length === 0 ? (
-            <p className="mt-4 text-sm text-[var(--text-muted)]">No course views logged yet.</p>
-          ) : (
-            <ul className="mt-4 space-y-2.5">
-              {stats.topCourses.map((c) => (
-                <li
-                  key={c.courseSlug}
-                  className="flex items-center justify-between rounded-2xl bg-[var(--bg-muted)] px-4 py-2.5 text-sm"
-                >
-                  <span className="font-semibold text-[var(--text)]">{c.courseSlug}</span>
-                  <span className="font-mono text-xs font-bold text-[var(--accent)]">
-                    {c.views} views
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-
-        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
-          <h2 className="text-base font-extrabold text-[var(--text)]">Live Compiler Usage</h2>
-          {stats.runnerBreakdown.length === 0 ? (
-            <p className="mt-4 text-sm text-[var(--text-muted)]">No live code runs logged yet.</p>
-          ) : (
-            <ul className="mt-4 space-y-2.5">
-              {stats.runnerBreakdown.map((r) => (
-                <li
-                  key={r.language}
-                  className="flex items-center justify-between rounded-2xl bg-[var(--bg-muted)] px-4 py-2.5 text-sm"
-                >
-                  <span className="font-mono font-bold uppercase text-[var(--text)]">{r.language}</span>
-                  <span className="font-mono text-xs font-bold text-[var(--success)]">
-                    {r.runs} runs
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
-
       {/* Pending & Recent Certificate Payments (₱49 GCash / Maya) */}
       <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -405,6 +336,75 @@ export default function AdminDashboard() {
             </table>
           </div>
         )}
+      </div>
+
+      {/* 14-Day Traffic Bar Chart */}
+      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <h2 className="text-base font-extrabold text-[var(--text)]">Page Views (Last 14 Days)</h2>
+        <div className="mt-6 flex h-44 items-end gap-2">
+          {stats.viewsByDay.map((d) => {
+            const pct = Math.max(4, Math.round((d.views / maxDayViews) * 100));
+            return (
+              <div key={d.day} className="group flex flex-1 flex-col items-center gap-2">
+                <div className="relative flex h-36 w-full items-end">
+                  <div
+                    style={{ height: `${pct}%` }}
+                    title={`${d.day}: ${d.views} views`}
+                    className="w-full rounded-t-xl bg-[var(--accent)]/85 transition group-hover:bg-[var(--accent)]"
+                  />
+                </div>
+                <span className="text-[10px] font-medium text-[var(--text-subtle)]">
+                  {d.day.slice(5)}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Popular Tracks + Compiler Breakdown */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+          <h2 className="text-base font-extrabold text-[var(--text)]">Most Popular Tracks</h2>
+          {stats.topCourses.length === 0 ? (
+            <p className="mt-4 text-sm text-[var(--text-muted)]">No course views logged yet.</p>
+          ) : (
+            <ul className="mt-4 space-y-2.5">
+              {stats.topCourses.map((c) => (
+                <li
+                  key={c.courseSlug}
+                  className="flex items-center justify-between rounded-2xl bg-[var(--bg-muted)] px-4 py-2.5 text-sm"
+                >
+                  <span className="font-semibold text-[var(--text)]">{c.courseSlug}</span>
+                  <span className="font-mono text-xs font-bold text-[var(--accent)]">
+                    {c.views} views
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+          <h2 className="text-base font-extrabold text-[var(--text)]">Live Compiler Usage</h2>
+          {stats.runnerBreakdown.length === 0 ? (
+            <p className="mt-4 text-sm text-[var(--text-muted)]">No live code runs logged yet.</p>
+          ) : (
+            <ul className="mt-4 space-y-2.5">
+              {stats.runnerBreakdown.map((r) => (
+                <li
+                  key={r.language}
+                  className="flex items-center justify-between rounded-2xl bg-[var(--bg-muted)] px-4 py-2.5 text-sm"
+                >
+                  <span className="font-mono font-bold uppercase text-[var(--text)]">{r.language}</span>
+                  <span className="font-mono text-xs font-bold text-[var(--success)]">
+                    {r.runs} runs
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
 
       {/* Registered Learner Accounts */}

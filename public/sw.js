@@ -1,4 +1,4 @@
-const CACHE_NAME = 'devpath-offline-v1';
+const CACHE_NAME = 'devpath-offline-v2';
 const PRECACHE_URLS = ['/', '/courses/', '/projects/', '/practice/', '/playground/', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;
 
   // Immutable hashed Astro assets: cache-first
   if (url.pathname.startsWith('/_astro/') || url.pathname === '/favicon.svg' || url.pathname === '/og-card.png') {
