@@ -38,6 +38,10 @@ LS_CERT_URL = os.environ.get("LEMONSQUEEZY_CERT_URL", "")
 LS_MONTHLY_URL = os.environ.get("LEMONSQUEEZY_MONTHLY_URL", "")
 LS_YEARLY_URL = os.environ.get("LEMONSQUEEZY_YEARLY_URL", "")
 LS_LIFETIME_URL = os.environ.get("LEMONSQUEEZY_LIFETIME_URL", "")
+GCASH_NUMBER = os.environ.get("DEVPATH_GCASH_NUMBER", "")
+GCASH_NAME = os.environ.get("DEVPATH_GCASH_NAME", "JP Soriano")
+GCASH_QR_URL = os.environ.get("DEVPATH_GCASH_QR_URL", "")
+MAYA_NUMBER = os.environ.get("DEVPATH_MAYA_NUMBER", "")
 WANDBOX_URL = "https://wandbox.org/api/compile.json"
 TZ_UTC8 = timezone(timedelta(hours=8))
 
@@ -253,6 +257,23 @@ def init_db() -> None:
             """
         )
         conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS cert_payments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                cert_id TEXT NOT NULL,
+                learner_name TEXT NOT NULL,
+                course_title TEXT NOT NULL,
+                email TEXT NOT NULL DEFAULT '',
+                method TEXT NOT NULL DEFAULT 'gcash',
+                reference_no TEXT NOT NULL,
+                amount_php INTEGER NOT NULL DEFAULT 49,
+                status TEXT NOT NULL DEFAULT 'pending',
+                created_at TEXT NOT NULL
+            )
+            """
+        )
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_cert_payments_cert_id ON cert_payments(cert_id)")
+        conn.execute(
             "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_handle ON users(handle) WHERE handle IS NOT NULL AND handle != ''"
         )
         conn.commit()
@@ -380,6 +401,25 @@ def get_admin_stats() -> dict:
                 }
             )
 
+        cert_payments = [
+            {
+                "id": r[0],
+                "certId": r[1],
+                "learnerName": r[2],
+                "courseTitle": r[3],
+                "email": r[4],
+                "method": r[5],
+                "referenceNo": r[6],
+                "amountPhp": int(r[7] or 49),
+                "status": r[8],
+                "createdAt": r[9],
+            }
+            for r in conn.execute(
+                "SELECT id, cert_id, learner_name, course_title, email, method, reference_no, amount_php, status, created_at FROM cert_payments ORDER BY id DESC LIMIT 50"
+            ).fetchall()
+        ]
+        pending_payments = sum(1 for p in cert_payments if p["status"] == "pending")
+
     return {
         "totals": {
             "totalViews": int(total_views),
@@ -389,6 +429,7 @@ def get_admin_stats() -> dict:
             "totalCertificates": int(total_certs),
             "totalRuns": int(total_runs),
             "avgExamScore": avg_exam_score,
+            "pendingPayments": int(pending_payments),
         },
         "viewsByDay": views_by_day,
         "topCourses": top_courses,
@@ -397,6 +438,7 @@ def get_admin_stats() -> dict:
         "recentCertificates": recent_certs,
         "recentFeedback": recent_feedback,
         "accounts": accounts,
+        "certPayments": cert_payments,
     }
 
 
@@ -572,9 +614,13 @@ class DevPathHandler(BaseHTTPRequestHandler):
                 200,
                 {
                     "enabled": bool(LS_MONTHLY_URL or LS_YEARLY_URL or LS_LIFETIME_URL),
-                    "certEnabled": bool(LS_CERT_URL),
+                    "certEnabled": True,
                     "certUrl": LS_CERT_URL,
                     "certPricePhp": 49,
+                    "gcashNumber": GCASH_NUMBER,
+                    "gcashName": GCASH_NAME,
+                    "gcashQrUrl": GCASH_QR_URL,
+                    "mayaNumber": MAYA_NUMBER,
                     "monthlyUrl": LS_MONTHLY_URL,
                     "yearlyUrl": LS_YEARLY_URL,
                     "lifetimeUrl": LS_LIFETIME_URL,
@@ -626,9 +672,15 @@ class DevPathHandler(BaseHTTPRequestHandler):
                     "SELECT cert_id, learner_name, course_slug, course_title, score, total, issued_at, is_paid FROM certificates WHERE cert_id = ?",
                     (cert_id,),
                 ).fetchone()
+                pay_row = conn.execute(
+                    "SELECT status FROM cert_payments WHERE cert_id = ? ORDER BY id DESC LIMIT 1",
+                    (cert_id,),
+                ).fetchone()
             if not row:
                 self._send_json(404, {"error": "Certificate not found"})
                 return
+            is_paid = bool(row[7])
+            pay_status = "paid" if is_paid else (pay_row[0] if pay_row else "none")
             self._send_json(
                 200,
                 {
@@ -639,7 +691,8 @@ class DevPathHandler(BaseHTTPRequestHandler):
                     "score": row[4],
                     "total": row[5],
                     "issuedAt": row[6],
-                    "isPaid": bool(row[7]),
+                    "isPaid": is_paid,
+                    "paymentStatus": pay_status,
                 },
             )
             return
@@ -910,6 +963,72 @@ class DevPathHandler(BaseHTTPRequestHandler):
                     conn.execute("DELETE FROM pending_pro_grants WHERE email = ?", (email,))
                 conn.commit()
             self._send_json(200, {"ok": True, "event": event_name, "plan": new_plan})
+            return
+
+        if path == "/api/certificates/payment-proof":
+            if not check_rate_limit(f"pay:{ip}", limit=10, window=300.0):
+                self._send_json(429, {"error": "Too many submissions. Please try again in a few minutes."})
+                return
+            body = self._read_json(8_000)
+            if not body:
+                self._send_json(400, {"error": "Invalid JSON payload"})
+                return
+            cert_id = str(body.get("certId", "")).strip()[:60]
+            learner_name = str(body.get("learnerName", "")).strip()[:80] or "DevPath Scholar"
+            course_title = str(body.get("courseTitle", "")).strip()[:120] or "DevPath Track"
+            email = str(body.get("email", "")).strip()[:120]
+            method = str(body.get("method", "gcash")).strip().lower()
+            if method not in {"gcash", "maya"}:
+                method = "gcash"
+            ref_no = str(body.get("referenceNo", "")).strip()[:80]
+            if not cert_id or len(ref_no) < 5:
+                self._send_json(400, {"error": "Please enter a valid GCash or Maya reference number."})
+                return
+            created_at = datetime.now(TZ_UTC8).strftime("%Y-%m-%d %H:%M UTC+8")
+            with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
+                cur = conn.execute(
+                    """
+                    INSERT INTO cert_payments (cert_id, learner_name, course_title, email, method, reference_no, amount_php, status, created_at)
+                    VALUES (?, ?, ?, ?, ?, ?, 49, 'pending', ?)
+                    """,
+                    (cert_id, learner_name, course_title, email, method, ref_no, created_at),
+                )
+                conn.commit()
+                pay_id = cur.lastrowid
+            self._send_json(201, {"ok": True, "id": pay_id, "status": "pending"})
+            return
+
+        if path.startswith("/api/admin/payments/") and (path.endswith("/approve") or path.endswith("/reject")):
+            provided = self.headers.get("X-Admin-Key", "").strip()
+            if not ADMIN_KEY or not provided or not hmac.compare_digest(provided, ADMIN_KEY):
+                self._send_json(401, {"error": "Invalid admin key"})
+                return
+            is_approve = path.endswith("/approve")
+            suffix = "/approve" if is_approve else "/reject"
+            pay_id_str = path[len("/api/admin/payments/"):-len(suffix)].strip("/")
+            if not pay_id_str.isdigit():
+                self._send_json(400, {"error": "Invalid payment ID"})
+                return
+            pay_id = int(pay_id_str)
+            with DB_LOCK, sqlite3.connect(DB_PATH) as conn:
+                row = conn.execute(
+                    "SELECT cert_id, method, reference_no FROM cert_payments WHERE id = ?",
+                    (pay_id,),
+                ).fetchone()
+                if not row:
+                    self._send_json(404, {"error": "Payment record not found"})
+                    return
+                cert_id, method, ref_no = row
+                if is_approve:
+                    conn.execute("UPDATE cert_payments SET status = 'approved' WHERE id = ?", (pay_id,))
+                    conn.execute(
+                        "UPDATE certificates SET is_paid = 1, ls_order_id = ? WHERE cert_id = ?",
+                        (f"{method}:{ref_no}", cert_id),
+                    )
+                else:
+                    conn.execute("UPDATE cert_payments SET status = 'rejected' WHERE id = ?", (pay_id,))
+                conn.commit()
+            self._send_json(200, {"ok": True, "id": pay_id, "certId": cert_id, "status": "approved" if is_approve else "rejected"})
             return
 
         if path.startswith("/api/admin/certificates/") and path.endswith("/unlock"):

@@ -20,6 +20,7 @@ import {
   getCloudSession,
   registerPublicCertificate,
   setCloudSession,
+  submitCertificatePaymentProof,
 } from '@/lib/cloudSync';
 import CertificateShareBar from '@/components/progress/CertificateShareBar';
 import {
@@ -154,9 +155,18 @@ export default function CourseExam({
   const [downloading, setDownloading] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(EXAM_DURATION_SECONDS);
   const [certPaid, setCertPaid] = useState(false);
+  const [paymentStatus, setPaymentStatus] = useState<'paid' | 'pending' | 'rejected' | 'none'>('none');
   const [isProUser, setIsProUser] = useState(false);
-  const [certCheckoutUrl, setCertCheckoutUrl] = useState('');
   const [certPricePhp, setCertPricePhp] = useState(49);
+  const [gcashNumber, setGcashNumber] = useState('');
+  const [gcashName, setGcashName] = useState('JP Soriano');
+  const [gcashQrUrl, setGcashQrUrl] = useState('');
+  const [mayaNumber, setMayaNumber] = useState('');
+  const [showPayPanel, setShowPayPanel] = useState(false);
+  const [payMethod, setPayMethod] = useState<'gcash' | 'maya'>('gcash');
+  const [payRefNo, setPayRefNo] = useState('');
+  const [payEmail, setPayEmail] = useState('');
+  const [submittingProof, setSubmittingProof] = useState(false);
   const [checkingPayment, setCheckingPayment] = useState(false);
   const [paymentMessage, setPaymentMessage] = useState('');
   const certRef = useRef<HTMLDivElement | null>(null);
@@ -203,10 +213,15 @@ export default function CourseExam({
         record?.certificateId ? fetchVerifiedCertificate(record.certificateId) : Promise.resolve(null),
         session ? fetchCurrentUser(session.token) : Promise.resolve(null),
       ]);
-      setCertCheckoutUrl(cfg.certUrl || '');
       setCertPricePhp(cfg.certPricePhp || 49);
+      setGcashNumber(cfg.gcashNumber || '');
+      setGcashName(cfg.gcashName || 'JP Soriano');
+      setGcashQrUrl(cfg.gcashQrUrl || '');
+      setMayaNumber(cfg.mayaNumber || '');
+      if (session?.user?.email && !payEmail) setPayEmail(session.user.email);
       const paidNow = Boolean(verified?.isPaid);
       setCertPaid(paidNow);
+      setPaymentStatus(verified?.paymentStatus || (paidNow ? 'paid' : 'none'));
       let proNow = session?.user?.plan === 'pro';
       if (session && freshUser) {
         setCloudSession({ token: session.token, user: freshUser });
@@ -214,11 +229,16 @@ export default function CourseExam({
       }
       setIsProUser(proNow);
       if (showFeedback) {
-        setPaymentMessage(
-          paidNow || proNow
-            ? 'Payment verified! Full certificate downloads are now unlocked.'
-            : 'Payment not detected yet. Complete checkout in Lemon Squeezy, then click Check Payment Status again.'
-        );
+        if (paidNow || proNow) {
+          setPaymentMessage('Payment approved! Full certificate downloads are now unlocked.');
+          setShowPayPanel(false);
+        } else if (verified?.paymentStatus === 'pending') {
+          setPaymentMessage('Your GCash/Maya reference number is still under review. Check back shortly.');
+        } else if (verified?.paymentStatus === 'rejected') {
+          setPaymentMessage('Previous reference could not be verified. Please double-check and resubmit.');
+        } else {
+          setPaymentMessage('No payment submitted yet. Click Unlock & Download (₱49) to pay via GCash or Maya.');
+        }
       }
     } finally {
       setCheckingPayment(false);
@@ -230,17 +250,31 @@ export default function CourseExam({
     void refreshPaymentStatus(false);
   }, [isUnlocked, record?.certificateId]);
 
-  const buildCertCheckoutHref = () => {
-    if (!certCheckoutUrl) return '';
-    const session = getCloudSession();
-    const sep = certCheckoutUrl.includes('?') ? '&' : '?';
-    const params = new URLSearchParams();
-    params.set('checkout[custom][cert_id]', activeCertId);
-    if (session?.user?.email) {
-      params.set('checkout[email]', session.user.email);
-      params.set('checkout[custom][user_email]', session.user.email);
+  const handlePaymentProofSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (payRefNo.trim().length < 5) {
+      setPaymentMessage('Please enter a valid GCash or Maya reference number.');
+      return;
     }
-    return `${certCheckoutUrl}${sep}${params.toString()}`;
+    setSubmittingProof(true);
+    setPaymentMessage('');
+    const res = await submitCertificatePaymentProof({
+      certId: activeCertId,
+      learnerName: learnerName.trim() || 'DevPath Scholar',
+      courseTitle,
+      email: payEmail.trim() || getCloudSession()?.user?.email || '',
+      method: payMethod,
+      referenceNo: payRefNo.trim(),
+    });
+    setSubmittingProof(false);
+    if (!res.ok) {
+      setPaymentMessage(res.error || 'Could not submit payment proof.');
+      return;
+    }
+    setPaymentStatus('pending');
+    setPayRefNo('');
+    setShowPayPanel(false);
+    setPaymentMessage('Payment proof submitted! Once verified in admin, click Check Payment Status to download.');
   };
 
   const handleSubmit = () => {
@@ -527,23 +561,18 @@ export default function CourseExam({
               </>
             ) : (
               <>
-                {certCheckoutUrl ? (
-                  <a
-                    href={buildCertCheckoutHref()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-white transition hover:opacity-90"
-                  >
-                    <Download className="h-4 w-4" />
-                    <span>Unlock &amp; Download Certificate (₱{certPricePhp})</span>
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                ) : (
-                  <span className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[var(--accent)]/60 px-5 py-3 text-sm font-bold text-white">
-                    <Lock className="h-4 w-4" />
-                    <span>Certificate Download — ₱{certPricePhp} (Checkout Activating Soon)</span>
+                <button
+                  type="button"
+                  onClick={() => setShowPayPanel((prev) => !prev)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-white transition hover:opacity-90"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>
+                    {paymentStatus === 'pending'
+                      ? 'Pending Verification (₱' + certPricePhp + ')'
+                      : 'Unlock & Download via GCash / Maya (₱' + certPricePhp + ')'}
                   </span>
-                )}
+                </button>
 
                 <button
                   type="button"
@@ -558,14 +587,117 @@ export default function CourseExam({
             )}
           </div>
 
+          {!canDownloadCert && showPayPanel && (
+            <form
+              onSubmit={handlePaymentProofSubmit}
+              className="mt-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="space-y-1.5">
+                  <p className="text-sm font-extrabold text-[var(--text)]">
+                    Pay ₱{certPricePhp} via GCash or Maya to Unlock Full Certificate
+                  </p>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Send exactly <strong>₱{certPricePhp}.00</strong>, then submit your Reference Number below. Once verified, PNG, SVG, Print PDF, and social sharing unlock permanently.
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-3 text-xs">
+                    <div className="rounded-xl bg-[var(--bg-muted)] px-3.5 py-2">
+                      <span className="font-bold text-[var(--accent)]">GCash:</span>{' '}
+                      <span className="font-mono font-bold text-[var(--text)]">
+                        {gcashNumber || 'Contact via Feedback for GCash number'}
+                      </span>{' '}
+                      <span className="text-[var(--text-muted)]">({gcashName})</span>
+                    </div>
+                    {mayaNumber && (
+                      <div className="rounded-xl bg-[var(--bg-muted)] px-3.5 py-2">
+                        <span className="font-bold text-[var(--success)]">Maya:</span>{' '}
+                        <span className="font-mono font-bold text-[var(--text)]">{mayaNumber}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                {gcashQrUrl && (
+                  <img
+                    src={gcashQrUrl}
+                    alt="GCash QR Code"
+                    className="h-36 w-36 rounded-xl border border-[var(--border)] bg-white object-contain p-1.5"
+                  />
+                )}
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-subtle)]">
+                    Payment Method
+                  </label>
+                  <select
+                    value={payMethod}
+                    onChange={(e) => setPayMethod(e.target.value as 'gcash' | 'maya')}
+                    className="mt-1 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--text)]"
+                  >
+                    <option value="gcash">GCash</option>
+                    <option value="maya">Maya</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-subtle)]">
+                    Reference Number *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={payRefNo}
+                    onChange={(e) => setPayRefNo(e.target.value)}
+                    placeholder="e.g. 9012 3456 7890"
+                    className="mt-1 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-2.5 font-mono text-sm text-[var(--text)]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--text-subtle)]">
+                    Email (Optional)
+                  </label>
+                  <input
+                    type="email"
+                    value={payEmail}
+                    onChange={(e) => setPayEmail(e.target.value)}
+                    placeholder="you@email.com"
+                    className="mt-1 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-2.5 text-sm text-[var(--text)]"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <button
+                  type="submit"
+                  disabled={submittingProof}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--success)] px-5 py-2 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
+                >
+                  <CheckCircle2 className="h-4 w-4" />
+                  <span>{submittingProof ? 'Submitting...' : 'Submit Payment Proof'}</span>
+                </button>
+                <span className="font-mono text-xs text-[var(--text-subtle)]">
+                  Cert ID: {activeCertId}
+                </span>
+              </div>
+            </form>
+          )}
+
           {!canDownloadCert && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-xs text-[var(--text-muted)]">
               <span>
-                One-time <strong>₱{certPricePhp}</strong> fee unlocks watermark-free PNG, SVG, Print PDF, and social sharing for this certificate.
+                {paymentStatus === 'pending' ? (
+                  <strong className="text-amber-600 dark:text-amber-400">
+                    Pending Verification: We received your payment reference and will unlock this certificate shortly.
+                  </strong>
+                ) : (
+                  <>
+                    One-time <strong>₱{certPricePhp}</strong> via GCash or Maya unlocks watermark-free PNG, SVG, Print PDF, and social sharing.
+                  </>
+                )}
                 {paymentMessage ? ` ${paymentMessage}` : ''}
               </span>
               <a href="/pro" className="font-semibold text-[var(--accent)] hover:underline">
-                Or unlock unlimited certificates with DevPath Pro →
+                DevPath Pro →
               </a>
             </div>
           )}
