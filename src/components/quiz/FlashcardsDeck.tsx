@@ -189,7 +189,7 @@ export default function FlashcardsDeck({ tracks }: Props) {
             <button
               type="button"
               onClick={handlePrev}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-5 py-2.5 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)]"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2 text-xs font-semibold text-[var(--text)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Previous</span>
@@ -198,7 +198,7 @@ export default function FlashcardsDeck({ tracks }: Props) {
             <button
               type="button"
               onClick={handleMarkMastered}
-              className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[var(--success)] px-6 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2 text-xs font-bold text-white transition hover:bg-[var(--accent-strong)]"
             >
               <CheckCircle2 className="h-4 w-4" />
               <span>Got It (Next)</span>
@@ -207,7 +207,7 @@ export default function FlashcardsDeck({ tracks }: Props) {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-5 py-2.5 text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)]"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2 text-xs font-semibold text-[var(--text)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <span>Next</span>
               <ArrowRight className="h-4 w-4" />

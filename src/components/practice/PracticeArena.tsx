@@ -300,12 +300,12 @@ export default function PracticeArena() {
     <div className="space-y-8">
       {/* Top Streak & Score Strip */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="flex items-center gap-4 rounded-3xl bg-[var(--bg-elevated)] p-5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
-            <Flame className="h-6 w-6" />
+        <div className="dp-card flex items-center gap-4 rounded-2xl p-5">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/25 bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <Flame className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-subtle)]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-subtle)]">
               Daily Streak
             </p>
             <p className="text-2xl font-extrabold text-[var(--text)]">
@@ -314,12 +314,12 @@ export default function PracticeArena() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 rounded-3xl bg-[var(--bg-elevated)] p-5">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--success-soft)] text-[var(--success)]">
-            <Trophy className="h-6 w-6" />
+        <div className="dp-card flex items-center gap-4 rounded-2xl p-5">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-500">
+            <Trophy className="h-5 w-5" />
           </div>
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-subtle)]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-subtle)]">
               Challenges Solved
             </p>
             <p className="text-2xl font-extrabold text-[var(--text)]">
@@ -331,9 +331,9 @@ export default function PracticeArena() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 rounded-3xl bg-[var(--bg-elevated)] p-5">
+        <div className="dp-card flex items-center justify-between gap-3 rounded-2xl p-5">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-subtle)]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-subtle)]">
               Difficulty Filter
             </p>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -342,10 +342,10 @@ export default function PracticeArena() {
                   key={lvl}
                   type="button"
                   onClick={() => setDifficultyFilter(lvl)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
                     difficultyFilter === lvl
-                      ? 'bg-[var(--accent)] text-white'
-                      : 'bg-[var(--bg-muted)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                      ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
                   }`}
                 >
                   {lvl}
@@ -357,14 +357,14 @@ export default function PracticeArena() {
       </div>
 
       {/* Language Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2 rounded-3xl bg-[var(--bg-elevated)] p-3">
+      <div className="dp-card flex flex-wrap items-center gap-2 rounded-2xl p-2.5">
         <button
           type="button"
           onClick={() => setLangFilter('all')}
-          className={`min-h-9 rounded-2xl px-3.5 py-1.5 text-xs font-semibold transition ${
+          className={`min-h-8 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
             langFilter === 'all'
-              ? 'bg-[var(--accent)] text-white shadow-sm'
-              : 'bg-[var(--bg-muted)] text-[var(--text-muted)] hover:text-[var(--text)]'
+              ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
+              : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
           }`}
         >
           All Languages ({PRACTICE_CHALLENGES.length})
@@ -374,10 +374,10 @@ export default function PracticeArena() {
             key={lang}
             type="button"
             onClick={() => setLangFilter(lang)}
-            className={`min-h-9 rounded-2xl px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`min-h-8 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
               langFilter === lang
-                ? 'bg-[var(--accent)] text-white shadow-sm'
-                : 'bg-[var(--bg-muted)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
+                : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
             }`}
           >
             {LANG_META[lang].label}
@@ -388,7 +388,7 @@ export default function PracticeArena() {
       {/* Main Split Arena */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Challenge List */}
-        <aside className="max-h-[620px] space-y-2.5 overflow-y-auto pr-1 lg:col-span-4">
+        <aside className="max-h-[620px] space-y-2 overflow-y-auto pr-1 lg:col-span-4">
           {filtered.map((ch) => {
             const isSolved = Boolean(solvedMap[ch.id]);
             const isSelected = ch.id === active.id;
@@ -397,10 +397,10 @@ export default function PracticeArena() {
                 key={ch.id}
                 type="button"
                 onClick={() => handleSelect(ch.id)}
-                className={`flex w-full items-center justify-between gap-3 rounded-2xl p-4 text-left transition ${
+                className={`flex w-full items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition ${
                   isSelected
-                    ? 'bg-[var(--accent)] text-white shadow-sm'
-                    : 'bg-[var(--bg-elevated)] text-[var(--text)] hover:-translate-y-0.5'
+                    ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
+                    : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)] hover:border-[var(--border-strong)]'
                 }`}
               >
                 <div className="min-w-0">
@@ -440,7 +440,7 @@ export default function PracticeArena() {
 
         {/* Active Challenge Workspace */}
         <section className="space-y-5 lg:col-span-8">
-          <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+          <div className="dp-card rounded-2xl p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <span className={`rounded-lg px-2.5 py-1 text-xs font-bold text-white ${langInfo.badge}`}>
