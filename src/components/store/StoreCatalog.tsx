@@ -9,7 +9,7 @@ import {
   RefreshCw,
   Search,
   ShieldCheck,
-  Sparkles,
+  ShoppingBag,
   X,
 } from 'lucide-react';
 import { getApiBase, getCloudSession } from '@/lib/cloudSync';
@@ -359,7 +359,7 @@ export default function StoreCatalog() {
                     : 'border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
                 }`}
               >
-                <Sparkles className="h-4 w-4" />
+                <ShoppingBag className="h-4 w-4" />
                 <span>Get via GCash / Maya (₱{prod.pricePhp})</span>
               </button>
             </article>
