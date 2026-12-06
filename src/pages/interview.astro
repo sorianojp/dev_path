@@ -71,6 +71,45 @@ const roles: InterviewRole[] = [
       'cpp-fundamentals',
     ]),
   },
+  {
+    id: 'data-ai',
+    title: 'Data Science & AI Engineer Mock',
+    description: '20 randomized questions across Python 3, SQL, PostgreSQL, scikit-learn ML pipelines, evaluation metrics, and production LLMs.',
+    topics: ['Python', 'SQL', 'PostgreSQL', 'Data Science & ML', 'AI Engineering'],
+    pool: buildPool([
+      'python-fundamentals',
+      'sql-essentials',
+      'postgresql-design',
+      'data-science-ml',
+      'ai-engineering',
+    ]),
+  },
+  {
+    id: 'kubernetes-sre',
+    title: 'Kubernetes & Cloud SRE Mock',
+    description: '20 randomized questions covering Linux CLI, Docker, Kubernetes Deployments, HPA autoscaling, Cloud DevOps, and SRE error budgets.',
+    topics: ['Linux', 'Docker', 'Kubernetes', 'Cloud & DevOps', 'System Design'],
+    pool: buildPool([
+      'linux-cli',
+      'docker-essentials',
+      'kubernetes-sre',
+      'cloud-devops',
+      'system-design-fundamentals',
+    ]),
+  },
+  {
+    id: 'qa-sdet',
+    title: 'QA Automation & SDET Mock',
+    description: '20 randomized questions across Git, JavaScript, TypeScript, SQL validation, Vitest unit tests, Playwright E2E, and k6 load testing.',
+    topics: ['Git', 'JavaScript', 'TypeScript', 'SQL', 'QA & Testing'],
+    pool: buildPool([
+      'git-essentials',
+      'javascript-essentials',
+      'typescript-essentials',
+      'sql-essentials',
+      'qa-testing',
+    ]),
+  },
 ];
 ---
 

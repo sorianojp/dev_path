@@ -510,7 +510,7 @@ for (const dir of tracks) {
   }
 }
 
-const cheatHtml = `<!doctype html><html><head><meta charset="utf-8"><style>${makePublicationCss('30-Track Developer Cheat-Sheet Bundle')}</style></head><body>
+const cheatHtml = `<!doctype html><html><head><meta charset="utf-8"><style>${makePublicationCss('34-Track Developer Cheat-Sheet Bundle')}</style></head><body>
 <div class="cover">
   <div class="cover-glow"></div>
   <div class="cover-top">
@@ -519,7 +519,7 @@ const cheatHtml = `<!doctype html><html><head><meta charset="utf-8"><style>${mak
   </div>
   <div class="cover-mid">
     <div class="cover-kicker">OFFLINE ENGINEERING REFERENCE</div>
-    <h1>30-Track Developer<br/><span>Cheat-Sheet Bundle</span></h1>
+    <h1>${tracks.length}-Track Developer<br/><span>Cheat-Sheet Bundle</span></h1>
     <p class="cover-desc">Print-ready A4 syntax tables, architecture patterns, CLI commands, and idioms across Frontend, Backend, Python, AI, SQL, Rust, Go, Mobile, Docker, Git, Linux, and Cybersecurity.</p>
     <div class="cover-metrics">
       <div class="metric-card"><div class="metric-val">${tracks.length}</div><div class="metric-lbl">Engineering Tracks</div></div>
