@@ -1,56 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <radialGradient id="glow" cx="78%" cy="12%" r="58%">
-      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28" />
-      <stop offset="60%" stop-color="#2563eb" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
-    </radialGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" />
-    </pattern>
-  </defs>
+  <!-- Pure White Minimalist Canvas -->
+  <rect width="1200" height="630" fill="#ffffff" />
 
-  <!-- Obsidian Canvas + Architectural Grid + Ambient Blue Glow -->
-  <rect width="1200" height="630" fill="#09090b" />
-  <rect width="1200" height="630" fill="url(#grid)" />
-  <rect width="1200" height="630" fill="url(#glow)" />
+  <!-- Subtle Hairline Perimeter -->
+  <rect x="28" y="28" width="1144" height="574" rx="28" fill="none" stroke="#e5e5ea" stroke-width="1.5" />
 
-  <!-- Subtle Outer Hairline Frame -->
-  <rect x="28" y="28" width="1144" height="574" rx="28" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5" />
+  <!-- Centered Blue </> Mark -->
+  <rect x="556" y="148" width="88" height="88" rx="22" fill="#0071e3" />
+  <text x="600" y="204" text-anchor="middle" fill="#ffffff" font-family="DejaVu Sans Mono, monospace" font-size="32" font-weight="bold">&lt;/&gt;</text>
 
-  <!-- Header Row: Monospace DP Mark + DevPath. + Domain Pill -->
-  <rect x="76" y="72" width="54" height="54" rx="14" fill="#172554" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1.5" />
-  <text x="103" y="107" text-anchor="middle" fill="#60a5fa" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="bold">DP</text>
+  <!-- Brand Name -->
+  <text x="600" y="320" text-anchor="middle" fill="#1d1d1f" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="72" font-weight="bold">DevPath<tspan fill="#0071e3">.</tspan></text>
 
-  <text x="148" y="110" fill="#fafafa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="32" font-weight="bold">DevPath<tspan fill="#60a5fa">.</tspan></text>
+  <!-- Single Quiet Tagline -->
+  <text x="600" y="382" text-anchor="middle" fill="#6e6e73" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="27">Free interactive software engineering courses.</text>
 
-  <rect x="820" y="78" width="304" height="44" rx="22" fill="#111114" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5" />
-  <circle cx="848" cy="100" r="5" fill="#4ade80" />
-  <text x="866" y="106" fill="#e4e4e7" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="bold">devpath.jpsoriano.dev</text>
-
-  <!-- Main Architectural Headline -->
-  <text x="76" y="238" fill="#fafafa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="60" font-weight="bold">Learn modern software</text>
-  <text x="76" y="314" fill="#fafafa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="58" font-weight="bold">engineering by <tspan fill="#60a5fa">building live.</tspan></text>
-
-  <!-- Subtitle -->
-  <text x="76" y="378" fill="#a1a1aa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="24">Web, Backend, AI, Systems, Mobile &amp; Cloud · Zero setup, right in your browser.</text>
-
-  <!-- 4 Architectural Metric Cards -->
-  <g>
-    <rect x="76" y="434" width="244" height="118" rx="18" fill="#121216" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
-    <text x="104" y="492" fill="#fafafa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="40" font-weight="bold">30</text>
-    <text x="104" y="528" fill="#a1a1aa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="17">Full Tracks</text>
-
-    <rect x="342" y="434" width="244" height="118" rx="18" fill="#121216" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
-    <text x="370" y="492" fill="#fafafa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="40" font-weight="bold">372</text>
-    <text x="370" y="528" fill="#a1a1aa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="17">Interactive Lessons</text>
-
-    <rect x="608" y="434" width="244" height="118" rx="18" fill="#121216" stroke="#3b82f6" stroke-opacity="0.35" stroke-width="1.5" />
-    <text x="636" y="492" fill="#60a5fa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="40" font-weight="bold">13</text>
-    <text x="636" y="528" fill="#a1a1aa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="17">Browser Languages</text>
-
-    <rect x="874" y="434" width="250" height="118" rx="18" fill="#121216" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5" />
-    <text x="902" y="492" fill="#4ade80" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="32" font-weight="bold">100% Free</text>
-    <text x="902" y="528" fill="#a1a1aa" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="17">Verifiable Certificates</text>
-  </g>
+  <!-- Clean Domain -->
+  <text x="600" y="472" text-anchor="middle" fill="#0071e3" font-family="DejaVu Sans Mono, monospace" font-size="26" font-weight="bold">devpath.jpsoriano.dev</text>
 </svg>
