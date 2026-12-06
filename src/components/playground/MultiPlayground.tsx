@@ -10,11 +10,13 @@ import SqlPlayground from '@/components/playground/SqlPlayground';
 type RuntimeId =
   | 'web'
   | 'react'
+  | 'vue'
   | 'python'
   | 'sql'
   | 'php'
   | 'ts'
   | 'node'
+  | 'qa'
   | 'c'
   | 'cpp'
   | 'java'
@@ -25,11 +27,13 @@ type RuntimeId =
 const RUNTIMES: Array<{ id: RuntimeId; label: string; group: string }> = [
   { id: 'web', label: 'HTML / CSS / JS', group: 'Web' },
   { id: 'react', label: 'React JSX', group: 'Web' },
-  { id: 'python', label: 'Python 3', group: 'WASM' },
+  { id: 'vue', label: 'Vue 3', group: 'Web' },
+  { id: 'python', label: 'Python 3 / ML', group: 'WASM' },
   { id: 'sql', label: 'SQL (SQLite)', group: 'WASM' },
   { id: 'php', label: 'PHP 8', group: 'WASM' },
   { id: 'ts', label: 'TypeScript', group: 'Live API' },
   { id: 'node', label: 'Node.js 20', group: 'Live API' },
+  { id: 'qa', label: 'QA Assertions', group: 'Live API' },
   { id: 'c', label: 'C11', group: 'Live API' },
   { id: 'cpp', label: 'C++20', group: 'Live API' },
   { id: 'java', label: 'Java 21', group: 'Live API' },
@@ -61,7 +65,7 @@ export default function MultiPlayground() {
   return (
     <div className="space-y-6">
       {/* Runtime Selector Pills */}
-      <div className="flex flex-wrap items-center gap-2 rounded-3xl bg-[var(--bg-elevated)] p-3">
+      <div className="dp-card flex flex-wrap items-center gap-2 rounded-2xl p-2.5">
         {RUNTIMES.map((rt) => {
           const isAct = rt.id === active;
           return (
@@ -69,10 +73,10 @@ export default function MultiPlayground() {
               key={rt.id}
               type="button"
               onClick={() => selectRuntime(rt.id)}
-              className={`min-h-10 rounded-2xl px-4 py-2 text-xs font-semibold transition ${
+              className={`min-h-9 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
                 isAct
-                  ? 'bg-[var(--accent)] text-white shadow-sm'
-                  : 'bg-[var(--bg-muted)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
+                  : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
               }`}
             >
               {rt.label}
@@ -295,6 +299,52 @@ done`}
           expectedOutput={`Ready: Linux
 Ready: Docker
 Ready: Git`}
+        />
+      )}
+
+      {active === 'vue' && (
+        <Playground
+          title="Vue 3 Composition API Sandbox"
+          height={420}
+          showConsole={true}
+          html={`<div id="app" class="card">
+  <span class="badge">VUE 3 REACTIVE</span>
+  <h2>{{ title }}</h2>
+  <p>Count: <strong>{{ count }}</strong> (Doubled: {{ doubled }})</p>
+  <button @click="count++">Increment +1</button>
+</div>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>`}
+          css={`.card { max-width: 420px; margin: 24px auto; padding: 24px; border-radius: 14px; border: 1px solid #e2e8f0; font-family: system-ui, sans-serif; }
+.badge { font-family: monospace; font-size: 11px; color: #059669; background: #ecfdf5; padding: 3px 8px; border-radius: 999px; }
+button { background: #10b981; color: white; border: 0; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }`}
+          js={`const { createApp, ref, computed } = Vue;
+createApp({
+  setup() {
+    const title = ref('DevPath Vue 3 Playground');
+    const count = ref(1);
+    const doubled = computed(() => count.value * 2);
+    return { title, count, doubled };
+  }
+}).mount('#app');`}
+        />
+      )}
+
+      {active === 'qa' && (
+        <CodeLab
+          title="pricing.test.mjs (QA Unit Assertions)"
+          language="node"
+          height={340}
+          code={`import assert from 'node:assert/strict';
+
+function applyDiscount(price, pct) {
+  if (price < 0 || pct < 0 || pct > 100) throw new Error('Invalid input');
+  return Math.round(price * (1 - pct / 100));
+}
+
+assert.equal(applyDiscount(499, 20), 399);
+assert.throws(() => applyDiscount(-10, 10), /Invalid input/);
+console.log('PASS: 2/2 QA assertions succeeded');`}
+          expectedOutput={`PASS: 2/2 QA assertions succeeded`}
         />
       )}
 

@@ -721,4 +721,71 @@ INSERT INTO orders VALUES
 SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id LIMIT 1;`,
     expectedStdout: `10 | 2\n40 | 2`,
   },
+  {
+    id: 'py-ml-normalize',
+    title: 'Min-Max Feature Scaling (Data Science & ML)',
+    difficulty: 'Easy',
+    language: 'python',
+    topic: 'Data Science & ML',
+    prompt:
+      'Normalize the list [10, 20, 30, 50] to the [0.0, 1.0] range using (x - min) / (max - min), rounded to 2 decimals, and print the resulting list.',
+    hint: 'Compute lo = min(xs) and hi = max(xs), then [round((x - lo) / (hi - lo), 2) for x in xs].',
+    starterCode: `xs = [10, 20, 30, 50]
+# TODO: print min-max scaled list rounded to 2 decimals
+print(xs)`,
+    expectedStdout: `[0.0, 0.25, 0.5, 1.0]`,
+  },
+  {
+    id: 'js-vue-computed-cart',
+    title: 'Reactive Cart Total With Tax (Vue & Nuxt)',
+    difficulty: 'Easy',
+    language: 'js',
+    topic: 'Vue & Nuxt',
+    prompt:
+      'Given cart items [{ price: 99, qty: 2 }, { price: 199, qty: 1 }], compute subtotal and 12% VAT total rounded to 2 decimals, printing "Subtotal: 397 | Total: 444.64".',
+    hint: 'Use reduce((sum, i) => sum + i.price * i.qty, 0) and (subtotal * 1.12).toFixed(2).',
+    starterCode: `const cart = [{ price: 99, qty: 2 }, { price: 199, qty: 1 }];
+// TODO: compute subtotal and total with 12% tax
+console.log("Subtotal: 0 | Total: 0.00");`,
+    expectedStdout: `Subtotal: 397 | Total: 444.64`,
+  },
+  {
+    id: 'ts-qa-contract-check',
+    title: 'API Schema Contract Validator (QA & Testing)',
+    difficulty: 'Medium',
+    language: 'ts',
+    topic: 'QA & Testing',
+    prompt:
+      'Validate an array of API order objects and print the count of valid orders where id > 0, price > 0, and status is "paid" or "pending".',
+    hint: 'Filter with (o) => o.id > 0 && o.price > 0 && (o.status === "paid" || o.status === "pending").',
+    starterCode: `type Order = { id: number; price: number; status: string };
+const payload: Order[] = [
+  { id: 1, price: 49, status: 'paid' },
+  { id: 2, price: -10, status: 'paid' },
+  { id: 3, price: 199, status: 'pending' },
+  { id: 0, price: 99, status: 'paid' },
+];
+// TODO: print "Valid: 2"
+console.log("Valid: 0");`,
+    expectedStdout: `Valid: 2`,
+  },
+  {
+    id: 'node-k8s-readiness-gate',
+    title: 'Kubernetes Pod Readiness Evaluator (SRE)',
+    difficulty: 'Medium',
+    language: 'node',
+    topic: 'Kubernetes & SRE',
+    prompt:
+      'Given 4 Pods with ready booleans and restart counts, count healthy pods (ready === true && restarts < 3) and print "Healthy: 2/4 | Rollout: DEGRADED" if < 75% healthy, else "Rollout: READY".',
+    hint: 'Filter healthy pods, compute ratio = healthy / pods.length, and check ratio >= 0.75.',
+    starterCode: `const pods = [
+  { name: 'api-1', ready: true, restarts: 0 },
+  { name: 'api-2', ready: true, restarts: 1 },
+  { name: 'api-3', ready: true, restarts: 5 },
+  { name: 'api-4', ready: false, restarts: 2 },
+];
+// TODO: print readiness summary
+console.log("Healthy: 0/4 | Rollout: DEGRADED");`,
+    expectedStdout: `Healthy: 2/4 | Rollout: DEGRADED`,
+  },
 ];

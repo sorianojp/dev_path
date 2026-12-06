@@ -88,7 +88,7 @@ export default function FlashcardsDeck({ tracks }: Props) {
   return (
     <div className="space-y-6">
       {/* Track Selector Pills */}
-      <div className="flex flex-wrap items-center gap-2 rounded-3xl bg-[var(--bg-elevated)] p-3">
+      <div className="dp-card flex flex-wrap items-center gap-2 rounded-2xl p-2.5">
         {tracks.map((t) => {
           const isAct = t.slug === activeSlug;
           return (
@@ -96,10 +96,10 @@ export default function FlashcardsDeck({ tracks }: Props) {
               key={t.slug}
               type="button"
               onClick={() => setActiveSlug(t.slug)}
-              className={`min-h-9 rounded-2xl px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`min-h-8 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                 isAct
-                  ? 'bg-[var(--accent)] text-white shadow-sm'
-                  : 'bg-[var(--bg-muted)] text-[var(--text-muted)] hover:text-[var(--text)]'
+                  ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
+                  : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
               }`}
             >
               {t.shortTitle}
@@ -138,7 +138,7 @@ export default function FlashcardsDeck({ tracks }: Props) {
           <button
             type="button"
             onClick={() => setFlipped((f) => !f)}
-            className="flex min-h-[300px] w-full flex-col justify-between rounded-3xl bg-[var(--bg-elevated)] p-8 text-left shadow-sm transition hover:-translate-y-0.5"
+            className="dp-card flex min-h-[300px] w-full flex-col justify-between rounded-2xl p-7 text-left shadow-sm transition hover:-translate-y-0.5 sm:p-8"
           >
             <div className="flex items-center justify-between gap-2">
               <span
