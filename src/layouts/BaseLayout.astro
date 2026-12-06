@@ -95,14 +95,16 @@ const currentPath = Astro.url.pathname;
             <span class="text-[17px]">DevPath<span class="text-[var(--accent)]">.</span></span>
           </a>
 
-          <nav aria-label="Primary" class="hidden items-center gap-6 md:flex">
+          <nav aria-label="Primary" class="hidden items-center gap-4 lg:gap-5 xl:flex">
             {[
               { href: '/courses', label: 'Courses' },
               { href: '/paths', label: 'Paths' },
-              { href: '/reference', label: 'Reference' },
               { href: '/practice', label: 'Practice' },
+              { href: '/interview', label: 'Interview' },
               { href: '/flashcards', label: 'Flashcards' },
               { href: '/playground', label: 'Playground' },
+              { href: '/reference', label: 'Reference' },
+              { href: '/leaderboard', label: 'Leaderboard' },
               { href: '/store', label: 'Store' },
               { href: '/progress', label: 'Progress' },
             ].map((item) => {
@@ -111,7 +113,7 @@ const currentPath = Astro.url.pathname;
                 <a
                   href={item.href}
                   class:list={[
-                    'relative py-1 text-[14px] transition',
+                    'relative whitespace-nowrap py-1 text-[13.5px] transition',
                     active
                       ? 'font-semibold text-[var(--text)] after:absolute after:inset-x-0 after:-bottom-1 after:h-[2px] after:rounded-full after:bg-[var(--accent)]'
                       : 'font-medium text-[var(--text-muted)] hover:text-[var(--text)]',
@@ -121,6 +123,61 @@ const currentPath = Astro.url.pathname;
                 </a>
               );
             })}
+          </nav>
+
+          <!-- Compact Tablet/Medium-Laptop Nav (md..xl) -->
+          <nav aria-label="Primary compact" class="hidden items-center gap-4 md:flex xl:hidden">
+            {[
+              { href: '/courses', label: 'Courses' },
+              { href: '/paths', label: 'Paths' },
+              { href: '/practice', label: 'Practice' },
+              { href: '/interview', label: 'Interview' },
+              { href: '/playground', label: 'Playground' },
+              { href: '/leaderboard', label: 'Leaderboard' },
+            ].map((item) => {
+              const active = currentPath.startsWith(item.href);
+              return (
+                <a
+                  href={item.href}
+                  class:list={[
+                    'relative whitespace-nowrap py-1 text-[13.5px] transition',
+                    active
+                      ? 'font-semibold text-[var(--text)] after:absolute after:inset-x-0 after:-bottom-1 after:h-[2px] after:rounded-full after:bg-[var(--accent)]'
+                      : 'font-medium text-[var(--text-muted)] hover:text-[var(--text)]',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+            <details class="relative">
+              <summary class="flex cursor-pointer list-none items-center gap-1 whitespace-nowrap py-1 text-[13.5px] font-medium text-[var(--text-muted)] transition hover:text-[var(--text)]">
+                <span>More</span>
+                <svg class="h-3.5 w-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div class="absolute left-0 mt-2 w-44 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-1.5 shadow-lg">
+                {[
+                  { href: '/reference', label: 'Reference' },
+                  { href: '/flashcards', label: 'Flashcards' },
+                  { href: '/store', label: 'Store' },
+                  { href: '/progress', label: 'My Progress' },
+                ].map((item) => (
+                  <a
+                    href={item.href}
+                    class:list={[
+                      'block rounded-xl px-3 py-2 text-sm transition hover:bg-[var(--bg-muted)]',
+                      currentPath.startsWith(item.href)
+                        ? 'font-semibold text-[var(--accent)]'
+                        : 'font-medium text-[var(--text)]',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
+            </details>
           </nav>
         </div>
 
@@ -174,7 +231,7 @@ const currentPath = Astro.url.pathname;
             </summary>
             <nav
               aria-label="Mobile navigation"
-              class="absolute right-0 mt-2 w-48 rounded-2xl bg-[var(--bg-elevated)] p-2 shadow-lg"
+              class="absolute right-0 mt-2 w-56 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2 shadow-lg"
             >
               <a href="/courses" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
                 <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -203,12 +260,37 @@ const currentPath = Astro.url.pathname;
                 </svg>
                 <span>Practice</span>
               </a>
+              <a href="/interview" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span>Mock Interview</span>
+              </a>
               <a href="/flashcards" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
                 <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="6" width="16" height="12" rx="2" />
                   <path d="M6 2h14a2 2 0 0 1 2 2v12" />
                 </svg>
                 <span>Flashcards</span>
+              </a>
+              <a href="/playground" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+                <span>Playground</span>
+              </a>
+              <a href="/leaderboard" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                  <path d="M4 22h16" />
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+                <span>Leaderboard</span>
               </a>
               <a href="/store" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
                 <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -217,13 +299,6 @@ const currentPath = Astro.url.pathname;
                   <path d="M16 10a4 4 0 0 1-8 0" />
                 </svg>
                 <span>Store</span>
-              </a>
-              <a href="/playground" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
-                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="4 17 10 11 4 5" />
-                  <line x1="12" y1="19" x2="20" y2="19" />
-                </svg>
-                <span>Playground</span>
               </a>
               <a href="/progress" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
                 <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

@@ -8,16 +8,25 @@ import PracticeArena from '@/components/practice/PracticeArena';
   description="Solve auto-graded coding challenges in JavaScript, TypeScript, Node.js, C, C++, Java 21, and C# to build your daily streak."
 >
   <section class="mx-auto max-w-[1140px] px-4 py-12 sm:px-6 lg:px-8">
-    <header class="mb-8 max-w-2xl">
-      <div class="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-        Auto-Graded Challenges
+    <header class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+          Auto-Graded Challenges · 12 Languages
+        </div>
+        <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+          Coding Practice Arena
+        </h1>
+        <p class="mt-2.5 text-base leading-relaxed text-[var(--text-muted)]">
+          Sharpen your algorithmic and language skills with instant live grading across JavaScript, Python, SQL, TypeScript, Node.js, Go, Rust, C, C++, Java 21, C#, and Bash.
+        </p>
       </div>
-      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
-        Coding Practice Arena
-      </h1>
-      <p class="mt-2.5 text-base leading-relaxed text-[var(--text-muted)]">
-        Sharpen your algorithmic and language skills with instant live grading across JavaScript, TypeScript, Node.js, C, C++, Java 21, and C#.
-      </p>
+      <a
+        href="/interview"
+        class="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 text-xs font-semibold text-[var(--text)] transition hover:border-[var(--accent-border)] hover:text-[var(--accent)]"
+      >
+        <span>Timed Mock Interviews</span>
+        <span aria-hidden="true">→</span>
+      </a>
     </header>
 
     <PracticeArena client:load />

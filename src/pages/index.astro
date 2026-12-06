@@ -35,6 +35,10 @@ const CATEGORY_MAP: Record<string, string> = {
   'AI Engineering': 'backend',
   Flutter: 'web',
   Rust: 'systems',
+  'Vue & Nuxt': 'web',
+  'Data Science & ML': 'backend',
+  Kubernetes: 'devops',
+  'QA & Testing': 'devops',
 };
 
 const courses = await getAllCoursesSorted();
@@ -88,7 +92,7 @@ const siteJsonLd = {
         <div class="lg:col-span-7">
           <div class="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--accent)]">
             <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-            <span>30 Engineering Tracks · 100% Free to Learn</span>
+            <span>{courseCards.length} Engineering Tracks · 100% Free to Learn</span>
           </div>
 
           <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
@@ -97,7 +101,7 @@ const siteJsonLd = {
           </h1>
           <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
             Master <strong>Web, Backend, Systems, Cloud DevOps, AI, and DSA</strong> with structured
-            learning paths, an instant 13-language browser playground, and verifiable certificates.
+            learning paths, an instant 17-language browser playground, and verifiable certificates.
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -146,12 +150,12 @@ const siteJsonLd = {
               <div class="mt-0.5 text-xs font-medium text-[var(--text-muted)]">Full Career Tracks</div>
             </div>
             <div class="rounded-[14px] border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
-              <div class="text-2xl font-extrabold tracking-tight text-[var(--text)]">372</div>
+              <div class="text-2xl font-extrabold tracking-tight text-[var(--text)]">420</div>
               <div class="mt-0.5 text-xs font-medium text-[var(--text-muted)]">Interactive Lessons</div>
             </div>
             <div class="rounded-[14px] border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
-              <div class="text-2xl font-extrabold tracking-tight text-[var(--accent)]">13</div>
-              <div class="mt-0.5 text-xs font-medium text-[var(--text-muted)]">Browser Languages</div>
+              <div class="text-2xl font-extrabold tracking-tight text-[var(--accent)]">17</div>
+              <div class="mt-0.5 text-xs font-medium text-[var(--text-muted)]">Browser Sandboxes</div>
             </div>
             <div class="rounded-[14px] border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
               <div class="text-2xl font-extrabold tracking-tight text-[var(--text)]">450+</div>
@@ -283,6 +287,68 @@ const siteJsonLd = {
             </span>
           </a>
         ))}
+      </div>
+    </section>
+
+    <!-- Mock Interviews & Leaderboard Spotlight -->
+    <section class="mt-20" aria-labelledby="compete-heading">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 id="compete-heading" class="text-2xl font-extrabold tracking-tight text-[var(--text)] sm:text-3xl">
+            Test Your Readiness &amp; Compete
+          </h2>
+          <p class="mt-1.5 text-sm text-[var(--text-muted)]">
+            Simulate real technical interviews under time pressure and track your rank against learners worldwide.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <a
+          href="/interview"
+          class="dp-card group flex flex-col justify-between rounded-[20px] p-6"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                7 Engineering Roles
+              </span>
+              <span class="font-mono text-xs font-medium text-[var(--text-subtle)]">Timed · Auto-Scored</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold tracking-tight text-[var(--text)] group-hover:text-[var(--accent)]">
+              Timed Mock Interviews
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+              Practice role-specific technical interviews across Frontend, Backend, Full-Stack, Systems &amp; DSA, Data Science &amp; AI, Kubernetes SRE, and QA / SDET.
+            </p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)]">
+            Start a mock interview →
+          </span>
+        </a>
+
+        <a
+          href="/leaderboard"
+          class="dp-card group flex flex-col justify-between rounded-[20px] p-6"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-muted)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                Global Rankings
+              </span>
+              <span class="font-mono text-xs font-medium text-[var(--text-subtle)]">XP · Streaks · Certs</span>
+            </div>
+            <h3 class="mt-4 text-xl font-bold tracking-tight text-[var(--text)] group-hover:text-[var(--accent)]">
+              Community Leaderboard
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+              Climb the global rankings by completing lessons, solving coding challenges, passing track exams, and maintaining your daily learning streak.
+            </p>
+          </div>
+          <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)]">
+            View global leaderboard →
+          </span>
+        </a>
       </div>
     </section>
 
