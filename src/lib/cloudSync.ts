@@ -25,6 +25,8 @@ export interface ProCheckoutConfig {
   gcashQrUrl?: string;
   mayaNumber?: string;
   mayaQrUrl?: string;
+  dodoCertEnabled?: boolean;
+  dodoCertPriceLabel?: string;
   monthlyUrl: string;
   yearlyUrl: string;
   lifetimeUrl: string;
@@ -37,6 +39,29 @@ export async function fetchProConfig(): Promise<ProCheckoutConfig> {
     return (await res.json()) as ProCheckoutConfig;
   } catch {
     return { enabled: false, certEnabled: true, certUrl: '', certPricePhp: 49, monthlyUrl: '', yearlyUrl: '', lifetimeUrl: '' };
+  }
+}
+
+export async function createDodoCertificateCheckout(payload: {
+  certId: string;
+  courseSlug: string;
+  learnerName: string;
+  email?: string;
+  returnUrl?: string;
+}): Promise<{ ok: boolean; checkoutUrl?: string; error?: string }> {
+  try {
+    const res = await fetch(`${getApiBase()}/api/dodo/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = (await res.json()) as { ok?: boolean; checkoutUrl?: string; error?: string };
+    if (!res.ok || !data.checkoutUrl) {
+      return { ok: false, error: data.error || 'Could not start Dodo Payments checkout.' };
+    }
+    return { ok: true, checkoutUrl: data.checkoutUrl };
+  } catch {
+    return { ok: false, error: 'Network error. Please try again.' };
   }
 }
 

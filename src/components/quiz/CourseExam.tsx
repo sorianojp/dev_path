@@ -4,6 +4,7 @@ import {
   Award,
   CheckCircle2,
   Clock,
+  CreditCard,
   Download,
   ExternalLink,
   Lock,
@@ -14,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { ExamQuestion } from '@/data/exams';
 import {
+  createDodoCertificateCheckout,
   fetchCurrentUser,
   fetchProConfig,
   fetchVerifiedCertificate,
@@ -163,6 +165,9 @@ export default function CourseExam({
   const [gcashQrUrl, setGcashQrUrl] = useState('');
   const [mayaNumber, setMayaNumber] = useState('');
   const [mayaQrUrl, setMayaQrUrl] = useState('');
+  const [dodoCertEnabled, setDodoCertEnabled] = useState(false);
+  const [dodoCertPriceLabel, setDodoCertPriceLabel] = useState('$3');
+  const [startingDodo, setStartingDodo] = useState(false);
   const [showPayPanel, setShowPayPanel] = useState(false);
   const [payMethod, setPayMethod] = useState<'gcash' | 'maya'>('gcash');
   const [payRefNo, setPayRefNo] = useState('');
@@ -220,6 +225,8 @@ export default function CourseExam({
       setGcashQrUrl(cfg.gcashQrUrl || '');
       setMayaNumber(cfg.mayaNumber || '');
       setMayaQrUrl(cfg.mayaQrUrl || '');
+      setDodoCertEnabled(Boolean(cfg.dodoCertEnabled));
+      setDodoCertPriceLabel(cfg.dodoCertPriceLabel || '$3');
       if (session?.user?.email && !payEmail) setPayEmail(session.user.email);
       const paidNow = Boolean(verified?.isPaid);
       setCertPaid(paidNow);
@@ -251,6 +258,24 @@ export default function CourseExam({
     if (!isUnlocked) return;
     void refreshPaymentStatus(false);
   }, [isUnlocked, record?.certificateId]);
+
+  const handleDodoCheckout = async () => {
+    setStartingDodo(true);
+    setPaymentMessage('');
+    const res = await createDodoCertificateCheckout({
+      certId: activeCertId,
+      courseSlug,
+      learnerName: learnerName.trim() || 'DevPath Scholar',
+      email: payEmail.trim() || getCloudSession()?.user?.email || '',
+      returnUrl: typeof window !== 'undefined' ? window.location.href : undefined,
+    });
+    if (res.ok && res.checkoutUrl) {
+      window.location.href = res.checkoutUrl;
+      return;
+    }
+    setPaymentMessage(res.error || 'Could not launch Dodo Payments checkout.');
+    setStartingDodo(false);
+  };
 
   const handlePaymentProofSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -575,6 +600,22 @@ export default function CourseExam({
                       : 'Unlock & Download via GCash / Maya (₱' + certPricePhp + ')'}
                   </span>
                 </button>
+
+                {dodoCertEnabled && (
+                  <button
+                    type="button"
+                    onClick={() => void handleDodoCheckout()}
+                    disabled={startingDodo}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-3 text-sm font-bold text-[var(--text)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-60"
+                  >
+                    <CreditCard className="h-4 w-4" />
+                    <span>
+                      {startingDodo
+                        ? 'Opening Checkout...'
+                        : `Instant Card / Pay (${dodoCertPriceLabel})`}
+                    </span>
+                  </button>
+                )}
 
                 <button
                   type="button"
