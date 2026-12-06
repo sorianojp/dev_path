@@ -249,7 +249,7 @@ export default function ProgressDashboard({ courses }: Props) {
                     const md = Object.values(state.notes ?? {})
                       .map(
                         (n) =>
-                          `## ${n.title} (${n.courseTitle})\nLink: https://devpath.mycampus.ph${n.href}\n\n${n.text}\n`
+                          `## ${n.title} (${n.courseTitle})\nLink: https://devpath.jpsoriano.dev${n.href}\n\n${n.text}\n`
                       )
                       .join('\n---\n\n');
                     const blob = new Blob([`# DevPath Personal Study Notes\n\n${md}`], {

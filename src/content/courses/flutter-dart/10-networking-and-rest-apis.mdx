@@ -22,7 +22,7 @@ Fetch remote JSON safely with package:http, check HTTP status codes, and render 
 ## Code Example
 
 ```dart
-final res = await http.get(Uri.parse('https://devpath.mycampus.ph/api/health'));
+final res = await http.get(Uri.parse('https://devpath.jpsoriano.dev/api/health'));
 if (res.statusCode != 200) throw Exception('HTTP ${res.statusCode}');
 final data = jsonDecode(res.body) as Map<String, dynamic>;
 ```

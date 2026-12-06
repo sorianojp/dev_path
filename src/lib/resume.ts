@@ -42,7 +42,7 @@ export function printProDeveloperResume(data: ResumeData): void {
             <div>
               <strong>${esc(c.courseTitle)}</strong>
               <div class="sub">DevPath Verified Certification · Exam Score: ${c.score}% · ID: ${esc(c.certId)}</div>
-              <div class="link">https://devpath.mycampus.ph/verify?id=${esc(c.certId)}</div>
+              <div class="link">https://devpath.jpsoriano.dev/verify?id=${esc(c.certId)}</div>
             </div>
             <div class="date">${esc(c.issuedAt)}</div>
           </div>`

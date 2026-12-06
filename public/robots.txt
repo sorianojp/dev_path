@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://devpath.mycampus.ph/sitemap-index.xml
+Sitemap: https://devpath.jpsoriano.dev/sitemap-index.xml

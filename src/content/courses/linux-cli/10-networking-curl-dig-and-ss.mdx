@@ -18,8 +18,8 @@ import Quiz from '@/components/quiz/Quiz';
 
 When launching a domain or debugging an API outage, three CLI tools save hours:
 
-- **`dig +short devpath.mycampus.ph`** confirms which IP address DNS resolves to.
-- **`curl -sI https://devpath.mycampus.ph`** prints only the HTTP status and response headers (`200 OK`, `301`, cache headers).
+- **`dig +short devpath.jpsoriano.dev`** confirms which IP address DNS resolves to.
+- **`curl -sI https://devpath.jpsoriano.dev`** prints only the HTTP status and response headers (`200 OK`, `301`, cache headers).
 - **`ss -tulpn`** lists every TCP/UDP port currently listening on the server and which process owns it.
 
 <Callout type="tip" title="Follow Redirects with curl -L">
@@ -32,8 +32,8 @@ When launching a domain or debugging an API outage, three CLI tools save hours:
   client:visible
   title="DNS & HTTP Header Check"
   prompt="Resolve a domain's IP with dig +short and fetch only headers with curl -sI."
-  template={`{{0}} +short devpath.mycampus.ph
-{{1}} -sI https://devpath.mycampus.ph`}
+  template={`{{0}} +short devpath.jpsoriano.dev
+{{1}} -sI https://devpath.jpsoriano.dev`}
   blanks={[
     { answer: 'dig', placeholder: 'cmd' },
     { answer: 'curl', placeholder: 'cmd' },
@@ -49,19 +49,19 @@ When launching a domain or debugging an API outage, three CLI tools save hours:
   language="bash"
   code={`cat << 'EOF'
 # Check DNS A record
-dig +short devpath.mycampus.ph
+dig +short devpath.jpsoriano.dev
 
 # Check HTTPS status & headers
-curl -sI https://devpath.mycampus.ph | head -n 5
+curl -sI https://devpath.jpsoriano.dev | head -n 5
 
 # Check listening ports on server
 ss -tulpn
 EOF`}
   expectedOutput={`# Check DNS A record
-dig +short devpath.mycampus.ph
+dig +short devpath.jpsoriano.dev
 
 # Check HTTPS status & headers
-curl -sI https://devpath.mycampus.ph | head -n 5
+curl -sI https://devpath.jpsoriano.dev | head -n 5
 
 # Check listening ports on server
 ss -tulpn`}

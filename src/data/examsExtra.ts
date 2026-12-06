@@ -729,7 +729,7 @@ export const EXTRA_EXAM_QUESTIONS: Record<string, ExamQuestion[]> = {
       explanation: 'Keep private keys strictly local; servers only ever need the .pub public key.',
     },
     {
-      question: 'What does `curl -sI https://devpath.mycampus.ph` return?',
+      question: 'What does `curl -sI https://devpath.jpsoriano.dev` return?',
       options: [
         'Only the HTTP status line and response headers silently',
         'The entire HTML page body',
@@ -2323,7 +2323,7 @@ export const EXTRA_EXAM_QUESTIONS: Record<string, ExamQuestion[]> = {
       explanation: 'CI/CD catches broken builds early and makes deployments repeatable and auditable.',
     },
     {
-      question: 'Which DNS record maps a domain name like `devpath.mycampus.ph` to an IPv4 server address?',
+      question: 'Which DNS record maps a domain name like `devpath.jpsoriano.dev` to an IPv4 server address?',
       options: ['An `A` record', 'An `MX` record', 'A `TXT` record'],
       answer: 0,
       explanation: '`A` records map hostnames to IPv4 addresses (`AAAA` for IPv6, `CNAME` for aliases).',

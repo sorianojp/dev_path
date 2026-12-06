@@ -23,7 +23,7 @@ export default function CertificateShareBar({
     setCanNativeShare(typeof navigator !== 'undefined' && typeof navigator.share === 'function');
   }, []);
 
-  const verifyUrl = `https://devpath.mycampus.ph/verify?id=${encodeURIComponent(certId)}`;
+  const verifyUrl = `https://devpath.jpsoriano.dev/verify?id=${encodeURIComponent(certId)}`;
   const shareText = learnerName
     ? `I just earned my verified ${courseTitle} Certificate on DevPath! Verify it here:`
     : `Check out this verified ${courseTitle} Certificate from DevPath:`;

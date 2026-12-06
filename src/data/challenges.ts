@@ -477,8 +477,8 @@ Console.WriteLine($"{Grade(95)} {Grade(82)} {Grade(65)}");`,
   return { track: "", page: 0 };
 }
 
-console.log(JSON.stringify(parseParams("https://devpath.mycampus.ph/courses?track=node&page=2")));
-console.log(JSON.stringify(parseParams("https://devpath.mycampus.ph/courses?track=dsa")));`,
+console.log(JSON.stringify(parseParams("https://devpath.jpsoriano.dev/courses?track=node&page=2")));
+console.log(JSON.stringify(parseParams("https://devpath.jpsoriano.dev/courses?track=dsa")));`,
     expectedStdout: `{"track":"node","page":2}\n{"track":"dsa","page":1}`,
   },
   {

@@ -262,7 +262,7 @@ export default function CourseExam({
   )}&organizationName=${encodeURIComponent('DevPath')}&issueYear=${issuedDateObj.getFullYear()}&issueMonth=${
     issuedDateObj.getMonth() + 1
   }&certUrl=${encodeURIComponent(
-    `https://devpath.mycampus.ph/verify?id=${certId}`
+    `https://devpath.jpsoriano.dev/verify?id=${certId}`
   )}&certId=${encodeURIComponent(certId)}`;
 
   const svgMarkup = buildCertificateSvg({

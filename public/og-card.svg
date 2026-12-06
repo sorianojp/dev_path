@@ -18,7 +18,7 @@
   <text x="110" y="119" text-anchor="middle" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="34" font-weight="900">DP</text>
   <text x="168" y="118" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="38" font-weight="800">DevPath</text>
   <rect x="348" y="88" width="248" height="36" rx="18" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
-  <text x="472" y="112" text-anchor="middle" fill="#93c5fd" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700">devpath.mycampus.ph</text>
+  <text x="472" y="112" text-anchor="middle" fill="#93c5fd" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700">devpath.jpsoriano.dev</text>
 
   <!-- Main Headline -->
   <text x="72" y="255" fill="#ffffff" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="64" font-weight="800">Free Interactive Software</text>

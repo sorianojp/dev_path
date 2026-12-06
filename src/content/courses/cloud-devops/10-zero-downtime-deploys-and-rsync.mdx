@@ -24,7 +24,7 @@ Ship frontend updates in 2 seconds with delta transfers and verify live HTTP hea
 ```bash
 npm run build
 rsync -az --delete dist/ root@159.65.135.59:/var/www/devpath/
-curl -sSf -o /dev/null https://devpath.mycampus.ph/api/health && echo "Deploy OK"
+curl -sSf -o /dev/null https://devpath.jpsoriano.dev/api/health && echo "Deploy OK"
 ```
 
 <Callout type="tip" title="Always Run a Smoke Check">

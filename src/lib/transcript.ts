@@ -47,7 +47,7 @@ export function printOfficialTranscript(data: OfficialTranscriptPayload): void {
               <td style="font-weight:700;color:#0f172a;">${esc(c.courseTitle)}</td>
               <td>${c.score}%</td>
               <td style="font-family:monospace;font-size:12px;">${esc(c.certId)}</td>
-              <td style="font-size:12px;color:#2563eb;">devpath.mycampus.ph/verify?id=${esc(c.certId)}</td>
+              <td style="font-size:12px;color:#2563eb;">devpath.jpsoriano.dev/verify?id=${esc(c.certId)}</td>
             </tr>`
           )
           .join('');
@@ -115,7 +115,7 @@ export function printOfficialTranscript(data: OfficialTranscriptPayload): void {
       </div>
       <div class="meta">
         <div><strong>Generated:</strong> ${esc(issuedOn)}</div>
-        <div>devpath.mycampus.ph</div>
+        <div>devpath.jpsoriano.dev</div>
         ${data.handle ? `<div>Profile: /profile?u=${esc(data.handle)}</div>` : ''}
       </div>
     </div>
@@ -145,7 +145,7 @@ export function printOfficialTranscript(data: OfficialTranscriptPayload): void {
 
     <div class="footer">
       <span>DevPath Open Software Engineering Curriculum</span>
-      <span>Verify any Certificate ID at https://devpath.mycampus.ph/verify</span>
+      <span>Verify any Certificate ID at https://devpath.jpsoriano.dev/verify</span>
     </div>
   </div>
   <script>window.addEventListener('load', () => { setTimeout(() => window.print(), 250); });</script>
