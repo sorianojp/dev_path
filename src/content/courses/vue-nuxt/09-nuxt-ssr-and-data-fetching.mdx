@@ -1,0 +1,43 @@
+---
+title: "SSR, Hydration & useFetch / useAsyncData"
+description: "SSR, Hydration & useFetch / useAsyncData — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Nuxt Full-Stack"
+order: 9
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of SSR, Hydration & useFetch / useAsyncData"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **SSR, Hydration & useFetch / useAsyncData** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+const { data: courses, pending, error } = await useFetch('/api/courses');
+```
+
+<Callout type="tip" title="Production Tip">
+Use `useFetch` instead of raw `fetch` in setup so Nuxt avoids fetching the same data twice during SSR + client hydration.
+</Callout>
+
+## Key Takeaways
+
+- Keep **SSR, Hydration & useFetch / useAsyncData** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why does Nuxt provide `useFetch` instead of using raw `fetch` directly in setup?","options":["It deduplicates SSR requests and transfers the payload cleanly to the client","Raw `fetch` does not exist in Node.js","It encrypts URLs automatically"],"answer":0,"explanation":"`useFetch` runs on the server and serializes the payload into HTML so the client skips duplicate requests."}]}
+/>

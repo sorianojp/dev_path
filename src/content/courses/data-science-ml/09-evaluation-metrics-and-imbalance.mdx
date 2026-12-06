@@ -1,0 +1,44 @@
+---
+title: "Precision, Recall, F1, ROC-AUC & RMSE"
+description: "Precision, Recall, F1, ROC-AUC & RMSE — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Evaluation"
+order: 9
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Precision, Recall, F1, ROC-AUC & RMSE"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Precision, Recall, F1, ROC-AUC & RMSE** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+from sklearn.metrics import precision_score, recall_score, f1_score
+print("F1:", f1_score(y_test, y_pred))
+```
+
+<Callout type="tip" title="Production Tip">
+Accuracy is misleading on imbalanced datasets (e.g., 99% non-fraud); inspect Precision, Recall, and PR-AUC instead.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Precision, Recall, F1, ROC-AUC & RMSE** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why is accuracy a poor metric for a 1% fraud detection dataset?","options":["Predicting \"not fraud\" for every row gets 99% accuracy while catching 0% of fraud","Accuracy cannot be computed on binary labels","Precision is always equal to accuracy"],"answer":0,"explanation":"Recall and Precision-Recall AUC directly measure how well rare positives are detected."}]}
+/>

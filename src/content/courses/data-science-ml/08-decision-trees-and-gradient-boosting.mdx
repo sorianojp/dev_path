@@ -1,0 +1,45 @@
+---
+title: "Decision Trees, Random Forests & Gradient Boosting"
+description: "Decision Trees, Random Forests & Gradient Boosting — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Core ML"
+order: 8
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Decision Trees, Random Forests & Gradient Boosting"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Decision Trees, Random Forests & Gradient Boosting** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+from sklearn.ensemble import HistGradientBoostingClassifier
+model = HistGradientBoostingClassifier(max_depth=6, learning_rate=0.08)
+model.fit(X_train, y_train)
+```
+
+<Callout type="tip" title="Production Tip">
+On structured tabular datasets, Gradient Boosted Trees routinely outperform deep neural networks.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Decision Trees, Random Forests & Gradient Boosting** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Which model family is typically strongest out-of-the-box on tabular business data?","options":["Gradient Boosted Decision Trees (LightGBM / XGBoost / HistGradientBoosting)","Single unpruned decision tree","Random guessing"],"answer":0,"explanation":"Boosted trees capture non-linear feature interactions cleanly with minimal tuning."}]}
+/>

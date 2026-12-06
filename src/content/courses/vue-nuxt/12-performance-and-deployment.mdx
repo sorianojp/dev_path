@@ -1,0 +1,46 @@
+---
+title: "Performance, Caching & Edge Deployment"
+description: "Performance, Caching & Edge Deployment — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Production"
+order: 12
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Performance, Caching & Edge Deployment"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Performance, Caching & Edge Deployment** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  routeRules: { '/blog/**': { isr: 3600 } }
+});
+```
+
+<Callout type="tip" title="Production Tip">
+Use Nuxt `routeRules` to mix static prerendering, ISR caching, and dynamic SSR in one app.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Performance, Caching & Edge Deployment** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What does `routeRules` in `nuxt.config.ts` let you configure?","options":["Per-route rendering modes (prerender, ISR, SSR, headers, redirects)","Database table columns","CSS font weights"],"answer":0,"explanation":"Hybrid rendering via `routeRules` gives static speed for marketing pages and dynamic SSR for dashboards."}]}
+/>

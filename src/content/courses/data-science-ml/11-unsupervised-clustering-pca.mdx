@@ -1,0 +1,44 @@
+---
+title: "Unsupervised Learning: K-Means & PCA"
+description: "Unsupervised Learning: K-Means & PCA — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Advanced ML"
+order: 11
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Unsupervised Learning: K-Means & PCA"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Unsupervised Learning: K-Means & PCA** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+from sklearn.cluster import KMeans
+km = KMeans(n_clusters=4, n_init="auto", random_state=42).fit(X_scaled)
+```
+
+<Callout type="tip" title="Production Tip">
+Always scale numeric features before running distance-based algorithms like K-Means or PCA.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Unsupervised Learning: K-Means & PCA** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why must features be scaled before running K-Means clustering?","options":["Features with larger numeric ranges dominate Euclidean distance calculations","K-Means only accepts strings","Scaling removes all clusters"],"answer":0,"explanation":"Without scaling, a column in thousands overwhelms a column in decimals."}]}
+/>

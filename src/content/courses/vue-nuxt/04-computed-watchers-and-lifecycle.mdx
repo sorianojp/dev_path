@@ -1,0 +1,46 @@
+---
+title: "Computed Properties, Watchers & Lifecycle"
+description: "Computed Properties, Watchers & Lifecycle — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Core Vue"
+order: 4
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Computed Properties, Watchers & Lifecycle"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Computed Properties, Watchers & Lifecycle** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+import { ref, watch, onMounted } from 'vue';
+const query = ref('');
+watch(query, (next) => console.log('Searching:', next));
+onMounted(() => console.log('Component mounted'));
+```
+
+<Callout type="tip" title="Production Tip">
+Use `computed` for pure derived values and `watch` only for async side effects like API calls.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Computed Properties, Watchers & Lifecycle** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"When should you prefer `computed` over `watch`?","options":["When deriving a synchronous cached value from reactive state","When sending POST requests to an API","When registering global keyboard shortcuts"],"answer":0,"explanation":"`computed` caches its result until dependencies change and keeps code declarative."}]}
+/>

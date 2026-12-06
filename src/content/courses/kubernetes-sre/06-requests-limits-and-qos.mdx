@@ -1,0 +1,48 @@
+---
+title: "CPU/Memory Requests, Limits & OOMKilled"
+description: "CPU/Memory Requests, Limits & OOMKilled — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "Reliability"
+order: 6
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of CPU/Memory Requests, Limits & OOMKilled"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **CPU/Memory Requests, Limits & OOMKilled** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```yaml
+resources:
+  requests:
+    cpu: "250m"
+    memory: "256Mi"
+  limits:
+    memory: "512Mi"
+```
+
+<Callout type="tip" title="Production Tip">
+Always set memory requests and limits so a single leaky container cannot starve neighboring workloads on the node.
+</Callout>
+
+## Key Takeaways
+
+- Keep **CPU/Memory Requests, Limits & OOMKilled** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What does exit code 137 (`OOMKilled`) mean on a container?","options":["The container exceeded its memory limit and was terminated by the Linux kernel OOM killer","The container exited cleanly","DNS lookup timed out"],"answer":0,"explanation":"Inspect memory usage profiles and tune limits or fix leaks when seeing `OOMKilled`."}]}
+/>

@@ -1,0 +1,47 @@
+---
+title: "RBAC Least Privilege & NetworkPolicies"
+description: "RBAC Least Privilege & NetworkPolicies — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "Security"
+order: 9
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of RBAC Least Privilege & NetworkPolicies"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **RBAC Least Privilege & NetworkPolicies** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```yaml
+kind: Role
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+```
+
+<Callout type="tip" title="Production Tip">
+Grant workloads dedicated ServiceAccounts with minimal RBAC permissions instead of cluster-admin.
+</Callout>
+
+## Key Takeaways
+
+- Keep **RBAC Least Privilege & NetworkPolicies** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What does a Kubernetes `NetworkPolicy` control?","options":["Which Pods and namespaces are allowed to send or receive network traffic","Git branch merge rules","Docker registry billing"],"answer":0,"explanation":"NetworkPolicies enforce zero-trust east-west firewalling between Pods."}]}
+/>

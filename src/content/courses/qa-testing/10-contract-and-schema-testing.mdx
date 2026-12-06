@@ -1,0 +1,45 @@
+---
+title: "API Schema & Webhook Contract Testing"
+description: "API Schema & Webhook Contract Testing — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Quality"
+order: 10
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of API Schema & Webhook Contract Testing"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **API Schema & Webhook Contract Testing** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+import { z } from 'zod';
+const ProductSchema = z.object({ slug: z.string(), pricePhp: z.number().positive() });
+ProductSchema.parse(apiResponse.products[0]);
+```
+
+<Callout type="tip" title="Production Tip">
+Validate API responses against Zod schemas in tests so backend field renames fail CI immediately.
+</Callout>
+
+## Key Takeaways
+
+- Keep **API Schema & Webhook Contract Testing** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What does API contract/schema testing prevent?","options":["Silent breaking changes between backend JSON payloads and frontend consumers","Browser cache expiration","DNS propagation delays"],"answer":0,"explanation":"Schema assertions guarantee required fields and types never drift unexpectedly."}]}
+/>

@@ -1,0 +1,50 @@
+---
+title: "Vue 3 Reactivity & Script Setup"
+description: "Vue 3 Reactivity & Script Setup — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Core Vue"
+order: 1
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Vue 3 Reactivity & Script Setup"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Vue 3 Reactivity & Script Setup** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```vue
+<script setup lang="ts">
+import { ref, computed } from 'vue';
+const count = ref(0);
+const doubled = computed(() => count.value * 2);
+</script>
+<template>
+  <button @click="count++">{{ count }} (x2: {{ doubled }})</button>
+</template>
+```
+
+<Callout type="tip" title="Production Tip">
+Prefer `<script setup>` with TypeScript for concise, zero-boilerplate Vue 3 components.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Vue 3 Reactivity & Script Setup** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Which Vue 3 function creates a reactive reference for primitive values like numbers or strings?","options":["ref()","defineProps()","useRoute()"],"answer":0,"explanation":"`ref()` wraps primitives in a reactive object accessed via `.value` in script and auto-unwrapped in templates."}]}
+/>

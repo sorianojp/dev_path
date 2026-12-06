@@ -1,0 +1,22 @@
+{
+  "slug": "vue-nuxt",
+  "title": "Vue 3 & Nuxt Full-Stack",
+  "shortTitle": "Vue & Nuxt",
+  "description": "Build reactive web apps and SSR sites with Vue 3 Composition API, Pinia state management, Vue Router, Nuxt 3 server routes, and deployment.",
+  "track": "Vue & Nuxt",
+  "difficulty": "Intermediate",
+  "estimatedHours": 6,
+  "accentColor": "#10b981",
+  "prerequisites": [
+    "JavaScript Essentials",
+    "HTML Fundamentals"
+  ],
+  "outcomes": [
+    "Build modular reactive components with Vue 3 <script setup>, ref, reactive, and computed",
+    "Manage cross-page state cleanly with Pinia stores and Vue Router guards",
+    "Ship SEO-friendly SSR and API endpoints with Nuxt 3 Nitro server routes",
+    "Optimize Vue apps with async components, caching, and production builds"
+  ],
+  "featured": true,
+  "order": 31
+}

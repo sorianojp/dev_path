@@ -1,0 +1,46 @@
+---
+title: "GroupBy Aggregations, Merges & EDA"
+description: "GroupBy Aggregations, Merges & EDA — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Data Foundations"
+order: 4
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of GroupBy Aggregations, Merges & EDA"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **GroupBy Aggregations, Merges & EDA** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+summary = (
+  orders.groupby("product_slug", as_index=False)
+  .agg(orders=("id", "count"), revenue=("amount", "sum"))
+)
+```
+
+<Callout type="tip" title="Production Tip">
+Check `.info()`, `.describe()`, and class balance before touching any ML model.
+</Callout>
+
+## Key Takeaways
+
+- Keep **GroupBy Aggregations, Merges & EDA** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What should you inspect first during Exploratory Data Analysis (EDA)?","options":["Row counts, missingness, distributions, and target class balance","Hyperparameter grids for neural networks","Docker image size"],"answer":0,"explanation":"Understanding data quality and class imbalance prevents wasted modeling effort."}]}
+/>

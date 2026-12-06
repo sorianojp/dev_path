@@ -55,6 +55,10 @@ const palette: Record<string, string> = {
   'Tailwind CSS': 'from-[#06b6d4] to-[#0284c7]',
   'Cloud & DevOps': 'from-[#6366f1] to-[#4338ca]',
   'Kotlin & Android': 'from-[#7c3aed] to-[#6d28d9]',
+  'Vue & Nuxt': 'from-[#10b981] to-[#047857]',
+  'Data Science & ML': 'from-[#f59e0b] to-[#b45309]',
+  Kubernetes: 'from-[#2563eb] to-[#1e40af]',
+  'QA & Testing': 'from-[#14b8a6] to-[#0f766e]',
 };
 
 const gradient = palette[track] ?? 'from-[#3b82f6] to-[#2563eb]';
@@ -126,6 +130,14 @@ const gradient = palette[track] ?? 'from-[#3b82f6] to-[#2563eb]';
     <span class={`font-mono font-black tracking-tighter ${textDims}`}>TW</span>
   ) : track === 'Kotlin & Android' ? (
     <span class={`font-mono font-black tracking-tighter ${textDims}`}>KT</span>
+  ) : track === 'Vue & Nuxt' ? (
+    <span class={`font-mono font-black tracking-tighter ${textDims}`}>VU</span>
+  ) : track === 'Data Science & ML' ? (
+    <span class={`font-mono font-black tracking-tighter ${textDims}`}>ML</span>
+  ) : track === 'Kubernetes' ? (
+    <span class={`font-mono font-black tracking-tighter ${textDims}`}>K8</span>
+  ) : track === 'QA & Testing' ? (
+    <span class={`font-mono font-black tracking-tighter ${textDims}`}>QA</span>
   ) : track === 'Cybersecurity' ? (
     <svg class={iconDims} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />

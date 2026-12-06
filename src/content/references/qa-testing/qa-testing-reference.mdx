@@ -1,0 +1,20 @@
+---
+title: "QA Automation & Playwright Quick Reference"
+category: "QA & Testing"
+syntax: "await expect(page.getByRole(\"button\", { name: \"Checkout\" })).toBeVisible();"
+summary: "Essential Vitest assertions, Playwright resilient locators, API testing patterns, mocking, and CI test commands."
+browserSupport: "Playwright 1.45+ / Vitest 2+ / k6"
+---
+
+## Core QA & Testing Cheat Sheet
+
+| Concept | Syntax / Command |
+| :--- | :--- |
+| Unit test assertion | `expect(total(10, 2)).toBe(20)` |
+| Async rejection test | `await expect(pay(-5)).rejects.toThrow()` |
+| Playwright role locator | `page.getByRole("button", { name: "Submit" })` |
+| Playwright label locator | `page.getByLabel("Email")` |
+| Auto-retrying assert | `await expect(page.getByText("Approved")).toBeVisible()` |
+| Mock network response | `await page.route("**/api/orders", r => r.fulfill({ json: [] }))` |
+| Run headless E2E | `npx playwright test --reporter=html` |
+| Run single test file | `npx vitest run tests/pricing.test.ts` |

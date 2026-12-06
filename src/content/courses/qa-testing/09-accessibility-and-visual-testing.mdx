@@ -1,0 +1,45 @@
+---
+title: "Automated Accessibility (axe) & Visual Regression"
+description: "Automated Accessibility (axe) & Visual Regression — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Quality"
+order: 9
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Automated Accessibility (axe) & Visual Regression"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Automated Accessibility (axe) & Visual Regression** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+await expect(page).toHaveScreenshot('store-desktop.png', {
+  maxDiffPixelRatio: 0.01,
+});
+```
+
+<Callout type="tip" title="Production Tip">
+Run automated a11y checks alongside E2E tests to catch missing labels, contrast issues, and broken keyboard focus early.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Automated Accessibility (axe) & Visual Regression** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What does visual regression testing catch that functional assertions often miss?","options":["Broken CSS layouts, clipped text, overlapping elements, and missing fonts","SQL syntax errors","Server memory leaks"],"answer":0,"explanation":"Screenshot diffs catch visual regressions automatically across viewports."}]}
+/>

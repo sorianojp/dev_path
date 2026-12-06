@@ -1,0 +1,44 @@
+---
+title: "Form Validation & Optimistic UI"
+description: "Form Validation & Optimistic UI — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Production"
+order: 11
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Form Validation & Optimistic UI"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Form Validation & Optimistic UI** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+const errors = ref<Record<string, string>>({});
+if (!email.value.includes('@')) errors.value.email = 'Valid email required';
+```
+
+<Callout type="tip" title="Production Tip">
+Always validate both in the UI for instant feedback and on the server for security.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Form Validation & Optimistic UI** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why must you still validate inputs on the server even when Vue validates them in the browser?","options":["Client-side checks can be bypassed with curl or DevTools","Browsers ignore JavaScript validation","SQL cannot read JSON"],"answer":0,"explanation":"Server-side validation is the only true security boundary."}]}
+/>

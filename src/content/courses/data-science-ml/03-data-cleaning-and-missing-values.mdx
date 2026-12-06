@@ -1,0 +1,44 @@
+---
+title: "Cleaning Missing Data, Outliers & Types"
+description: "Cleaning Missing Data, Outliers & Types — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Data Foundations"
+order: 3
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Cleaning Missing Data, Outliers & Types"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Cleaning Missing Data, Outliers & Types** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+df["age"] = df["age"].fillna(df["age"].median())
+df = df.drop_duplicates(subset=["user_id"])
+```
+
+<Callout type="tip" title="Production Tip">
+Use the median rather than the mean when imputing skewed numeric columns with outliers.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Cleaning Missing Data, Outliers & Types** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why is median imputation often safer than mean imputation for skewed income data?","options":["Extreme outliers distort the mean far more than the median","Median is always zero","Mean does not work on floats"],"answer":0,"explanation":"A few extreme values pull the mean upward, while the median stays robust."}]}
+/>

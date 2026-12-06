@@ -1,0 +1,45 @@
+---
+title: "Pandas DataFrames, Filtering & Indexing"
+description: "Pandas DataFrames, Filtering & Indexing — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Data Foundations"
+order: 2
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Pandas DataFrames, Filtering & Indexing"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Pandas DataFrames, Filtering & Indexing** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+import pandas as pd
+df = pd.DataFrame({"track": ["Web", "AI", "SQL"], "score": [92, 88, 95]})
+top = df.loc[df["score"] >= 90, ["track", "score"]]
+```
+
+<Callout type="tip" title="Production Tip">
+Always use `.loc` / `.iloc` for explicit indexing to avoid `SettingWithCopyWarning` bugs.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Pandas DataFrames, Filtering & Indexing** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Which Pandas accessor selects rows and columns by label?","options":[".loc[]",".push()",".queryById()"],"answer":0,"explanation":"`.loc[row_selector, col_selector]` selects explicitly by label; `.iloc` selects by integer position."}]}
+/>

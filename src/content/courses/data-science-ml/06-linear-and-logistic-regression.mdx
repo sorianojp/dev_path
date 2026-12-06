@@ -1,0 +1,45 @@
+---
+title: "Linear & Logistic Regression Baselines"
+description: "Linear & Logistic Regression Baselines — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Core ML"
+order: 6
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Linear & Logistic Regression Baselines"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Linear & Logistic Regression Baselines** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+from sklearn.linear_model import LogisticRegression
+clf = LogisticRegression(max_iter=1000)
+clf.fit(X_train, y_train)
+```
+
+<Callout type="tip" title="Production Tip">
+Always start with a fast linear/logistic baseline before trying complex ensembles.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Linear & Logistic Regression Baselines** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What does Logistic Regression output for binary classification?","options":["Predicted class probabilities between 0 and 1 via the sigmoid function","Unbounded negative infinity values","K-means cluster centroids"],"answer":0,"explanation":"Logistic Regression models log-odds and maps them through the sigmoid curve to `[0, 1]`."}]}
+/>

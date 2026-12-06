@@ -1,0 +1,48 @@
+---
+title: "Fast Unit Testing with Vitest (AAA Pattern)"
+description: "Fast Unit Testing with Vitest (AAA Pattern) — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Unit & Integration"
+order: 2
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Fast Unit Testing with Vitest (AAA Pattern)"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Fast Unit Testing with Vitest (AAA Pattern)** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+import { describe, it, expect } from 'vitest';
+describe('formatPhp', () => {
+  it('formats integer pesos', () => {
+    expect(formatPhp(499)).toBe('₱499');
+  });
+});
+```
+
+<Callout type="tip" title="Production Tip">
+Structure every test with Arrange, Act, Assert (AAA) so failures are immediately obvious.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Fast Unit Testing with Vitest (AAA Pattern)** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What does the AAA pattern stand for in unit testing?","options":["Arrange, Act, Assert","Async, Await, Apply","Auth, API, Audit"],"answer":0,"explanation":"Arrange sets inputs, Act executes the unit, and Assert verifies the expected output."}]}
+/>

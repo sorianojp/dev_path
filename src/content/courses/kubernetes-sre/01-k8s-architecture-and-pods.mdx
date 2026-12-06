@@ -1,0 +1,50 @@
+---
+title: "Kubernetes Architecture, Control Plane & Pods"
+description: "Kubernetes Architecture, Control Plane & Pods — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "Core K8s"
+order: 1
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Kubernetes Architecture, Control Plane & Pods"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Kubernetes Architecture, Control Plane & Pods** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api-pod
+spec:
+  containers:
+    - name: api
+      image: ghcr.io/devpath/api:1.0
+```
+
+<Callout type="tip" title="Production Tip">
+Never run bare Pods in production; always manage them through a Deployment or StatefulSet so Kubernetes self-heals crashed instances.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Kubernetes Architecture, Control Plane & Pods** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What is the smallest deployable unit in Kubernetes?","options":["A Pod","A Cluster","A Helm chart"],"answer":0,"explanation":"A Pod wraps one or more tightly coupled containers sharing network and storage namespaces."}]}
+/>

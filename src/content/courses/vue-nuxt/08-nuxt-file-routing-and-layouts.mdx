@@ -1,0 +1,45 @@
+---
+title: "Nuxt 3 File-Based Routing & Layouts"
+description: "Nuxt 3 File-Based Routing & Layouts — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Nuxt Full-Stack"
+order: 8
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Nuxt 3 File-Based Routing & Layouts"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Nuxt 3 File-Based Routing & Layouts** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+// pages/courses/[slug].vue automatically maps to /courses/:slug
+const route = useRoute();
+const slug = route.params.slug;
+```
+
+<Callout type="tip" title="Production Tip">
+Nuxt auto-imports Vue primitives, composables, and components so your files stay ultra clean.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Nuxt 3 File-Based Routing & Layouts** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"How are routes created in Nuxt 3?","options":["Automatically from `.vue` files inside the `pages/` directory","Only inside a manual JSON manifest","Via Apache `.htaccess` files"],"answer":0,"explanation":"File-based routing in `pages/` generates typed Vue Router routes automatically."}]}
+/>

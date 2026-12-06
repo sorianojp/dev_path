@@ -1,0 +1,48 @@
+---
+title: "Templates, Directives & Event Modifiers"
+description: "Templates, Directives & Event Modifiers — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Core Vue"
+order: 2
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Templates, Directives & Event Modifiers"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Templates, Directives & Event Modifiers** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```vue
+<template>
+  <form @submit.prevent="save">
+    <input v-model.trim="title" required />
+    <p v-if="!title">Title is required</p>
+  </form>
+</template>
+```
+
+<Callout type="tip" title="Production Tip">
+Event modifiers like `.prevent` and `.stop` replace manual `e.preventDefault()` calls cleanly.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Templates, Directives & Event Modifiers** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What does `@submit.prevent=\"save\"` do in Vue?","options":["Calls `event.preventDefault()` before running `save`","Blocks the form from ever submitting","Validates all inputs automatically"],"answer":0,"explanation":"The `.prevent` modifier prevents default browser page reload on form submit."}]}
+/>

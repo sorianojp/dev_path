@@ -1,0 +1,47 @@
+---
+title: "Horizontal Pod Autoscaling (HPA)"
+description: "Horizontal Pod Autoscaling (HPA) — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "Scaling"
+order: 7
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Horizontal Pod Autoscaling (HPA)"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Horizontal Pod Autoscaling (HPA)** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```yaml
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+spec:
+  minReplicas: 2
+  maxReplicas: 10
+```
+
+<Callout type="tip" title="Production Tip">
+HPA requires CPU/memory `requests` to be defined on every container in the Deployment.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Horizontal Pod Autoscaling (HPA)** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What must be set on a Deployment before CPU-based HPA can calculate utilization?","options":["Container `resources.requests`","Node SSH keys","A public IP on every Pod"],"answer":0,"explanation":"HPA compares live usage from metrics-server against the Pod's requested CPU."}]}
+/>

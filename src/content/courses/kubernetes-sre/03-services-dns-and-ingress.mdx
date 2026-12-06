@@ -1,0 +1,52 @@
+---
+title: "Services, Cluster DNS & Ingress TLS"
+description: "Services, Cluster DNS & Ingress TLS — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "Networking"
+order: 3
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Services, Cluster DNS & Ingress TLS"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Services, Cluster DNS & Ingress TLS** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-svc
+spec:
+  selector:
+    app: api
+  ports:
+    - port: 80
+      targetPort: 8787
+```
+
+<Callout type="tip" title="Production Tip">
+Pods get ephemeral IPs; Services provide a stable virtual IP and internal DNS name (`api-svc.default.svc.cluster.local`).
+</Callout>
+
+## Key Takeaways
+
+- Keep **Services, Cluster DNS & Ingress TLS** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why do you put a Service in front of Deployment Pods?","options":["Pod IPs change on restart, while a Service provides stable DNS and load balancing","Services compile Dockerfiles","Pods cannot listen on TCP ports"],"answer":0,"explanation":"Services track healthy Pod endpoints dynamically using label selectors."}]}
+/>

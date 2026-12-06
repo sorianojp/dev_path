@@ -1,0 +1,47 @@
+---
+title: "Pinia Stores & Persistent State"
+description: "Pinia Stores & Persistent State — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Architecture"
+order: 7
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Pinia Stores & Persistent State"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Pinia Stores & Persistent State** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+export const useAuthStore = defineStore('auth', () => {
+  const user = ref<User | null>(null);
+  const isLoggedIn = computed(() => Boolean(user.value));
+  return { user, isLoggedIn };
+});
+```
+
+<Callout type="tip" title="Production Tip">
+Pinia setup stores use the exact same `ref` and `computed` syntax as components.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Pinia Stores & Persistent State** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Which library is the official state management solution for Vue 3?","options":["Pinia","Redux Toolkit","jQuery Store"],"answer":0,"explanation":"Pinia replaced Vuex as Vue 3's official, fully typed, lightweight store."}]}
+/>

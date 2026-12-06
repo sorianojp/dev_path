@@ -1,0 +1,22 @@
+{
+  "slug": "kubernetes-sre",
+  "title": "Kubernetes & Site Reliability (SRE)",
+  "shortTitle": "Kubernetes",
+  "description": "Orchestrate production containerized workloads with Kubernetes: Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, autoscaling, Helm, observability, and SRE incident practices.",
+  "track": "Kubernetes",
+  "difficulty": "Advanced",
+  "estimatedHours": 7,
+  "accentColor": "#2563eb",
+  "prerequisites": [
+    "Docker Essentials",
+    "Linux CLI & Bash"
+  ],
+  "outcomes": [
+    "Deploy and scale resilient workloads with Pods, Deployments, and Rolling Updates",
+    "Expose services safely using ClusterIP, Ingress, TLS, ConfigMaps, and Secrets",
+    "Configure liveness/readiness probes, resource requests/limits, and HPA autoscaling",
+    "Apply SRE practices: SLIs, SLOs, error budgets, structured telemetry, and postmortems"
+  ],
+  "featured": true,
+  "order": 33
+}

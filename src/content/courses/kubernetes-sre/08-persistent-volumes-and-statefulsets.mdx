@@ -1,0 +1,48 @@
+---
+title: "Persistent Volumes & StatefulSets"
+description: "Persistent Volumes & StatefulSets — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "Storage"
+order: 8
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Persistent Volumes & StatefulSets"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Persistent Volumes & StatefulSets** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```yaml
+kind: PersistentVolumeClaim
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 20Gi
+```
+
+<Callout type="tip" title="Production Tip">
+For production databases, prefer managed services or StatefulSets with verified automated backup restores.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Persistent Volumes & StatefulSets** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why are StatefulSets used instead of Deployments for clustered databases?","options":["They provide stable pod identities (`db-0`, `db-1`) and dedicated persistent volumes","They disable TLS","They skip container images"],"answer":0,"explanation":"StatefulSets preserve ordinal hostnames and bind each replica to its own PVC."}]}
+/>

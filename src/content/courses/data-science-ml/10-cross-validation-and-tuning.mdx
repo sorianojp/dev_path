@@ -1,0 +1,45 @@
+---
+title: "K-Fold Cross-Validation & Hyperparameter Tuning"
+description: "K-Fold Cross-Validation & Hyperparameter Tuning — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Evaluation"
+order: 10
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of K-Fold Cross-Validation & Hyperparameter Tuning"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **K-Fold Cross-Validation & Hyperparameter Tuning** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(pipe, X_train, y_train, cv=cv, scoring="roc_auc")
+```
+
+<Callout type="tip" title="Production Tip">
+Keep a final holdout test set untouched until all model selection and tuning are finished.
+</Callout>
+
+## Key Takeaways
+
+- Keep **K-Fold Cross-Validation & Hyperparameter Tuning** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why do we use Stratified K-Fold CV on classification problems?","options":["Preserves the target class ratio in every validation fold","Makes datasets 5x smaller permanently","Skips feature scaling"],"answer":0,"explanation":"Stratification ensures minority classes appear proportionally in every fold."}]}
+/>

@@ -1,0 +1,45 @@
+---
+title: "Saving Models, FastAPI Serving & Drift Monitoring"
+description: "Saving Models, FastAPI Serving & Drift Monitoring — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Production"
+order: 12
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Saving Models, FastAPI Serving & Drift Monitoring"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Saving Models, FastAPI Serving & Drift Monitoring** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+import joblib
+joblib.dump(pipe, "churn_model.joblib")
+# Load in FastAPI startup and monitor feature distributions over time
+```
+
+<Callout type="tip" title="Production Tip">
+Track both prediction latency and input feature drift in production — models degrade silently when user behavior shifts.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Saving Models, FastAPI Serving & Drift Monitoring** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What is data drift in a deployed ML system?","options":["When live production input distributions shift away from the training distribution","When a server runs out of disk space","When Python updates minor versions"],"answer":0,"explanation":"Data drift silently lowers accuracy unless input stats and ground-truth labels are monitored."}]}
+/>

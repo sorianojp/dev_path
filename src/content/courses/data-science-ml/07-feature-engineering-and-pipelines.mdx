@@ -1,0 +1,45 @@
+---
+title: "Feature Engineering & scikit-learn Pipelines"
+description: "Feature Engineering & scikit-learn Pipelines — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Core ML"
+order: 7
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Feature Engineering & scikit-learn Pipelines"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Feature Engineering & scikit-learn Pipelines** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.pipeline import make_pipeline
+```
+
+<Callout type="tip" title="Production Tip">
+Wrap preprocessing and the estimator inside a single `Pipeline` so inference always applies identical transforms.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Feature Engineering & scikit-learn Pipelines** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What is the main benefit of `sklearn.pipeline.Pipeline`?","options":["Chains preprocessing and modeling into one leak-free, deployable object","Replaces Python with C++","Eliminates the need for test data"],"answer":0,"explanation":"Pipelines ensure fit-transform happens strictly inside each CV fold and during production inference."}]}
+/>

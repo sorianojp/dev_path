@@ -1,0 +1,45 @@
+---
+title: "Vue Router, Dynamic Routes & Auth Guards"
+description: "Vue Router, Dynamic Routes & Auth Guards — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Architecture"
+order: 6
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Vue Router, Dynamic Routes & Auth Guards"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Vue Router, Dynamic Routes & Auth Guards** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+router.beforeEach((to) => {
+  if (to.meta.requiresAuth && !isLoggedIn()) return '/login';
+});
+```
+
+<Callout type="tip" title="Production Tip">
+Use route meta fields (`meta: { requiresAuth: true }`) to centralize authentication checks.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Vue Router, Dynamic Routes & Auth Guards** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What does returning `\"/login\"` inside `router.beforeEach` do?","options":["Redirects navigation to `/login`","Throws a 500 server error","Caches the current route"],"answer":0,"explanation":"Returning a route path in a navigation guard cleanly redirects unauthenticated users."}]}
+/>

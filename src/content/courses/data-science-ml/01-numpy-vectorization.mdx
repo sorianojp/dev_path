@@ -1,0 +1,46 @@
+---
+title: "NumPy Arrays & Vectorized Math"
+description: "NumPy Arrays & Vectorized Math — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Data Foundations"
+order: 1
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of NumPy Arrays & Vectorized Math"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **NumPy Arrays & Vectorized Math** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+import numpy as np
+prices = np.array([49, 99, 199, 499])
+discounted = prices * 0.85
+print(discounted.mean())
+```
+
+<Callout type="tip" title="Production Tip">
+Vectorized NumPy operations run in compiled C and are 20x to 100x faster than Python `for` loops.
+</Callout>
+
+## Key Takeaways
+
+- Keep **NumPy Arrays & Vectorized Math** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why is NumPy vectorization dramatically faster than Python loops?","options":["Operations run in contiguous C memory without per-element Python interpreter overhead","It skips floating-point arithmetic","It automatically uses SQL"],"answer":0,"explanation":"NumPy stores homogeneous typed arrays in contiguous memory and loops inside compiled C/BLAS routines."}]}
+/>

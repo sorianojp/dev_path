@@ -1,0 +1,44 @@
+---
+title: "Eliminating Flaky Tests & Web-First Assertions"
+description: "Eliminating Flaky Tests & Web-First Assertions — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Playwright E2E"
+order: 6
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Eliminating Flaky Tests & Web-First Assertions"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Eliminating Flaky Tests & Web-First Assertions** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+// Good: auto-retries until visible or timeout
+await expect(page.getByText('Order Approved')).toBeVisible();
+```
+
+<Callout type="tip" title="Production Tip">
+NEVER use hard `sleep(3000)` waits in E2E tests — use Playwright's auto-retrying web-first assertions.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Eliminating Flaky Tests & Web-First Assertions** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why are fixed `waitForTimeout(3000)` calls an anti-pattern in E2E tests?","options":["They slow down fast runs and still flake whenever CI is slightly slower than 3 seconds","Playwright throws a syntax error","They skip assertions"],"answer":0,"explanation":"Web-first assertions poll intelligently and succeed the instant the UI reaches the expected state."}]}
+/>

@@ -2549,4 +2549,412 @@ export const EXTRA_EXAM_QUESTIONS: Record<string, ExamQuestion[]> = {
       explanation: 'Keep `.jks` files out of Git and store signing credentials safely in encrypted CI secrets.',
     },
   ],
+  'vue-nuxt': [
+      {
+          "question": "Which Vue 3 function creates a reactive reference for primitive values like numbers or strings?",
+          "options": [
+              "ref()",
+              "defineProps()",
+              "useRoute()"
+          ],
+          "answer": 0,
+          "explanation": "`ref()` wraps primitives in a reactive object accessed via `.value` in script and auto-unwrapped in templates."
+      },
+      {
+          "question": "What does `@submit.prevent=\"save\"` do in Vue?",
+          "options": [
+              "Calls `event.preventDefault()` before running `save`",
+              "Blocks the form from ever submitting",
+              "Validates all inputs automatically"
+          ],
+          "answer": 0,
+          "explanation": "The `.prevent` modifier prevents default browser page reload on form submit."
+      },
+      {
+          "question": "How should a child component notify its parent of a user action in Vue 3?",
+          "options": [
+              "Emit a typed event with `defineEmits`",
+              "Mutate the parent prop directly",
+              "Reload `window.location`"
+          ],
+          "answer": 0,
+          "explanation": "Mutating props directly breaks reactivity ownership; emit events to let the parent update state."
+      },
+      {
+          "question": "When should you prefer `computed` over `watch`?",
+          "options": [
+              "When deriving a synchronous cached value from reactive state",
+              "When sending POST requests to an API",
+              "When registering global keyboard shortcuts"
+          ],
+          "answer": 0,
+          "explanation": "`computed` caches its result until dependencies change and keeps code declarative."
+      },
+      {
+          "question": "What is a Vue Composable?",
+          "options": [
+              "A reusable function encapsulating stateful reactive logic using Composition API",
+              "A CSS preprocessor plugin",
+              "A database migration script"
+          ],
+          "answer": 0,
+          "explanation": "Composables replace legacy Vue 2 mixins with clean, typed, tree-shakeable functions."
+      },
+      {
+          "question": "What does returning `\"/login\"` inside `router.beforeEach` do?",
+          "options": [
+              "Redirects navigation to `/login`",
+              "Throws a 500 server error",
+              "Caches the current route"
+          ],
+          "answer": 0,
+          "explanation": "Returning a route path in a navigation guard cleanly redirects unauthenticated users."
+      },
+      {
+          "question": "Which library is the official state management solution for Vue 3?",
+          "options": [
+              "Pinia",
+              "Redux Toolkit",
+              "jQuery Store"
+          ],
+          "answer": 0,
+          "explanation": "Pinia replaced Vuex as Vue 3's official, fully typed, lightweight store."
+      },
+      {
+          "question": "How are routes created in Nuxt 3?",
+          "options": [
+              "Automatically from `.vue` files inside the `pages/` directory",
+              "Only inside a manual JSON manifest",
+              "Via Apache `.htaccess` files"
+          ],
+          "answer": 0,
+          "explanation": "File-based routing in `pages/` generates typed Vue Router routes automatically."
+      },
+      {
+          "question": "Why does Nuxt provide `useFetch` instead of using raw `fetch` directly in setup?",
+          "options": [
+              "It deduplicates SSR requests and transfers the payload cleanly to the client",
+              "Raw `fetch` does not exist in Node.js",
+              "It encrypts URLs automatically"
+          ],
+          "answer": 0,
+          "explanation": "`useFetch` runs on the server and serializes the payload into HTML so the client skips duplicate requests."
+      },
+      {
+          "question": "Where do backend API routes live in a Nuxt 3 project?",
+          "options": [
+              "`server/api/`",
+              "`public/api/`",
+              "`assets/routes/`"
+          ],
+          "answer": 0,
+          "explanation": "Files inside `server/api/` are compiled by Nitro into standalone server endpoints."
+      }
+  ],
+  'data-science-ml': [
+      {
+          "question": "Why is NumPy vectorization dramatically faster than Python loops?",
+          "options": [
+              "Operations run in contiguous C memory without per-element Python interpreter overhead",
+              "It skips floating-point arithmetic",
+              "It automatically uses SQL"
+          ],
+          "answer": 0,
+          "explanation": "NumPy stores homogeneous typed arrays in contiguous memory and loops inside compiled C/BLAS routines."
+      },
+      {
+          "question": "Which Pandas accessor selects rows and columns by label?",
+          "options": [
+              ".loc[]",
+              ".push()",
+              ".queryById()"
+          ],
+          "answer": 0,
+          "explanation": "`.loc[row_selector, col_selector]` selects explicitly by label; `.iloc` selects by integer position."
+      },
+      {
+          "question": "Why is median imputation often safer than mean imputation for skewed income data?",
+          "options": [
+              "Extreme outliers distort the mean far more than the median",
+              "Median is always zero",
+              "Mean does not work on floats"
+          ],
+          "answer": 0,
+          "explanation": "A few extreme values pull the mean upward, while the median stays robust."
+      },
+      {
+          "question": "What should you inspect first during Exploratory Data Analysis (EDA)?",
+          "options": [
+              "Row counts, missingness, distributions, and target class balance",
+              "Hyperparameter grids for neural networks",
+              "Docker image size"
+          ],
+          "answer": 0,
+          "explanation": "Understanding data quality and class imbalance prevents wasted modeling effort."
+      },
+      {
+          "question": "What causes data leakage during preprocessing?",
+          "options": [
+              "Fitting a scaler or imputer on the full dataset before splitting train and test sets",
+              "Setting `random_state=42`",
+              "Using `stratify=y`"
+          ],
+          "answer": 0,
+          "explanation": "Computing global mean/std across test rows leaks test distribution information into training."
+      },
+      {
+          "question": "What does Logistic Regression output for binary classification?",
+          "options": [
+              "Predicted class probabilities between 0 and 1 via the sigmoid function",
+              "Unbounded negative infinity values",
+              "K-means cluster centroids"
+          ],
+          "answer": 0,
+          "explanation": "Logistic Regression models log-odds and maps them through the sigmoid curve to `[0, 1]`."
+      },
+      {
+          "question": "What is the main benefit of `sklearn.pipeline.Pipeline`?",
+          "options": [
+              "Chains preprocessing and modeling into one leak-free, deployable object",
+              "Replaces Python with C++",
+              "Eliminates the need for test data"
+          ],
+          "answer": 0,
+          "explanation": "Pipelines ensure fit-transform happens strictly inside each CV fold and during production inference."
+      },
+      {
+          "question": "Which model family is typically strongest out-of-the-box on tabular business data?",
+          "options": [
+              "Gradient Boosted Decision Trees (LightGBM / XGBoost / HistGradientBoosting)",
+              "Single unpruned decision tree",
+              "Random guessing"
+          ],
+          "answer": 0,
+          "explanation": "Boosted trees capture non-linear feature interactions cleanly with minimal tuning."
+      },
+      {
+          "question": "Why is accuracy a poor metric for a 1% fraud detection dataset?",
+          "options": [
+              "Predicting \"not fraud\" for every row gets 99% accuracy while catching 0% of fraud",
+              "Accuracy cannot be computed on binary labels",
+              "Precision is always equal to accuracy"
+          ],
+          "answer": 0,
+          "explanation": "Recall and Precision-Recall AUC directly measure how well rare positives are detected."
+      },
+      {
+          "question": "Why do we use Stratified K-Fold CV on classification problems?",
+          "options": [
+              "Preserves the target class ratio in every validation fold",
+              "Makes datasets 5x smaller permanently",
+              "Skips feature scaling"
+          ],
+          "answer": 0,
+          "explanation": "Stratification ensures minority classes appear proportionally in every fold."
+      }
+  ],
+  'kubernetes-sre': [
+      {
+          "question": "What is the smallest deployable unit in Kubernetes?",
+          "options": [
+              "A Pod",
+              "A Cluster",
+              "A Helm chart"
+          ],
+          "answer": 0,
+          "explanation": "A Pod wraps one or more tightly coupled containers sharing network and storage namespaces."
+      },
+      {
+          "question": "How does Kubernetes perform a RollingUpdate by default?",
+          "options": [
+              "Gradually creates new Pods and verifies readiness before terminating old Pods",
+              "Deletes all Pods simultaneously first",
+              "Restarts the host VM"
+          ],
+          "answer": 0,
+          "explanation": "Rolling updates keep replicas serving traffic continuously during deployments."
+      },
+      {
+          "question": "Why do you put a Service in front of Deployment Pods?",
+          "options": [
+              "Pod IPs change on restart, while a Service provides stable DNS and load balancing",
+              "Services compile Dockerfiles",
+              "Pods cannot listen on TCP ports"
+          ],
+          "answer": 0,
+          "explanation": "Services track healthy Pod endpoints dynamically using label selectors."
+      },
+      {
+          "question": "Why should raw Kubernetes Secret YAML files never be committed to Git?",
+          "options": [
+              "Base64 is trivial encoding, not encryption — anyone with repo access can decode it",
+              "YAML does not support base64",
+              "kubectl rejects files from Git"
+          ],
+          "answer": 0,
+          "explanation": "Encrypt secrets at rest and sync them from Vault, AWS Secrets Manager, or Sealed Secrets."
+      },
+      {
+          "question": "What happens when a Pod fails its `readinessProbe`?",
+          "options": [
+              "Kubernetes removes the Pod from Service endpoints until it recovers",
+              "Kubernetes deletes the entire Namespace",
+              "Kubernetes scales replicas to zero"
+          ],
+          "answer": 0,
+          "explanation": "Failing readiness stops traffic from hitting an unready Pod without needlessly killing it."
+      },
+      {
+          "question": "What does exit code 137 (`OOMKilled`) mean on a container?",
+          "options": [
+              "The container exceeded its memory limit and was terminated by the Linux kernel OOM killer",
+              "The container exited cleanly",
+              "DNS lookup timed out"
+          ],
+          "answer": 0,
+          "explanation": "Inspect memory usage profiles and tune limits or fix leaks when seeing `OOMKilled`."
+      },
+      {
+          "question": "What must be set on a Deployment before CPU-based HPA can calculate utilization?",
+          "options": [
+              "Container `resources.requests`",
+              "Node SSH keys",
+              "A public IP on every Pod"
+          ],
+          "answer": 0,
+          "explanation": "HPA compares live usage from metrics-server against the Pod's requested CPU."
+      },
+      {
+          "question": "Why are StatefulSets used instead of Deployments for clustered databases?",
+          "options": [
+              "They provide stable pod identities (`db-0`, `db-1`) and dedicated persistent volumes",
+              "They disable TLS",
+              "They skip container images"
+          ],
+          "answer": 0,
+          "explanation": "StatefulSets preserve ordinal hostnames and bind each replica to its own PVC."
+      },
+      {
+          "question": "What does a Kubernetes `NetworkPolicy` control?",
+          "options": [
+              "Which Pods and namespaces are allowed to send or receive network traffic",
+              "Git branch merge rules",
+              "Docker registry billing"
+          ],
+          "answer": 0,
+          "explanation": "NetworkPolicies enforce zero-trust east-west firewalling between Pods."
+      },
+      {
+          "question": "What is the core principle of GitOps?",
+          "options": [
+              "Git is the single source of truth and a controller reconciles cluster state automatically",
+              "Engineers SSH into nodes to edit YAML",
+              "Manual FTP uploads replace CI"
+          ],
+          "answer": 0,
+          "explanation": "GitOps tools like Argo CD detect drift and keep clusters auditable and reproducible."
+      }
+  ],
+  'qa-testing': [
+      {
+          "question": "Why should E2E browser tests focus on critical user journeys rather than every tiny edge case?",
+          "options": [
+              "E2E tests are slower and more expensive than unit/integration tests",
+              "Browsers cannot run more than 5 tests",
+              "Unit tests cannot test math"
+          ],
+          "answer": 0,
+          "explanation": "Test edge-case logic fast in unit tests and reserve E2E for end-to-end signup, checkout, and core flows."
+      },
+      {
+          "question": "What does the AAA pattern stand for in unit testing?",
+          "options": [
+              "Arrange, Act, Assert",
+              "Async, Await, Apply",
+              "Auth, API, Audit"
+          ],
+          "answer": 0,
+          "explanation": "Arrange sets inputs, Act executes the unit, and Assert verifies the expected output."
+      },
+      {
+          "question": "Why should unit tests avoid calling real third-party payment APIs?",
+          "options": [
+              "External networks make tests slow, flaky, and risky to real billing state",
+              "Vitest blocks all HTTP calls",
+              "JSON cannot be parsed in tests"
+          ],
+          "answer": 0,
+          "explanation": "Stub external boundaries at the edge and test real integration against sandbox environments separately."
+      },
+      {
+          "question": "Which HTTP status codes should an auth-protected API test verify for unauthenticated requests?",
+          "options": [
+              "401 Unauthorized",
+              "200 OK",
+              "301 Moved Permanently"
+          ],
+          "answer": 0,
+          "explanation": "Verifying 401/403 guards catches accidental auth regressions before deployment."
+      },
+      {
+          "question": "Which Playwright locator is most resilient to UI refactors?",
+          "options": [
+              "`page.getByRole(\"button\", { name: \"Submit\" })`",
+              "`page.locator(\"div > div:nth-child(4) > button\")`",
+              "`page.locator(\".mt-4.px-3\")`"
+          ],
+          "answer": 0,
+          "explanation": "Accessible role locators mirror how real users and screen readers find elements."
+      },
+      {
+          "question": "Why are fixed `waitForTimeout(3000)` calls an anti-pattern in E2E tests?",
+          "options": [
+              "They slow down fast runs and still flake whenever CI is slightly slower than 3 seconds",
+              "Playwright throws a syntax error",
+              "They skip assertions"
+          ],
+          "answer": 0,
+          "explanation": "Web-first assertions poll intelligently and succeed the instant the UI reaches the expected state."
+      },
+      {
+          "question": "What problem does the Page Object Model solve in large E2E suites?",
+          "options": [
+              "Centralizes UI selectors so a markup change only needs updating in one place",
+              "Replaces Git version control",
+              "Compiles TypeScript into WebAssembly"
+          ],
+          "answer": 0,
+          "explanation": "POM eliminates duplicated locator code across dozens of test specs."
+      },
+      {
+          "question": "How can you test how your UI handles a 500 API error in Playwright without breaking the real server?",
+          "options": [
+              "Intercept the request with `page.route()` and fulfill with status 500",
+              "Shut down the production database",
+              "Delete the frontend component"
+          ],
+          "answer": 0,
+          "explanation": "Route interception lets you deterministically test error UX and retry flows."
+      },
+      {
+          "question": "What does visual regression testing catch that functional assertions often miss?",
+          "options": [
+              "Broken CSS layouts, clipped text, overlapping elements, and missing fonts",
+              "SQL syntax errors",
+              "Server memory leaks"
+          ],
+          "answer": 0,
+          "explanation": "Screenshot diffs catch visual regressions automatically across viewports."
+      },
+      {
+          "question": "What does API contract/schema testing prevent?",
+          "options": [
+              "Silent breaking changes between backend JSON payloads and frontend consumers",
+              "Browser cache expiration",
+              "DNS propagation delays"
+          ],
+          "answer": 0,
+          "explanation": "Schema assertions guarantee required fields and types never drift unexpectedly."
+      }
+  ],
 };

@@ -1,0 +1,44 @@
+---
+title: "Playwright E2E Setup & Resilient Locators"
+description: "Playwright E2E Setup & Resilient Locators — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Playwright E2E"
+order: 5
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Playwright E2E Setup & Resilient Locators"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Playwright E2E Setup & Resilient Locators** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+await page.goto('/store');
+await page.getByRole('button', { name: /GCash/i }).first().click();
+```
+
+<Callout type="tip" title="Production Tip">
+Prefer user-facing locators (`getByRole`, `getByLabel`, `getByText`) over brittle CSS paths like `div > div:nth-child(3)`.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Playwright E2E Setup & Resilient Locators** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Which Playwright locator is most resilient to UI refactors?","options":["`page.getByRole(\"button\", { name: \"Submit\" })`","`page.locator(\"div > div:nth-child(4) > button\")`","`page.locator(\".mt-4.px-3\")`"],"answer":0,"explanation":"Accessible role locators mirror how real users and screen readers find elements."}]}
+/>

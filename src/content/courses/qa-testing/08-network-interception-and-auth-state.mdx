@@ -1,0 +1,45 @@
+---
+title: "Network Mocking & Reusable Auth State"
+description: "Network Mocking & Reusable Auth State — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Playwright E2E"
+order: 8
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Network Mocking & Reusable Auth State"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Network Mocking & Reusable Auth State** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+await page.route('**/api/store/products', (route) =>
+  route.fulfill({ status: 500, body: 'Server Error' })
+);
+```
+
+<Callout type="tip" title="Production Tip">
+Use `page.route` to test offline states, slow networks, and 500 error banners cleanly.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Network Mocking & Reusable Auth State** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"How can you test how your UI handles a 500 API error in Playwright without breaking the real server?","options":["Intercept the request with `page.route()` and fulfill with status 500","Shut down the production database","Delete the frontend component"],"answer":0,"explanation":"Route interception lets you deterministically test error UX and retry flows."}]}
+/>

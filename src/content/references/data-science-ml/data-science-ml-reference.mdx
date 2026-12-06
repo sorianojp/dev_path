@@ -1,0 +1,20 @@
+---
+title: "Data Science & ML Quick Reference"
+category: "Data Science & ML"
+syntax: "pipe = make_pipeline(StandardScaler(), LogisticRegression()); pipe.fit(X_train, y_train)"
+summary: "Essential NumPy, Pandas, scikit-learn Pipelines, cross-validation, and regression/classification evaluation metrics."
+browserSupport: "Python 3.10+ / Pandas 2+ / scikit-learn 1.4+"
+---
+
+## Core Data Science & ML Cheat Sheet
+
+| Concept | Syntax / Command |
+| :--- | :--- |
+| Load CSV | `df = pd.read_csv("sales.csv")` |
+| Filter rows | `df[df["revenue"] > 1000]` |
+| Group & aggregate | `df.groupby("region")["revenue"].agg(["mean", "sum"])` |
+| Train/test split | `train_test_split(X, y, test_size=0.2, stratify=y)` |
+| Leak-free pipeline | `make_pipeline(SimpleImputer(), StandardScaler(), LogisticRegression())` |
+| Cross-validation | `cross_val_score(pipe, X, y, cv=5, scoring="f1")` |
+| Classification report | `classification_report(y_test, y_pred)` |
+| Save trained model | `joblib.dump(pipe, "model.joblib")` |

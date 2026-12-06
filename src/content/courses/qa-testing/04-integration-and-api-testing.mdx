@@ -1,0 +1,46 @@
+---
+title: "REST API & Database Integration Testing"
+description: "REST API & Database Integration Testing — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Unit & Integration"
+order: 4
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of REST API & Database Integration Testing"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **REST API & Database Integration Testing** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+const res = await fetch(`${baseUrl}/api/health`);
+expect(res.status).toBe(200);
+const body = await res.json();
+expect(body.ok).toBe(true);
+```
+
+<Callout type="tip" title="Production Tip">
+Test both happy paths (`200/201`) and security/validation error paths (`400`, `401`, `403`, `404`).
+</Callout>
+
+## Key Takeaways
+
+- Keep **REST API & Database Integration Testing** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Which HTTP status codes should an auth-protected API test verify for unauthenticated requests?","options":["401 Unauthorized","200 OK","301 Moved Permanently"],"answer":0,"explanation":"Verifying 401/403 guards catches accidental auth regressions before deployment."}]}
+/>

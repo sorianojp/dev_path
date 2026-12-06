@@ -1,0 +1,46 @@
+---
+title: "CI Quality Gates, Trace Viewer & Bug Reports"
+description: "CI Quality Gates, Trace Viewer & Bug Reports — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Delivery"
+order: 12
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of CI Quality Gates, Trace Viewer & Bug Reports"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **CI Quality Gates, Trace Viewer & Bug Reports** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```yaml
+# .github/workflows/qa.yml
+- run: npm run build
+- run: npx vitest run
+- run: npx playwright test
+```
+
+<Callout type="tip" title="Production Tip">
+Save Playwright traces (`trace: "on-first-retry"`) as CI artifacts so you can replay any failed test frame-by-frame.
+</Callout>
+
+## Key Takeaways
+
+- Keep **CI Quality Gates, Trace Viewer & Bug Reports** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why should Playwright traces be captured on CI retries?","options":["They record DOM snapshots, network calls, and console logs to debug failures instantly","They automatically fix production code","They reduce bundle size"],"answer":0,"explanation":"Trace Viewer eliminates \"works on my machine\" guesswork on CI failures."}]}
+/>

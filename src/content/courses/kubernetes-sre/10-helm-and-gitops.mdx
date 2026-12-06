@@ -1,0 +1,44 @@
+---
+title: "Helm Charts & GitOps (Argo CD)"
+description: "Helm Charts & GitOps (Argo CD) — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "Delivery"
+order: 10
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Helm Charts & GitOps (Argo CD)"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Helm Charts & GitOps (Argo CD)** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```bash
+helm upgrade --install devpath ./charts/devpath \
+  --namespace prod --create-namespace --atomic
+```
+
+<Callout type="tip" title="Production Tip">
+Use `--atomic` with Helm so failed upgrades automatically roll back to the last working revision.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Helm Charts & GitOps (Argo CD)** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What is the core principle of GitOps?","options":["Git is the single source of truth and a controller reconciles cluster state automatically","Engineers SSH into nodes to edit YAML","Manual FTP uploads replace CI"],"answer":0,"explanation":"GitOps tools like Argo CD detect drift and keep clusters auditable and reproducible."}]}
+/>

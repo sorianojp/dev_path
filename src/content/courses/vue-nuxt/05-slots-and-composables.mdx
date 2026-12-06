@@ -1,0 +1,47 @@
+---
+title: "Slots & Reusable Composables"
+description: "Slots & Reusable Composables — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Architecture"
+order: 5
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Slots & Reusable Composables"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Slots & Reusable Composables** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+export function useToggle(initial = false) {
+  const on = ref(initial);
+  const toggle = () => (on.value = !on.value);
+  return { on, toggle };
+}
+```
+
+<Callout type="tip" title="Production Tip">
+Name custom composables with a `use` prefix (e.g., `useAuth`, `useFetch`) so teams recognize reactive helpers immediately.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Slots & Reusable Composables** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What is a Vue Composable?","options":["A reusable function encapsulating stateful reactive logic using Composition API","A CSS preprocessor plugin","A database migration script"],"answer":0,"explanation":"Composables replace legacy Vue 2 mixins with clean, typed, tree-shakeable functions."}]}
+/>

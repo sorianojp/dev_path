@@ -1,0 +1,20 @@
+---
+title: "Vue 3 & Nuxt Quick Reference"
+category: "Vue & Nuxt"
+syntax: "const count = ref(0); const doubled = computed(() => count.value * 2);"
+summary: "Essential Vue 3 Composition API primitives, template directives, Pinia store patterns, and Nuxt 3 data fetching."
+browserSupport: "Vue 3.5+ / Nuxt 3+"
+---
+
+## Core Vue & Nuxt Cheat Sheet
+
+| Concept | Syntax / Command |
+| :--- | :--- |
+| Reactive primitive | `const count = ref(0)` |
+| Derived state | `const total = computed(() => price.value * qty.value)` |
+| Side effect | `watch(userId, async (id) => fetchUser(id))` |
+| Two-way binding | `<input v-model="email" />` |
+| Conditional render | `v-if`, `v-else-if`, `v-show` |
+| List rendering | `v-for="item in items" :key="item.id"` |
+| Nuxt SSR fetch | `const { data } = await useFetch('/api/courses')` |
+| Pinia store | `export const useCart = defineStore('cart', () => { ... })` |

@@ -1,0 +1,46 @@
+---
+title: "Components, Typed Props & Emits"
+description: "Components, Typed Props & Emits — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Core Vue"
+order: 3
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Components, Typed Props & Emits"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Components, Typed Props & Emits** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```vue
+<script setup lang="ts">
+const props = defineProps<{ title: string; price: number }>();
+const emit = defineEmits<{ select: [id: string] }>();
+</script>
+```
+
+<Callout type="tip" title="Production Tip">
+Always follow one-way data flow: props down, typed events (`emits`) up.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Components, Typed Props & Emits** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"How should a child component notify its parent of a user action in Vue 3?","options":["Emit a typed event with `defineEmits`","Mutate the parent prop directly","Reload `window.location`"],"answer":0,"explanation":"Mutating props directly breaks reactivity ownership; emit events to let the parent update state."}]}
+/>

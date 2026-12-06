@@ -1,0 +1,44 @@
+---
+title: "Mocks, Stubs, Spies & Deterministic Time"
+description: "Mocks, Stubs, Spies & Deterministic Time — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Unit & Integration"
+order: 3
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Mocks, Stubs, Spies & Deterministic Time"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Mocks, Stubs, Spies & Deterministic Time** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+vi.useFakeTimers();
+vi.setSystemTime(new Date('2026-12-06T00:00:00Z'));
+```
+
+<Callout type="tip" title="Production Tip">
+Mock external HTTP/payment APIs and system clocks so tests never flake based on time zones or network hiccups.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Mocks, Stubs, Spies & Deterministic Time** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why should unit tests avoid calling real third-party payment APIs?","options":["External networks make tests slow, flaky, and risky to real billing state","Vitest blocks all HTTP calls","JSON cannot be parsed in tests"],"answer":0,"explanation":"Stub external boundaries at the edge and test real integration against sandbox environments separately."}]}
+/>

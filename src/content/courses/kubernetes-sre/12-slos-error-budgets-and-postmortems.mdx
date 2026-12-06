@@ -1,0 +1,44 @@
+---
+title: "SLIs, SLOs, Error Budgets & Blameless Postmortems"
+description: "SLIs, SLOs, Error Budgets & Blameless Postmortems — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "SRE"
+order: 12
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of SLIs, SLOs, Error Budgets & Blameless Postmortems"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **SLIs, SLOs, Error Budgets & Blameless Postmortems** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```text
+SLO: 99.9% of /api requests succeed (<500ms) over 30 days
+Monthly Error Budget: 43.2 minutes of downtime
+```
+
+<Callout type="tip" title="Production Tip">
+Blameless postmortems focus on fixing systems, alerts, and guardrails rather than blaming individuals.
+</Callout>
+
+## Key Takeaways
+
+- Keep **SLIs, SLOs, Error Budgets & Blameless Postmortems** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What is an Error Budget in SRE?","options":["The allowable amount of unreliability (100% minus SLO) before prioritizing reliability over new features","A cloud billing discount","The maximum size of a log file"],"answer":0,"explanation":"Error budgets align product velocity with reliability objectively."}]}
+/>

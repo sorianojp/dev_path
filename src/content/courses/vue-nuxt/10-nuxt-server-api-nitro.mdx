@@ -1,0 +1,47 @@
+---
+title: "Nitro Server API Routes & Validation"
+description: "Nitro Server API Routes & Validation — hands-on lesson in Vue 3 & Nuxt Full-Stack."
+course: "vue-nuxt"
+module: "Nuxt Full-Stack"
+order: 10
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Nitro Server API Routes & Validation"
+  - "Apply production-ready Vue & Nuxt patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Nitro Server API Routes & Validation** as part of **Vue 3 & Nuxt Full-Stack** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+// server/api/health.get.ts
+export default defineEventHandler(() => ({
+  ok: true,
+  timestamp: new Date().toISOString(),
+}));
+```
+
+<Callout type="tip" title="Production Tip">
+Suffix server handlers with `.get.ts` or `.post.ts` so Nitro enforces HTTP methods automatically.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Nitro Server API Routes & Validation** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Vue & Nuxt Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Where do backend API routes live in a Nuxt 3 project?","options":["`server/api/`","`public/api/`","`assets/routes/`"],"answer":0,"explanation":"Files inside `server/api/` are compiled by Nitro into standalone server endpoints."}]}
+/>

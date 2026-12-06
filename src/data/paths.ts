@@ -194,4 +194,69 @@ export const CAREER_PATHS: CareerPath[] = [
       'python-fundamentals',
     ],
   },
+  {
+    slug: 'data-scientist-ml',
+    shortLabel: 'Data Science & ML',
+    title: 'Data Scientist & ML Engineer',
+    tagline: 'Python → SQL → PostgreSQL → Data Science & ML → AI',
+    description:
+      'Analyze real datasets with NumPy and Pandas, train and evaluate scikit-learn models, and deploy production ML and LLM pipelines.',
+    accentColor: '#d97706',
+    courseSlugs: [
+      'python-fundamentals',
+      'sql-essentials',
+      'postgresql-design',
+      'data-science-ml',
+      'ai-engineering',
+    ],
+  },
+  {
+    slug: 'vue-laravel-fullstack',
+    shortLabel: 'Vue & Laravel',
+    title: 'Vue.js & Laravel Full-Stack Engineer',
+    tagline: 'HTML → CSS → Tailwind → JS → Vue & Nuxt → Laravel',
+    description:
+      'Build reactive SPAs and SSR apps with Vue 3 Composition API and Nuxt backed by clean Laravel APIs and Sanctum auth.',
+    accentColor: '#10b981',
+    courseSlugs: [
+      'html-fundamentals',
+      'css-layout',
+      'tailwind-ui',
+      'javascript-essentials',
+      'vue-nuxt',
+      'laravel-fullstack',
+    ],
+  },
+  {
+    slug: 'kubernetes-sre-engineer',
+    shortLabel: 'Kubernetes & SRE',
+    title: 'Kubernetes & Site Reliability Engineer (SRE)',
+    tagline: 'Linux CLI → Docker → Kubernetes → Cloud & DevOps → System Design',
+    description:
+      'Orchestrate resilient containerized workloads with Kubernetes, Helm, autoscaling, observability, and zero-downtime release engineering.',
+    accentColor: '#1d4ed8',
+    courseSlugs: [
+      'linux-cli',
+      'docker-essentials',
+      'kubernetes-sre',
+      'cloud-devops',
+      'system-design-fundamentals',
+    ],
+  },
+  {
+    slug: 'qa-automation-sdet',
+    shortLabel: 'QA Automation',
+    title: 'QA Automation & SDET Engineer',
+    tagline: 'Git → JavaScript → TypeScript → SQL → QA & Testing',
+    description:
+      'Prevent production regressions with unit tests, Playwright end-to-end browser automation, API contract testing, and CI quality gates.',
+    accentColor: '#0d9488',
+    courseSlugs: [
+      'git-essentials',
+      'javascript-essentials',
+      'typescript-essentials',
+      'sql-essentials',
+      'qa-testing',
+    ],
+  },
 ];

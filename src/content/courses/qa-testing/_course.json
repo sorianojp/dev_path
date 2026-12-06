@@ -1,0 +1,22 @@
+{
+  "slug": "qa-testing",
+  "title": "QA Automation & Testing Engineering",
+  "shortTitle": "QA & Testing",
+  "description": "Ship bug-free software with confidence: testing pyramids, Vitest/Jest unit tests, Playwright E2E browser automation, API contract testing, mocking, load testing, and CI quality gates.",
+  "track": "QA & Testing",
+  "difficulty": "Beginner",
+  "estimatedHours": 6,
+  "accentColor": "#0d9488",
+  "prerequisites": [
+    "JavaScript Essentials",
+    "Git Essentials"
+  ],
+  "outcomes": [
+    "Design balanced test suites using the Testing Trophy (static, unit, integration, E2E)",
+    "Write fast, deterministic unit and integration tests with Vitest and Testing Library",
+    "Automate real browser user journeys cleanly with Playwright and Page Object Models",
+    "Validate REST APIs, run k6 load tests, and enforce CI quality gates on every PR"
+  ],
+  "featured": true,
+  "order": 34
+}

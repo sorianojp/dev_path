@@ -1,0 +1,46 @@
+---
+title: "Train/Test Splits & Preventing Data Leakage"
+description: "Train/Test Splits & Preventing Data Leakage — hands-on lesson in Data Science & Machine Learning."
+course: "data-science-ml"
+module: "Core ML"
+order: 5
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Train/Test Splits & Preventing Data Leakage"
+  - "Apply production-ready Data Science & ML patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Train/Test Splits & Preventing Data Leakage** as part of **Data Science & Machine Learning** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```python
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(
+  X, y, test_size=0.2, random_state=42, stratify=y
+)
+```
+
+<Callout type="tip" title="Production Tip">
+Fit scalers, encoders, and imputers ONLY on `X_train` — never on the full dataset before splitting.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Train/Test Splits & Preventing Data Leakage** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Data Science & ML Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What causes data leakage during preprocessing?","options":["Fitting a scaler or imputer on the full dataset before splitting train and test sets","Setting `random_state=42`","Using `stratify=y`"],"answer":0,"explanation":"Computing global mean/std across test rows leaks test distribution information into training."}]}
+/>

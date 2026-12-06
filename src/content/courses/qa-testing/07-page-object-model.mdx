@@ -1,0 +1,50 @@
+---
+title: "Page Object Model (POM) for Maintainable Suites"
+description: "Page Object Model (POM) for Maintainable Suites — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Playwright E2E"
+order: 7
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Page Object Model (POM) for Maintainable Suites"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Page Object Model (POM) for Maintainable Suites** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+export class LoginPage {
+  constructor(private page: Page) {}
+  async signIn(email: string, pw: string) {
+    await this.page.getByLabel('Email').fill(email);
+    await this.page.getByLabel('Password').fill(pw);
+    await this.page.getByRole('button', { name: 'Sign in' }).click();
+  }
+}
+```
+
+<Callout type="tip" title="Production Tip">
+Keep assertions inside test specs and UI interaction helpers inside Page Objects.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Page Object Model (POM) for Maintainable Suites** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What problem does the Page Object Model solve in large E2E suites?","options":["Centralizes UI selectors so a markup change only needs updating in one place","Replaces Git version control","Compiles TypeScript into WebAssembly"],"answer":0,"explanation":"POM eliminates duplicated locator code across dozens of test specs."}]}
+/>

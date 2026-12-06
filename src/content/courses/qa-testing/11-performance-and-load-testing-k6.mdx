@@ -1,0 +1,49 @@
+---
+title: "Load & Stress Testing APIs with k6"
+description: "Load & Stress Testing APIs with k6 — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Performance"
+order: 11
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Load & Stress Testing APIs with k6"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Load & Stress Testing APIs with k6** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```js
+import http from 'k6/http';
+import { check } from 'k6';
+export const options = { vus: 50, duration: '30s' };
+export default function () {
+  const res = http.get('https://devpath.jpsoriano.dev/api/health');
+  check(res, { 'status 200': (r) => r.status === 200 });
+}
+```
+
+<Callout type="tip" title="Production Tip">
+Define clear p95 latency and error-rate thresholds in k6 so performance regressions fail builds.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Load & Stress Testing APIs with k6** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What does `p95 latency = 180ms` mean?","options":["95% of requests completed in 180ms or faster","Every single request took 180ms","95% of requests failed"],"answer":0,"explanation":"Tail percentiles (p95, p99) reveal slow outliers hidden by simple averages."}]}
+/>

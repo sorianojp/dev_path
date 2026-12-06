@@ -1,0 +1,50 @@
+---
+title: "Deployments, ReplicaSets & Zero-Downtime Rollouts"
+description: "Deployments, ReplicaSets & Zero-Downtime Rollouts — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "Core K8s"
+order: 2
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Deployments, ReplicaSets & Zero-Downtime Rollouts"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Deployments, ReplicaSets & Zero-Downtime Rollouts** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+```
+
+<Callout type="tip" title="Production Tip">
+Use `kubectl rollout undo deploy/web` to revert a broken release in seconds.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Deployments, ReplicaSets & Zero-Downtime Rollouts** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"How does Kubernetes perform a RollingUpdate by default?","options":["Gradually creates new Pods and verifies readiness before terminating old Pods","Deletes all Pods simultaneously first","Restarts the host VM"],"answer":0,"explanation":"Rolling updates keep replicas serving traffic continuously during deployments."}]}
+/>

@@ -1,0 +1,44 @@
+---
+title: "Observability: Logs, Prometheus Metrics & Tracing"
+description: "Observability: Logs, Prometheus Metrics & Tracing — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "SRE"
+order: 11
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Observability: Logs, Prometheus Metrics & Tracing"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Observability: Logs, Prometheus Metrics & Tracing** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```bash
+# Four Golden Signals: Latency, Traffic, Errors, Saturation
+kubectl top pods -n prod
+```
+
+<Callout type="tip" title="Production Tip">
+Alert on user-facing symptoms (error rate & p95 latency), not noisy low-level CPU blips.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Observability: Logs, Prometheus Metrics & Tracing** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What are the Four Golden Signals of SRE monitoring?","options":["Latency, Traffic, Errors, and Saturation","HTML, CSS, JS, and SQL","Pods, Nodes, Disks, and Cables"],"answer":0,"explanation":"The Four Golden Signals directly reflect user experience and system headroom."}]}
+/>

@@ -1,0 +1,22 @@
+{
+  "slug": "data-science-ml",
+  "title": "Data Science & Machine Learning",
+  "shortTitle": "Data Science & ML",
+  "description": "Master Python data science and practical machine learning: NumPy, Pandas, exploratory data analysis, feature engineering, scikit-learn models, evaluation metrics, and ML deployment.",
+  "track": "Data Science & ML",
+  "difficulty": "Intermediate",
+  "estimatedHours": 8,
+  "accentColor": "#d97706",
+  "prerequisites": [
+    "Python Fundamentals",
+    "SQL Essentials"
+  ],
+  "outcomes": [
+    "Clean, aggregate, and transform real-world tabular datasets with NumPy and Pandas",
+    "Prevent data leakage using scikit-learn Pipelines and proper train/validation/test splits",
+    "Train and tune regression, classification, tree-based, and clustering models",
+    "Evaluate models rigorously with Precision, Recall, F1, ROC-AUC, and RMSE"
+  ],
+  "featured": true,
+  "order": 32
+}

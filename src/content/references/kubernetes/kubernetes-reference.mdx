@@ -1,0 +1,20 @@
+---
+title: "Kubernetes & kubectl Quick Reference"
+category: "Kubernetes"
+syntax: "kubectl apply -f deploy.yaml && kubectl rollout status deploy/api"
+summary: "Essential kubectl commands, Deployment/Service YAML patterns, probes, HPA autoscaling, and troubleshooting workflows."
+browserSupport: "Kubernetes 1.29+ / Helm 3"
+---
+
+## Core Kubernetes Cheat Sheet
+
+| Concept | Syntax / Command |
+| :--- | :--- |
+| Apply manifest | `kubectl apply -f k8s/deployment.yaml` |
+| Inspect pods | `kubectl get pods -A -o wide` |
+| Stream pod logs | `kubectl logs -f deploy/devpath-api --tail=100` |
+| Debug failing pod | `kubectl describe pod <name>` |
+| Check rollout | `kubectl rollout status deploy/devpath-api` |
+| Instant rollback | `kubectl rollout undo deploy/devpath-api` |
+| Exec into container | `kubectl exec -it <pod> -- /bin/sh` |
+| Helm upgrade | `helm upgrade --install app ./chart -n prod` |

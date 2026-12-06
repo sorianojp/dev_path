@@ -1,0 +1,47 @@
+---
+title: "Readiness, Liveness & Startup Probes"
+description: "Readiness, Liveness & Startup Probes — hands-on lesson in Kubernetes & Site Reliability (SRE)."
+course: "kubernetes-sre"
+module: "Reliability"
+order: 5
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of Readiness, Liveness & Startup Probes"
+  - "Apply production-ready Kubernetes patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **Readiness, Liveness & Startup Probes** as part of **Kubernetes & Site Reliability (SRE)** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```yaml
+readinessProbe:
+  httpGet:
+    path: /api/health
+    port: 8787
+  periodSeconds: 5
+```
+
+<Callout type="tip" title="Production Tip">
+Readiness controls traffic routing; Liveness controls container restarts. Keep `/health` fast and lightweight.
+</Callout>
+
+## Key Takeaways
+
+- Keep **Readiness, Liveness & Startup Probes** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **Kubernetes Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"What happens when a Pod fails its `readinessProbe`?","options":["Kubernetes removes the Pod from Service endpoints until it recovers","Kubernetes deletes the entire Namespace","Kubernetes scales replicas to zero"],"answer":0,"explanation":"Failing readiness stops traffic from hitting an unready Pod without needlessly killing it."}]}
+/>

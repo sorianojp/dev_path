@@ -1,0 +1,44 @@
+---
+title: "The Testing Trophy & QA Strategy"
+description: "The Testing Trophy & QA Strategy — hands-on lesson in QA Automation & Testing Engineering."
+course: "qa-testing"
+module: "Foundations"
+order: 1
+durationMinutes: 8
+objectives:
+  - "Understand core concepts of The Testing Trophy & QA Strategy"
+  - "Apply production-ready QA & Testing patterns cleanly"
+  - "Verify understanding with the interactive check"
+hasPlayground: false
+---
+
+import Callout from '@/components/mdx/Callout.astro';
+import Quiz from '@/components/quiz/Quiz';
+
+## Overview
+
+In this lesson, you will master **The Testing Trophy & QA Strategy** as part of **QA Automation & Testing Engineering** and apply clean, production-grade patterns used by engineering teams.
+
+## Code Example
+
+```ts
+// Static checks (TS/ESLint) -> Unit -> Integration -> Critical E2E journeys
+expect(calculateDiscount(100, 20)).toBe(80);
+```
+
+<Callout type="tip" title="Production Tip">
+Spend the bulk of your test budget on integration tests and a lean set of critical-path E2E tests.
+</Callout>
+
+## Key Takeaways
+
+- Keep **The Testing Trophy & QA Strategy** explicit, readable, and easy to test in isolation.
+- Validate inputs and edge cases early before shipping changes to production.
+- Pair this lesson with the **QA & Testing Quick Reference** and final certification exam.
+
+## Quick Check
+
+<Quiz
+  client:visible
+  questions={[{"question":"Why should E2E browser tests focus on critical user journeys rather than every tiny edge case?","options":["E2E tests are slower and more expensive than unit/integration tests","Browsers cannot run more than 5 tests","Unit tests cannot test math"],"answer":0,"explanation":"Test edge-case logic fast in unit tests and reserve E2E for end-to-end signup, checkout, and core flows."}]}
+/>
