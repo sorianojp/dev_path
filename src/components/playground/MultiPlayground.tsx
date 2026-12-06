@@ -69,7 +69,7 @@ export default function MultiPlayground() {
   return (
     <div className="space-y-6">
       {/* Runtime Selector Pills */}
-      <div className="dp-card flex flex-wrap items-center gap-2 rounded-2xl p-2.5">
+      <div className="flex flex-wrap items-center gap-2">
         {RUNTIMES.map((rt) => {
           const isAct = rt.id === active;
           return (
@@ -80,7 +80,7 @@ export default function MultiPlayground() {
               className={`min-h-9 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition ${
                 isAct
                   ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
-                  : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
+                  : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]'
               }`}
             >
               {rt.label}
