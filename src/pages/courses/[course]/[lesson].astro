@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import AdSlot from '@/components/ads/AdSlot.astro';
 import LessonLayout from '@/layouts/LessonLayout.astro';
 import {
   getAllCoursesSorted,
@@ -78,4 +79,5 @@ const { Content, headings } = await render(lesson);
   nextLesson={nextLesson}
 >
   <Content />
+  <AdSlot slotKey="lessonBottom" />
 </LessonLayout>

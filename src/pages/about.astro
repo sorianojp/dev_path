@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About DevPath"
+  description="DevPath is a free, interactive software engineering learning platform with 30 structured tracks, 372 hands-on lessons, a 13-language browser playground, and verifiable certificates."
+>
+  <div class="mx-auto max-w-3xl px-5 py-14 sm:px-6 lg:px-8">
+    <div class="mb-10 border-b border-[var(--border)] pb-8">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+        About
+      </p>
+      <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+        Built to Make Software Engineering Accessible
+      </h1>
+      <p class="mt-3 text-base text-[var(--text-muted)]">
+        DevPath (<code>devpath.jpsoriano.dev</code>) is an independent, interactive computer science and software engineering learning platform created by <strong>John Paul Soriano</strong>.
+      </p>
+    </div>
+
+    <div class="space-y-8 text-[15px] leading-relaxed text-[var(--text-muted)]">
+      <section>
+        <h2 class="text-xl font-bold text-[var(--text)]">Our Mission</h2>
+        <p class="mt-2">
+          Learning to write real software should not require expensive bootcamps or jumping between hundreds of scattered video tutorials. DevPath brings structured curricula, concise written guides, live code execution, and hands-on projects together in one fast, browser-based platform that anyone can start using immediately with zero login required.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-[var(--text)]">What You Can Learn on DevPath</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li><strong>30 Structured Tracks &amp; 372 Interactive Lessons:</strong> Covering HTML, CSS, JavaScript, TypeScript, React, Next.js, Node.js, Python, SQL, PostgreSQL, PHP, Laravel, Go, Rust, C, C++, Java, C#, Flutter, Kotlin Android, Docker, Linux, Git, Cybersecurity, Cloud DevOps, System Design, DSA, and AI Engineering.</li>
+          <li><strong>13-Language Live Playground:</strong> Write and execute code directly in your browser with instant output and zero local setup.</li>
+          <li><strong>Practice &amp; Exam Prep:</strong> 36 interactive coding challenges, 8 portfolio projects, 4 mock interviews, 33 quick references, and exam flashcards.</li>
+          <li><strong>Verifiable Certificates:</strong> Pass any track's timed certification exam (80%+) to earn a certificate with a permanent public verification URL at <a href="/verify" class="font-medium text-[var(--accent)] hover:underline">/verify</a>.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-[var(--text)]">How DevPath Stays Free</h2>
+        <p class="mt-2">
+          All lessons, playgrounds, challenges, references, and certification exams on DevPath are free to access. To cover server, domain, and code-runner hosting costs, DevPath may display non-intrusive advertisements on lesson and reference pages while keeping active coding sandboxes and exams distraction-free.
+        </p>
+      </section>
+
+      <section class="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-6">
+        <h2 class="text-lg font-bold text-[var(--text)]">Start Learning</h2>
+        <p class="mt-2">
+          Ready to build? Explore all <a href="/courses" class="font-medium text-[var(--accent)] hover:underline">30 engineering tracks</a>, follow a <a href="/paths" class="font-medium text-[var(--accent)] hover:underline">career roadmap</a>, or reach out on our <a href="/contact" class="font-medium text-[var(--accent)] hover:underline">Contact page</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,4 +1,5 @@
 ---
+import AdSlot from '@/components/ads/AdSlot.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 
@@ -39,5 +40,7 @@ const { Content } = await render(entry);
     <div class="lesson-prose prose prose-slate mt-8 max-w-none dark:prose-invert">
       <Content />
     </div>
+
+    <AdSlot slotKey="referenceBottom" />
   </article>
 </BaseLayout>

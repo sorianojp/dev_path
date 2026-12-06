@@ -1,0 +1,39 @@
+---
+import { ADSENSE_CLIENT, AD_SLOTS, type AdSlotKey } from '@/lib/ads';
+
+interface Props {
+  slotKey: AdSlotKey;
+  className?: string;
+}
+
+const { slotKey, className = '' } = Astro.props;
+const slotId = AD_SLOTS[slotKey];
+const isConfigured = Boolean(ADSENSE_CLIENT && slotId);
+---
+
+{isConfigured && (
+  <aside
+    aria-label="Advertisement"
+    class:list={[
+      'my-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 text-center print:hidden',
+      className,
+    ]}
+  >
+    <p class="mb-2 text-[10px] font-semibold uppercase tracking-widest text-[var(--text-subtle)]">
+      Sponsored
+    </p>
+    <ins
+      class="adsbygoogle"
+      style="display:block"
+      data-ad-client={ADSENSE_CLIENT}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    />
+    <script is:inline>
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch {}
+    </script>
+  </aside>
+)}

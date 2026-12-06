@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import AccountStatusPill from '@/components/layout/AccountStatusPill';
 import FeedbackModal from '@/components/layout/FeedbackModal';
 import SearchModal from '@/components/layout/SearchModal.astro';
+import { ADSENSE_CLIENT } from '@/lib/ads';
 
 interface Props {
   title: string;
@@ -63,6 +64,13 @@ const currentPath = Astro.url.pathname;
       rel="stylesheet"
     />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {ADSENSE_CLIENT && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+        crossorigin="anonymous"
+      />
+    )}
   </head>
   <body class="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased selection:bg-[var(--accent-soft)] selection:text-[var(--accent)]">
     <a
@@ -321,6 +329,8 @@ const currentPath = Astro.url.pathname;
           <a href="/leaderboard" class="transition hover:text-white">Leaderboard</a>
           <a href="/profile" class="transition hover:text-white">Profiles</a>
           <a href="/verify" class="transition hover:text-white">Verify Certificate</a>
+          <a href="/about" class="transition hover:text-white">About</a>
+          <a href="/contact" class="transition hover:text-white">Contact</a>
           <a href="/privacy" class="transition hover:text-white">Privacy</a>
           <FeedbackModal client:idle />
         </div>
