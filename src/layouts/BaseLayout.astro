@@ -72,38 +72,126 @@ const currentPath = Astro.url.pathname;
       Skip to content
     </a>
 
-    <header class="sticky top-0 z-40 border-b border-[var(--border)]/50 bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur-md">
-      <div class="mx-auto flex h-14 max-w-[82rem] items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
-        <div class="flex items-center gap-8">
-          <a href="/" class="flex items-center gap-2 font-bold tracking-tight text-[var(--text)]">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-xs font-black text-white">
+    <header class="sticky top-0 z-40 bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[82rem] items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-7">
+          <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-[var(--text)]">
+            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--accent)] text-sm font-black text-white">
               DP
             </span>
-            <span class="text-[15px]">DevPath</span>
+            <span class="text-lg">DevPath</span>
           </a>
 
-          <nav aria-label="Primary" class="hidden items-center gap-6 md:flex">
-            {[
-              { href: '/courses', label: 'Courses' },
-              { href: '/paths', label: 'Paths' },
-              { href: '/reference', label: 'Reference' },
-              { href: '/practice', label: 'Practice' },
-              { href: '/flashcards', label: 'Flashcards' },
-              { href: '/playground', label: 'Playground' },
-              { href: '/progress', label: 'Progress' },
-            ].map((item) => (
-              <a
-                href={item.href}
-                class:list={[
-                  'text-[13.5px] transition',
-                  currentPath.startsWith(item.href)
-                    ? 'font-semibold text-[var(--text)]'
-                    : 'font-medium text-[var(--text-muted)] hover:text-[var(--text)]',
-                ]}
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
+            <a
+              href="/courses"
+              class:list={[
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition',
+                currentPath.startsWith('/courses')
+                  ? 'bg-[var(--bg-elevated)] font-semibold text-[var(--text)]'
+                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)]',
+              ]}
+            >
+              <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              <span>Courses</span>
+            </a>
+            <a
+              href="/paths"
+              class:list={[
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition',
+                currentPath.startsWith('/paths')
+                  ? 'bg-[var(--bg-elevated)] font-semibold text-[var(--text)]'
+                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)]',
+              ]}
+            >
+              <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="6" cy="19" r="3" />
+                <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                <circle cx="18" cy="5" r="3" />
+              </svg>
+              <span>Paths</span>
+            </a>
+            <a
+              href="/reference"
+              class:list={[
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition',
+                currentPath.startsWith('/reference')
+                  ? 'bg-[var(--bg-elevated)] font-semibold text-[var(--text)]'
+                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)]',
+              ]}
+            >
+              <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+              <span>Reference</span>
+            </a>
+            <a
+              href="/practice"
+              class:list={[
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition',
+                currentPath.startsWith('/practice')
+                  ? 'bg-[var(--bg-elevated)] font-semibold text-[var(--text)]'
+                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)]',
+              ]}
+            >
+              <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+              <span>Practice</span>
+            </a>
+            <a
+              href="/flashcards"
+              class:list={[
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition',
+                currentPath.startsWith('/flashcards')
+                  ? 'bg-[var(--bg-elevated)] font-semibold text-[var(--text)]'
+                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)]',
+              ]}
+            >
+              <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="6" width="16" height="12" rx="2" />
+                <path d="M6 2h14a2 2 0 0 1 2 2v12" />
+              </svg>
+              <span>Flashcards</span>
+            </a>
+            <a
+              href="/playground"
+              class:list={[
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition',
+                currentPath.startsWith('/playground')
+                  ? 'bg-[var(--bg-elevated)] font-semibold text-[var(--text)]'
+                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)]',
+              ]}
+            >
+              <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5" />
+                <line x1="12" y1="19" x2="20" y2="19" />
+              </svg>
+              <span>Playground</span>
+            </a>
+            <a
+              href="/progress"
+              class:list={[
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition',
+                currentPath.startsWith('/progress')
+                  ? 'bg-[var(--bg-elevated)] font-semibold text-[var(--text)]'
+                  : 'text-[var(--text-muted)] hover:bg-[var(--bg-muted)] hover:text-[var(--text)]',
+              ]}
+            >
+              <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+              <span>My Progress</span>
+            </a>
           </nav>
         </div>
 
@@ -113,14 +201,14 @@ const currentPath = Astro.url.pathname;
           <button
             type="button"
             data-open-search
-            class="flex h-8 items-center gap-2 rounded-full border border-[var(--border)]/70 bg-[var(--bg-elevated)] px-3 text-xs text-[var(--text-muted)] transition hover:text-[var(--text)]"
+            class="flex items-center gap-2 rounded-full bg-[var(--bg-elevated)] px-3.5 py-1.5 text-sm text-[var(--text-muted)] transition hover:text-[var(--text)]"
           >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
             <span class="hidden sm:inline">Search</span>
-            <kbd class="hidden text-[10px] font-medium opacity-70 sm:inline">
+            <kbd class="hidden rounded-full bg-[var(--bg-muted)] px-2 py-0.5 text-[11px] font-medium sm:inline">
               ⌘K
             </kbd>
           </button>
@@ -128,7 +216,7 @@ const currentPath = Astro.url.pathname;
           <button
             type="button"
             id="theme-toggle-btn"
-            class="flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-muted)] transition hover:bg-[var(--bg-muted)] hover:text-[var(--text)]"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--bg-elevated)] text-[var(--text-muted)] transition hover:text-[var(--text)]"
           >
             <span class="theme-icon-dark items-center">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -157,24 +245,56 @@ const currentPath = Astro.url.pathname;
             </summary>
             <nav
               aria-label="Mobile navigation"
-              class="absolute right-0 mt-2 w-44 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-1.5 shadow-lg"
+              class="absolute right-0 mt-2 w-48 rounded-2xl bg-[var(--bg-elevated)] p-2 shadow-lg"
             >
-              {[
-                { href: '/courses', label: 'Courses' },
-                { href: '/paths', label: 'Paths' },
-                { href: '/reference', label: 'Reference' },
-                { href: '/practice', label: 'Practice' },
-                { href: '/flashcards', label: 'Flashcards' },
-                { href: '/playground', label: 'Playground' },
-                { href: '/progress', label: 'Progress' },
-              ].map((item) => (
-                <a
-                  href={item.href}
-                  class="block rounded-lg px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]"
-                >
-                  {item.label}
-                </a>
-              ))}
+              <a href="/courses" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+                <span>Courses</span>
+              </a>
+              <a href="/paths" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="6" cy="19" r="3" />
+                  <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                  <circle cx="18" cy="5" r="3" />
+                </svg>
+                <span>Paths</span>
+              </a>
+              <a href="/reference" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+                <span>Reference</span>
+              </a>
+              <a href="/practice" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                </svg>
+                <span>Practice</span>
+              </a>
+              <a href="/flashcards" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="6" width="16" height="12" rx="2" />
+                  <path d="M6 2h14a2 2 0 0 1 2 2v12" />
+                </svg>
+                <span>Flashcards</span>
+              </a>
+              <a href="/playground" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+                <span>Playground</span>
+              </a>
+              <a href="/progress" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+                <span>My Progress</span>
+              </a>
             </nav>
           </details>
         </div>
