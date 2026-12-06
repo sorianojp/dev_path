@@ -155,39 +155,47 @@ export default function ProgressDashboard({ courses }: Props) {
             {earnedCertificates.map(({ course, exam }) => (
               <div
                 key={course.slug}
-                className="flex flex-col justify-between gap-4 rounded-3xl bg-[var(--success-soft)] p-6"
+                className="dp-card flex flex-col justify-between gap-4 rounded-2xl p-5"
               >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--success)]">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                       Verified · {exam?.bestScore}%
                     </span>
-                    <h3 className="mt-0.5 text-base font-bold text-[var(--text)]">{course.title}</h3>
-                    <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
-                      ID: {exam?.certificateId}
-                    </p>
+                    {exam?.certificateId && (
+                      <span className="rounded-md border border-[var(--border)] bg-[var(--bg-muted)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--text-subtle)]">
+                        {exam.certificateId}
+                      </span>
+                    )}
                   </div>
-                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+
+                  <h3 className="mt-3 text-lg font-extrabold tracking-tight text-[var(--text)]">
+                    {course.title}
+                  </h3>
+
+                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={`/courses/${course.slug}/exam`}
+                      className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 text-xs font-bold text-white transition hover:bg-[var(--accent-strong)]"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>Download Certificate</span>
+                    </a>
                     {exam?.certificateId && (
                       <a
                         href={`/verify?id=${encodeURIComponent(exam.certificateId)}`}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--bg-elevated)] px-4 py-3 text-sm font-semibold text-[var(--text)] hover:opacity-90"
+                        className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 text-xs font-semibold text-[var(--text)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
                       >
-                        <ShieldCheck className="h-4 w-4 text-[var(--success)]" />
+                        <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
                         <span>Verify</span>
                       </a>
                     )}
-                    <a
-                      href={`/courses/${course.slug}/exam`}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-2xl bg-[var(--success)] px-5 py-3 text-sm font-semibold text-white hover:opacity-90"
-                    >
-                      <Download className="h-4 w-4" />
-                      <span>Download</span>
-                    </a>
                   </div>
                 </div>
+
                 {exam?.certificateId && (
-                  <div className="border-t border-[var(--border)]/60 pt-3">
+                  <div className="border-t border-[var(--border)] pt-3.5">
                     <CertificateShareBar
                       certId={exam.certificateId}
                       courseTitle={course.title}
