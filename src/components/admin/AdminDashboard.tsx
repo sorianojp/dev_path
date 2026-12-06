@@ -131,6 +131,25 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const handleDeletePayment = async (payId: number, learnerName: string, referenceNo: string) => {
+    if (!window.confirm(`Delete payment record (${referenceNo}) for "${learnerName}"?`)) return;
+    setBusyAction(`pay:${payId}`);
+    try {
+      const res = await fetch(`${getApiBase()}/api/admin/payments/${payId}/delete`, {
+        method: 'POST',
+        headers: { 'X-Admin-Key': adminKey },
+      });
+      if (res.ok) {
+        await loadStats(adminKey);
+      } else {
+        const d = await res.json().catch(() => ({}));
+        setError(d.error || 'Failed to delete payment record.');
+      }
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
   const handleDeleteUser = async (userId: number, name: string, email: string) => {
     if (!window.confirm(`Delete account "${name}" (${email})? This cannot be undone.`)) return;
     setBusyAction(`user:${userId}`);
@@ -390,38 +409,47 @@ export default function AdminDashboard() {
                     </td>
                     <td className="py-3 pr-4 font-mono text-xs text-[var(--text-muted)]">{p.createdAt}</td>
                     <td className="py-3">
-                      {p.status === 'pending' ? (
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              await fetch(`${getApiBase()}/api/admin/payments/${p.id}/approve`, {
-                                method: 'POST',
-                                headers: { 'X-Admin-Key': adminKey },
-                              });
-                              void loadStats(adminKey);
-                            }}
-                            className="rounded-xl bg-[var(--success)] px-3 py-1.5 text-xs font-bold text-white hover:opacity-90"
-                          >
-                            Approve &amp; Unlock
-                          </button>
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              await fetch(`${getApiBase()}/api/admin/payments/${p.id}/reject`, {
-                                method: 'POST',
-                                headers: { 'X-Admin-Key': adminKey },
-                              });
-                              void loadStats(adminKey);
-                            }}
-                            className="rounded-xl bg-[var(--bg-muted)] px-3 py-1.5 text-xs font-semibold text-rose-500 hover:opacity-85"
-                          >
-                            Reject
-                          </button>
-                        </div>
-                      ) : (
-                        <span className="text-xs text-[var(--text-subtle)]">Done</span>
-                      )}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {p.status === 'pending' && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                await fetch(`${getApiBase()}/api/admin/payments/${p.id}/approve`, {
+                                  method: 'POST',
+                                  headers: { 'X-Admin-Key': adminKey },
+                                });
+                                void loadStats(adminKey);
+                              }}
+                              className="rounded-xl bg-[var(--success)] px-3 py-1.5 text-xs font-bold text-white hover:opacity-90"
+                            >
+                              Approve &amp; Unlock
+                            </button>
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                await fetch(`${getApiBase()}/api/admin/payments/${p.id}/reject`, {
+                                  method: 'POST',
+                                  headers: { 'X-Admin-Key': adminKey },
+                                });
+                                void loadStats(adminKey);
+                              }}
+                              className="rounded-xl bg-[var(--bg-muted)] px-3 py-1.5 text-xs font-semibold text-rose-500 hover:opacity-85"
+                            >
+                              Reject
+                            </button>
+                          </>
+                        )}
+                        <button
+                          type="button"
+                          disabled={busyAction === `pay:${p.id}`}
+                          onClick={() => void handleDeletePayment(p.id, p.learnerName, p.referenceNo)}
+                          className="inline-flex items-center gap-1 rounded-xl bg-[var(--bg-muted)] px-3 py-1.5 text-xs font-semibold text-rose-500 transition hover:bg-rose-500/15 disabled:opacity-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          <span>{busyAction === `pay:${p.id}` ? 'Deleting...' : 'Delete'}</span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
