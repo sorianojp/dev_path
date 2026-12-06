@@ -5,6 +5,7 @@ import {
   Briefcase,
   CheckCircle2,
   Cpu,
+  CreditCard,
   Download,
   ExternalLink,
   Globe,
@@ -164,6 +165,8 @@ export default function StoreCatalog() {
   const [gcashQrUrl, setGcashQrUrl] = useState('/qr/gcash-qr.jpg');
   const [mayaNumber, setMayaNumber] = useState('09273600035');
   const [mayaQrUrl, setMayaQrUrl] = useState('/qr/maya-qr.jpg');
+  const [dodoEnabled, setDodoEnabled] = useState(false);
+  const [startingDodoSlug, setStartingDodoSlug] = useState<string | null>(null);
 
   const [selectedProduct, setSelectedProduct] = useState<ProductMeta | null>(null);
   const [buyerName, setBuyerName] = useState('');
@@ -196,11 +199,13 @@ export default function StoreCatalog() {
         if (data.gcashQrUrl) setGcashQrUrl(data.gcashQrUrl);
         if (data.mayaNumber) setMayaNumber(data.mayaNumber);
         if (data.mayaQrUrl) setMayaQrUrl(data.mayaQrUrl);
+        setDodoEnabled(Boolean(data.dodoEnabled));
       })
       .catch(() => {});
 
     try {
-      const savedCode = window.localStorage.getItem(RECENT_ORDER_KEY);
+      const urlOrder = new URLSearchParams(window.location.search).get('order');
+      const savedCode = urlOrder || window.localStorage.getItem(RECENT_ORDER_KEY);
       if (savedCode) {
         setLookupCode(savedCode);
         void checkOrder(savedCode);
@@ -233,6 +238,40 @@ export default function StoreCatalog() {
       setLookupError('Could not check order status. Please try again.');
     } finally {
       setCheckingOrder(false);
+    }
+  };
+
+  const handleDodoStoreCheckout = async (prod: ProductMeta) => {
+    setStartingDodoSlug(prod.slug);
+    setLookupError('');
+    try {
+      const session = getCloudSession();
+      const res = await fetch(`${apiBase}/api/store/dodo-checkout`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productSlug: prod.slug,
+          buyerName: buyerName.trim() || session?.user?.name || 'DevPath Learner',
+          email: email.trim() || session?.user?.email || '',
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.checkoutUrl) {
+        if (data.orderCode) {
+          try {
+            window.localStorage.setItem(RECENT_ORDER_KEY, data.orderCode);
+          } catch {
+            // ignore
+          }
+        }
+        window.location.href = data.checkoutUrl;
+        return;
+      }
+      setLookupError(data.error || 'Could not launch instant card checkout.');
+    } catch {
+      setLookupError('Network error starting checkout. Please try again.');
+    } finally {
+      setStartingDodoSlug(null);
     }
   };
 
@@ -407,21 +446,38 @@ export default function StoreCatalog() {
                 </ul>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedProduct(prod);
-                  setFormError('');
-                }}
-                className={`mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition ${
-                  featured
-                    ? 'bg-[var(--accent)] text-white hover:bg-[var(--accent-strong)]'
-                    : 'border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
-                }`}
-              >
-                <ShoppingBag className="h-4 w-4" />
-                <span>Get via GCash / Maya (₱{prod.pricePhp})</span>
-              </button>
+              <div className="mt-6 space-y-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedProduct(prod);
+                    setFormError('');
+                  }}
+                  className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition ${
+                    featured
+                      ? 'bg-[var(--accent)] text-white hover:bg-[var(--accent-strong)]'
+                      : 'border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
+                  }`}
+                >
+                  <ShoppingBag className="h-4 w-4" />
+                  <span>Get via GCash / Maya (₱{prod.pricePhp})</span>
+                </button>
+                {dodoEnabled && (
+                  <button
+                    type="button"
+                    disabled={startingDodoSlug === prod.slug}
+                    onClick={() => void handleDodoStoreCheckout(prod)}
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-xs font-bold text-[var(--text-muted)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-60"
+                  >
+                    <CreditCard className="h-4 w-4" />
+                    <span>
+                      {startingDodoSlug === prod.slug
+                        ? 'Opening Checkout...'
+                        : `Instant Card / Pay ($${prod.priceUsd})`}
+                    </span>
+                  </button>
+                )}
+              </div>
             </article>
           );
         })}
