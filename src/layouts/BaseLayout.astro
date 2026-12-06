@@ -103,6 +103,7 @@ const currentPath = Astro.url.pathname;
               { href: '/practice', label: 'Practice' },
               { href: '/flashcards', label: 'Flashcards' },
               { href: '/playground', label: 'Playground' },
+              { href: '/store', label: 'Store' },
               { href: '/progress', label: 'Progress' },
             ].map((item) => {
               const active = currentPath.startsWith(item.href);
@@ -208,6 +209,14 @@ const currentPath = Astro.url.pathname;
                   <path d="M6 2h14a2 2 0 0 1 2 2v12" />
                 </svg>
                 <span>Flashcards</span>
+              </a>
+              <a href="/store" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
+                <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                  <path d="M3 6h18" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                <span>Store</span>
               </a>
               <a href="/playground" class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--bg-muted)]">
                 <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

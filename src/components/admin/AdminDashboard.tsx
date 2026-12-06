@@ -121,6 +121,21 @@ export default function AdminDashboard() {
   const [adminKey, setAdminKey] = useState('');
   const [inputKey, setInputKey] = useState('');
   const [stats, setStats] = useState<AdminStats | null>(null);
+  const [storeOrders, setStoreOrders] = useState<
+    Array<{
+      id: number;
+      order_code: string;
+      product_slug: string;
+      product_title: string;
+      buyer_name: string;
+      email: string;
+      method: string;
+      amount_php: number;
+      reference_no: string;
+      status: string;
+      created_at: string;
+    }>
+  >([]);
   const [accountQuery, setAccountQuery] = useState('');
   const [certQuery, setCertQuery] = useState('');
   const [paymentsPage, setPaymentsPage] = useState(1);
@@ -130,6 +145,29 @@ export default function AdminDashboard() {
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleStoreOrderAction = async (
+    orderId: number,
+    action: 'approve' | 'reject' | 'delete',
+    label: string
+  ) => {
+    if (action === 'delete' && !window.confirm(`Delete store order ${label}?`)) return;
+    setBusyAction(`store:${orderId}`);
+    try {
+      const res = await fetch(`${getApiBase()}/api/admin/store-orders/${orderId}/${action}`, {
+        method: 'POST',
+        headers: { 'X-Admin-Key': adminKey },
+      });
+      if (res.ok) {
+        await loadStats(adminKey);
+      } else {
+        const d = await res.json().catch(() => ({}));
+        setError(d.error || `Failed to ${action} store order.`);
+      }
+    } finally {
+      setBusyAction(null);
+    }
+  };
 
   const handleDeletePayment = async (payId: number, learnerName: string, referenceNo: string) => {
     if (!window.confirm(`Delete payment record (${referenceNo}) for "${learnerName}"?`)) return;
@@ -209,6 +247,17 @@ export default function AdminDashboard() {
         setStats(data as AdminStats);
         setAdminKey(trimmed);
         sessionStorage.setItem(ADMIN_SESSION_KEY, trimmed);
+        try {
+          const sRes = await fetch(`${getApiBase()}/api/admin/store-orders`, {
+            headers: { 'X-Admin-Key': trimmed },
+          });
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            setStoreOrders(Array.isArray(sData.orders) ? sData.orders : []);
+          }
+        } catch {
+          // ignore store orders fetch error
+        }
       }
     } catch {
       setError('Could not reach DevPath Analytics API.');
@@ -531,6 +580,99 @@ export default function AdminDashboard() {
             </ul>
           )}
         </div>
+      </div>
+
+      {/* Store Orders (GCash / Maya) */}
+      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-base font-extrabold text-[var(--text)]">
+            DevPath Store Orders ({storeOrders.length})
+          </h2>
+          <span className="font-mono text-xs text-[var(--text-subtle)]">
+            Pending: {storeOrders.filter((o) => o.status === 'pending').length}
+          </span>
+        </div>
+        {storeOrders.length === 0 ? (
+          <p className="mt-4 text-sm text-[var(--text-muted)]">No store orders yet.</p>
+        ) : (
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--text-subtle)]">
+                  <th className="py-2 pr-3">Order</th>
+                  <th className="py-2 pr-3">Buyer</th>
+                  <th className="py-2 pr-3">Product</th>
+                  <th className="py-2 pr-3">Ref #</th>
+                  <th className="py-2 pr-3">Status</th>
+                  <th className="py-2 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)]">
+                {storeOrders.map((o) => (
+                  <tr key={o.id}>
+                    <td className="py-2.5 pr-3 font-mono font-bold text-[var(--accent)]">
+                      {o.order_code}
+                      <div className="text-[10px] font-normal text-[var(--text-subtle)]">
+                        ₱{o.amount_php} · {o.method.toUpperCase()}
+                      </div>
+                    </td>
+                    <td className="py-2.5 pr-3">
+                      <div className="font-semibold text-[var(--text)]">{o.buyer_name}</div>
+                      {o.email && <div className="text-[11px] text-[var(--text-muted)]">{o.email}</div>}
+                    </td>
+                    <td className="py-2.5 pr-3 text-[var(--text)]">{o.product_title}</td>
+                    <td className="py-2.5 pr-3 font-mono text-[var(--text)]">{o.reference_no}</td>
+                    <td className="py-2.5 pr-3">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                          o.status === 'approved'
+                            ? 'bg-[var(--success-soft)] text-[var(--success)]'
+                            : o.status === 'rejected'
+                            ? 'bg-[var(--danger-soft)] text-[var(--danger)]'
+                            : 'bg-[var(--warning-soft)] text-[var(--warning)]'
+                        }`}
+                      >
+                        {o.status}
+                      </span>
+                    </td>
+                    <td className="py-2.5 text-right">
+                      <div className="inline-flex items-center gap-1.5">
+                        {o.status !== 'approved' && (
+                          <button
+                            type="button"
+                            disabled={busyAction === `store:${o.id}`}
+                            onClick={() => void handleStoreOrderAction(o.id, 'approve', o.order_code)}
+                            className="rounded-lg bg-[var(--success)] px-2.5 py-1 text-[11px] font-bold text-white hover:opacity-90 disabled:opacity-50"
+                          >
+                            Approve
+                          </button>
+                        )}
+                        {o.status === 'pending' && (
+                          <button
+                            type="button"
+                            disabled={busyAction === `store:${o.id}`}
+                            onClick={() => void handleStoreOrderAction(o.id, 'reject', o.order_code)}
+                            className="rounded-lg bg-[var(--bg-muted)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)] hover:text-[var(--danger)] disabled:opacity-50"
+                          >
+                            Reject
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          disabled={busyAction === `store:${o.id}`}
+                          onClick={() => void handleStoreOrderAction(o.id, 'delete', o.order_code)}
+                          className="rounded-lg bg-[var(--danger-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--danger)] hover:opacity-85 disabled:opacity-50"
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       {/* Registered Learner Accounts */}
