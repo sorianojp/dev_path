@@ -4,8 +4,11 @@ import {
   BookOpen,
   Briefcase,
   CheckCircle2,
+  Cpu,
   Download,
   ExternalLink,
+  Globe,
+  Layout,
   RefreshCw,
   Search,
   ShieldCheck,
@@ -81,6 +84,60 @@ const PRODUCTS: ProductMeta[] = [
       'Clean ATS-friendly Software Engineer Resume templates (HTML Print-to-PDF + Markdown)',
       'LinkedIn & GitHub portfolio checklist + recruiter cold-outreach scripts',
       'Remote & 6-digit salary negotiation email templates',
+    ],
+  },
+  {
+    slug: 'minimalist-portfolio',
+    title: 'Minimalist Dev Portfolio Template',
+    tagline: 'Zero-dependency dark/light architectural developer portfolio with a 5-minute free deploy guide.',
+    badge: 'Portfolio',
+    pricePhp: 199,
+    priceUsd: 7,
+    comparePhp: 499,
+    grantsPro: false,
+    hasDownload: true,
+    formatLabel: 'ZIP (HTML Template + A4 Guide)',
+    highlights: [
+      'Clean architectural-tech design with built-in dark & light mode toggle',
+      'Dedicated Verified DevPath Certificates & Featured Projects sections',
+      'Single-file HTML/CSS with zero build tools required, 100 Lighthouse ready',
+      'A4 5-minute deploy guide for free Cloudflare Pages & GitHub Pages hosting',
+    ],
+  },
+  {
+    slug: 'ai-coding-vault',
+    title: 'AI Coding Workflow & AGENTS.md Vault',
+    tagline: 'Battle-tested engineering prompts and drop-in AGENTS.md rules to ship 3x faster with AI.',
+    badge: 'AI Workflow',
+    pricePhp: 149,
+    priceUsd: 5,
+    comparePhp: 399,
+    grantsPro: false,
+    hasDownload: true,
+    formatLabel: 'ZIP (A4 Playbook + 4 Rules Files)',
+    highlights: [
+      'A4 Engineering Playbook PDF: spec-first planning, debugging, SQL & security prompts',
+      '4 ready-to-drop AGENTS.md / CLAUDE.md files (Web, Laravel, Python AI, Flutter)',
+      'Works with Claude, Gemini, Cursor, and Antigravity',
+      'Prevent spaghetti code and enforce automated tests on every AI session',
+    ],
+  },
+  {
+    slug: 'remote-freelance-kit',
+    title: 'Remote & Freelance Dev Starter Kit',
+    tagline: 'Global USD pricing benchmarks, winning proposals, milestone contract, and A4 invoice template.',
+    badge: 'Freelance Kit',
+    pricePhp: 249,
+    priceUsd: 9,
+    comparePhp: 599,
+    grantsPro: false,
+    hasDownload: true,
+    formatLabel: 'ZIP (A4 Playbook + 3 Templates)',
+    highlights: [
+      'PH-to-Global USD hourly, fixed-project, and monthly retainer rate guide',
+      'A4 print-ready USD/PHP Freelance Developer Invoice HTML template',
+      'High-converting 1-page client proposal & discovery call questions',
+      'Simple milestone-based freelance service agreement template',
     ],
   },
 ];
@@ -223,6 +280,9 @@ export default function StoreCatalog() {
   const getProductIcon = (slug: string) => {
     if (slug === 'all-access-cert-pass') return Award;
     if (slug === 'cheatsheet-bundle') return BookOpen;
+    if (slug === 'minimalist-portfolio') return Layout;
+    if (slug === 'ai-coding-vault') return Cpu;
+    if (slug === 'remote-freelance-kit') return Globe;
     return Briefcase;
   };
 
