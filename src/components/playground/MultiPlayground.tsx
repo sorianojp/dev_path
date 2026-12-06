@@ -21,6 +21,8 @@ type RuntimeId =
   | 'cpp'
   | 'java'
   | 'csharp'
+  | 'go'
+  | 'rust'
   | 'bash'
   | 'git';
 
@@ -34,6 +36,8 @@ const RUNTIMES: Array<{ id: RuntimeId; label: string; group: string }> = [
   { id: 'ts', label: 'TypeScript', group: 'Live API' },
   { id: 'node', label: 'Node.js 20', group: 'Live API' },
   { id: 'qa', label: 'QA Assertions', group: 'Live API' },
+  { id: 'go', label: 'Go 1.22', group: 'Live API' },
+  { id: 'rust', label: 'Rust 1.85', group: 'Live API' },
   { id: 'c', label: 'C11', group: 'Live API' },
   { id: 'cpp', label: 'C++20', group: 'Live API' },
   { id: 'java', label: 'Java 21', group: 'Live API' },
@@ -345,6 +349,39 @@ assert.equal(applyDiscount(499, 20), 399);
 assert.throws(() => applyDiscount(-10, 10), /Invalid input/);
 console.log('PASS: 2/2 QA assertions succeeded');`}
           expectedOutput={`PASS: 2/2 QA assertions succeeded`}
+        />
+      )}
+
+      {active === 'go' && (
+        <CodeLab
+          title="main.go (Go 1.22)"
+          language="go"
+          height={340}
+          code={`package main
+
+import (
+	"fmt"
+	"strings"
+)
+
+func main() {
+	tracks := []string{"Go", "PostgreSQL", "Docker", "Kubernetes"}
+	fmt.Println("Backend Stack:", strings.Join(tracks, " -> "))
+}`}
+          expectedOutput={`Backend Stack: Go -> PostgreSQL -> Docker -> Kubernetes`}
+        />
+      )}
+
+      {active === 'rust' && (
+        <CodeLab
+          title="main.rs (Rust 1.85)"
+          language="rust"
+          height={340}
+          code={`fn main() {
+    let tracks = ["Rust", "C++", "Systems", "WebAssembly"];
+    println!("Fearless Stack: {}", tracks.join(" -> "));
+}`}
+          expectedOutput={`Fearless Stack: Rust -> C++ -> Systems -> WebAssembly`}
         />
       )}
 

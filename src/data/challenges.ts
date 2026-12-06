@@ -8,7 +8,9 @@ export type ChallengeLang =
   | 'cpp'
   | 'java'
   | 'csharp'
-  | 'bash';
+  | 'bash'
+  | 'go'
+  | 'rust';
 
 export interface PracticeChallenge {
   id: string;
@@ -787,5 +789,83 @@ console.log("Valid: 0");`,
 // TODO: print readiness summary
 console.log("Healthy: 0/4 | Rollout: DEGRADED");`,
     expectedStdout: `Healthy: 2/4 | Rollout: DEGRADED`,
+  },
+  {
+    id: 'go-slice-sum',
+    title: 'Sum Even Numbers in a Slice (Go)',
+    difficulty: 'Easy',
+    language: 'go',
+    topic: 'Go Slices & Loops',
+    prompt:
+      'Loop through []int{3, 4, 7, 10, 12, 15} and print the sum of only the even numbers ("Sum: 26").',
+    hint: 'Use for _, n := range nums { if n%2 == 0 { total += n } } and fmt.Printf("Sum: %d\\n", total).',
+    starterCode: `package main
+import "fmt"
+func main() {
+    nums := []int{3, 4, 7, 10, 12, 15}
+    total := 0
+    // TODO: sum even numbers in nums
+    _ = nums
+    fmt.Printf("Sum: %d\\n", total)
+}`,
+    expectedStdout: `Sum: 26`,
+  },
+  {
+    id: 'go-word-freq',
+    title: 'Word Frequency Map (Go)',
+    difficulty: 'Medium',
+    language: 'go',
+    topic: 'Go Maps',
+    prompt:
+      'Count occurrences of ["go", "rust", "go", "sql", "go"] in a map[string]int and print "go=3 rust=1 sql=1".',
+    hint: 'Increment counts[w]++ in a loop, then fmt.Printf("go=%d rust=%d sql=%d\\n", counts["go"], counts["rust"], counts["sql"]).',
+    starterCode: `package main
+import "fmt"
+func main() {
+    words := []string{"go", "rust", "go", "sql", "go"}
+    counts := map[string]int{}
+    // TODO: count words
+    _ = words
+    fmt.Printf("go=%d rust=%d sql=%d\\n", counts["go"], counts["rust"], counts["sql"])
+}`,
+    expectedStdout: `go=3 rust=1 sql=1`,
+  },
+  {
+    id: 'rust-vec-filter',
+    title: 'Filter & Sum Scores (Rust)',
+    difficulty: 'Easy',
+    language: 'rust',
+    topic: 'Rust Iterators',
+    prompt:
+      'Given vec![72, 85, 91, 64, 98], sum all passing scores (>= 80) using iterators and print "Passing Sum: 274".',
+    hint: 'Use scores.iter().filter(|&&s| s >= 80).sum::<i32>().',
+    starterCode: `fn main() {
+    let scores = vec![72, 85, 91, 64, 98];
+    let total: i32 = 0; // TODO: filter >= 80 and sum
+    let _ = scores;
+    println!("Passing Sum: {}", total);
+}`,
+    expectedStdout: `Passing Sum: 274`,
+  },
+  {
+    id: 'rust-option-match',
+    title: 'Safe Division With Option (Rust)',
+    difficulty: 'Medium',
+    language: 'rust',
+    topic: 'Rust Ownership & Option',
+    prompt:
+      'Implement safe_div(a: i32, b: i32) -> Option<i32> returning None when b == 0, else Some(a / b). Print "20 | None" for (100, 5) and (10, 0).',
+    hint: 'Return if b == 0 { None } else { Some(a / b) } and format with match.',
+    starterCode: `fn safe_div(a: i32, b: i32) -> Option<i32> {
+    // TODO: return None if b == 0 else Some(a / b)
+    let _ = (a, b);
+    None
+}
+fn main() {
+    let r1 = match safe_div(100, 5) { Some(v) => v.to_string(), None => "None".into() };
+    let r2 = match safe_div(10, 0) { Some(v) => v.to_string(), None => "None".into() };
+    println!("{} | {}", r1, r2);
+}`,
+    expectedStdout: `20 | None`,
   },
 ];

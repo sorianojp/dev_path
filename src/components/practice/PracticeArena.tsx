@@ -39,6 +39,8 @@ const LANG_META: Record<ChallengeLang, { label: string; badge: string }> = {
   cpp: { label: 'C++20', badge: 'bg-blue-600' },
   java: { label: 'Java 21', badge: 'bg-amber-600' },
   csharp: { label: 'C#', badge: 'bg-purple-600' },
+  go: { label: 'Go 1.22', badge: 'bg-cyan-600' },
+  rust: { label: 'Rust', badge: 'bg-orange-700' },
   bash: { label: 'Bash', badge: 'bg-zinc-700' },
 };
 
