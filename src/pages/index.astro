@@ -81,42 +81,92 @@ const siteJsonLd = {
   description="Learn web development, backend, systems programming, DevOps, and algorithms with structured guides, live code sandboxes, and free verifiable certificates."
   jsonLd={siteJsonLd}
 >
-  <!-- Hero -->
+  <!-- Hero (jpsoriano.dev Architectural Split + Impact Bento Card) -->
   <section>
-    <div class="mx-auto max-w-[82rem] px-5 pt-8 pb-8 sm:px-6 sm:pt-10 sm:pb-10 lg:px-8">
-      <div class="max-w-3xl">
-        <h1 class="text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-6xl">
-          <span class="font-normal text-[var(--text-muted)]">Learn modern</span> software engineering{' '}
-          <span class="font-normal text-[var(--text-muted)]">by</span>{' '}
-          <span class="text-[var(--accent)]">building live</span>.
-        </h1>
-        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-muted)]">
-          Master <strong>Web, Backend, Systems (C/C++/Java/C#), DevOps, and DSA</strong> with structured
-          learning paths, instant live code playgrounds, and free verifiable certificates.
-        </p>
+    <div class="mx-auto max-w-[82rem] px-5 pt-10 pb-10 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--accent)]">
+            <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+            <span>30 Engineering Tracks · 100% Free to Learn</span>
+          </div>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="/courses"
-            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] px-7 py-3.5 text-base font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[var(--accent-strong)] active:scale-[0.98]"
-          >
-            <span>Browse All Courses</span>
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </a>
-          <a
-            href="/playground"
-            class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--bg-muted)] px-7 py-3.5 text-base font-semibold text-[var(--text)] transition hover:-translate-y-0.5 hover:bg-[var(--bg-elevated)] active:scale-[0.98]"
-          >
-            <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="4 17 10 11 4 5" />
-              <line x1="12" y1="19" x2="20" y2="19" />
-            </svg>
-            <span>Open Live Playground</span>
-          </a>
+          <h1 class="mt-5 text-4xl font-extrabold tracking-tight text-[var(--text)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+            Learn modern software engineering by{' '}
+            <span class="text-[var(--accent)]">building live</span><span class="text-[var(--accent)]">.</span>
+          </h1>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+            Master <strong>Web, Backend, Systems, Cloud DevOps, AI, and DSA</strong> with structured
+            learning paths, an instant 13-language browser playground, and verifiable certificates.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="/courses"
+              class="inline-flex h-12 items-center justify-center gap-2 rounded-[12px] bg-[var(--accent)] px-6 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[var(--accent-strong)] active:scale-[0.98]"
+            >
+              <span>Browse All Courses</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="/playground"
+              class="inline-flex h-12 items-center justify-center gap-2 rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-card)] px-6 text-sm font-semibold text-[var(--text)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[var(--accent-border)] active:scale-[0.98]"
+            >
+              <svg class="h-4 w-4 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5" />
+                <line x1="12" y1="19" x2="20" y2="19" />
+              </svg>
+              <span>Open Live Playground</span>
+            </a>
+          </div>
         </div>
+
+        <!-- Architectural Impact Bento Card -->
+        <aside class="dp-card rounded-[20px] p-6 lg:col-span-5" aria-label="Platform highlights">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-4">
+            <div>
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+                DevPath Platform
+              </p>
+              <p class="mt-0.5 text-sm font-bold text-[var(--text)]">
+                Zero setup. Code right in your browser.
+              </p>
+            </div>
+            <span class="rounded-full border border-[var(--border)] bg-[var(--bg-muted)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--text-muted)]">
+              v2026
+            </span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-3.5">
+            <div class="rounded-[14px] border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
+              <div class="text-2xl font-extrabold tracking-tight text-[var(--text)]">{courseCards.length}</div>
+              <div class="mt-0.5 text-xs font-medium text-[var(--text-muted)]">Full Career Tracks</div>
+            </div>
+            <div class="rounded-[14px] border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
+              <div class="text-2xl font-extrabold tracking-tight text-[var(--text)]">372</div>
+              <div class="mt-0.5 text-xs font-medium text-[var(--text-muted)]">Interactive Lessons</div>
+            </div>
+            <div class="rounded-[14px] border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
+              <div class="text-2xl font-extrabold tracking-tight text-[var(--accent)]">13</div>
+              <div class="mt-0.5 text-xs font-medium text-[var(--text-muted)]">Browser Languages</div>
+            </div>
+            <div class="rounded-[14px] border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
+              <div class="text-2xl font-extrabold tracking-tight text-[var(--text)]">450+</div>
+              <div class="mt-0.5 text-xs font-medium text-[var(--text-muted)]">Exam Questions</div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2 border-t border-[var(--border)] pt-4">
+            {['React & Next.js', 'Python & AI', 'Laravel & SQL', 'Rust & Go', 'Docker & Cloud'].map((tag) => (
+              <span class="rounded-lg border border-[var(--border)] bg-[var(--bg-muted)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-muted)]">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -160,26 +210,22 @@ const siteJsonLd = {
         ))}
       </div>
 
-      <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {courseCards.map(({ course, category, lessonRefs }) => (
           <article
             data-home-card
             data-category={category}
-            class="flex flex-col justify-between rounded-3xl bg-[var(--bg-elevated)] p-7 transition hover:-translate-y-0.5"
+            class="dp-card flex flex-col justify-between rounded-[20px] p-6"
           >
             <div>
               <div class="flex items-start justify-between gap-3">
                 <TrackIcon track={course.data.track} size="md" />
-                <span class="inline-flex items-center gap-1 rounded-full bg-[var(--bg-muted)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)]">
-                  <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
+                <span class="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-muted)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-muted)]">
                   {course.data.difficulty} · ~{course.data.estimatedHours}h
                 </span>
               </div>
 
-              <h3 class="mt-4 text-xl font-bold text-[var(--text)]">
+              <h3 class="mt-4 text-lg font-bold tracking-tight text-[var(--text)]">
                 <a href={`/courses/${course.data.slug}`} class="hover:text-[var(--accent)]">
                   {course.data.title}
                 </a>
@@ -220,16 +266,16 @@ const siteJsonLd = {
         {CAREER_PATHS.map((path) => (
           <a
             href="/paths"
-            class="flex flex-col justify-between rounded-3xl bg-[var(--bg-elevated)] p-6 transition hover:-translate-y-0.5"
+            class="dp-card flex flex-col justify-between rounded-[20px] p-6"
           >
             <div>
               <span
-                class="inline-block rounded-full px-3 py-0.5 text-[11px] font-bold text-white"
-                style={`background-color: ${path.accentColor}`}
+                class="inline-block rounded-full border border-[var(--border)] bg-[var(--bg-muted)] px-3 py-0.5 font-mono text-[11px] font-semibold"
+                style={`color: ${path.accentColor}`}
               >
                 {path.tagline}
               </span>
-              <h3 class="mt-3 text-lg font-bold text-[var(--text)]">{path.title}</h3>
+              <h3 class="mt-3 text-lg font-bold tracking-tight text-[var(--text)]">{path.title}</h3>
               <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">{path.description}</p>
             </div>
             <span class="mt-5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)]">

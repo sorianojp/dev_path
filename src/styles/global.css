@@ -11,30 +11,35 @@
     color-scheme: light;
   }
 
-  /* AppBuildersPH-inspired tonal hierarchy: soft canvas + crisp elevated surfaces, minimal borders */
-  --bg: light-dark(#f5f5f5, #0b0f14);
-  --bg-subtle: light-dark(#ffffff, #131922);
-  --bg-elevated: light-dark(#ffffff, #141b25);
-  --bg-muted: light-dark(#ececec, #1d2532);
-  --border: light-dark(rgba(15, 23, 42, 0.07), rgba(255, 255, 255, 0.08));
-  --border-strong: light-dark(rgba(15, 23, 42, 0.12), rgba(255, 255, 255, 0.14));
-  --text: light-dark(#0f172a, #f1f5f9);
-  --text-muted: light-dark(#52606d, #94a3b8);
-  --text-subtle: light-dark(#7b8794, #64748b);
+  /* Unified jpsoriano.dev Architectural Tech Palette (Light + Dark) */
+  --bg: light-dark(#fafaf9, #09090b);
+  --bg-subtle: light-dark(#ffffff, #111114);
+  --bg-elevated: light-dark(#ffffff, #121216);
+  --bg-card: light-dark(rgba(255, 255, 255, 0.88), rgba(24, 24, 27, 0.72));
+  --bg-muted: light-dark(#f1f1ef, #1c1c21);
+  --border: light-dark(rgba(9, 9, 11, 0.09), rgba(255, 255, 255, 0.08));
+  --border-strong: light-dark(rgba(9, 9, 11, 0.16), rgba(255, 255, 255, 0.15));
+  --text: light-dark(#09090b, #fafafa);
+  --text-muted: light-dark(#52525b, #a1a1aa);
+  --text-subtle: light-dark(#71717a, #71717a);
   --accent: light-dark(#2563eb, #60a5fa);
   --accent-strong: light-dark(#1d4ed8, #3b82f6);
-  --accent-soft: light-dark(#eaf2ff, #16243d);
+  --accent-soft: light-dark(rgba(37, 99, 235, 0.1), rgba(59, 130, 246, 0.14));
+  --accent-border: light-dark(rgba(37, 99, 235, 0.28), rgba(59, 130, 246, 0.32));
+  --grid-line: light-dark(rgba(9, 9, 11, 0.035), rgba(255, 255, 255, 0.03));
+  --glow-color: light-dark(rgba(37, 99, 235, 0.11), rgba(59, 130, 246, 0.16));
+  --card-shadow: light-dark(0 18px 38px -24px rgba(9, 9, 11, 0.14), 0 20px 45px -20px rgba(0, 0, 0, 0.65));
   --success: light-dark(#15803d, #4ade80);
-  --success-soft: light-dark(#e7f7ed, #0b2919);
+  --success-soft: light-dark(#e7f7ed, rgba(74, 222, 128, 0.12));
   --warning: light-dark(#b45309, #fbbf24);
-  --warning-soft: light-dark(#fef3c7, #332208);
+  --warning-soft: light-dark(#fef3c7, rgba(251, 191, 36, 0.14));
   --danger: light-dark(#b91c1c, #f87171);
-  --danger-soft: light-dark(#fee2e2, #331015);
+  --danger-soft: light-dark(#fee2e2, rgba(248, 113, 113, 0.14));
 }
 
 @layer base {
   html {
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg);
     color: var(--text);
     scroll-behavior: smooth;
@@ -56,6 +61,49 @@
   code, pre, kbd {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
+}
+
+/* Signature jpsoriano.dev Ambient Architectural Grid & Top Radial Glow */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 35%, transparent 100%);
+  pointer-events: none;
+}
+
+.bg-glow {
+  position: fixed;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(920px, 100vw);
+  height: 460px;
+  background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+  filter: blur(44px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.dp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dp-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow);
 }
 
 /* Native <dialog> scroll containment per modern web guidance */

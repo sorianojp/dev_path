@@ -17,7 +17,7 @@ export default function SampleCertificateHook() {
 
   return (
     <section className="mx-auto max-w-[82rem] px-5 py-6 sm:px-6 lg:px-8" aria-labelledby="cert-hook-heading">
-      <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-[var(--bg-elevated)] p-7 sm:p-10 lg:grid-cols-12">
+      <div className="dp-card grid grid-cols-1 items-center gap-8 rounded-[20px] p-7 sm:p-10 lg:grid-cols-12">
         {/* Left: Minimalist Hook Copy */}
         <div className="lg:col-span-5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-soft)] px-3 py-1 text-xs font-bold text-[var(--success)]">
