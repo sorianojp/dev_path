@@ -55,18 +55,6 @@ interface AdminStats {
     totalCertificates: number;
     updatedAt: string;
   }>;
-  certPayments?: Array<{
-    id: number;
-    certId: string;
-    learnerName: string;
-    courseTitle: string;
-    email: string;
-    method: string;
-    referenceNo: string;
-    amountPhp: number;
-    status: string;
-    createdAt: string;
-  }>;
 }
 
 const ADMIN_SESSION_KEY = 'devpath_admin_key_v1';
@@ -123,7 +111,6 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [accountQuery, setAccountQuery] = useState('');
   const [certQuery, setCertQuery] = useState('');
-  const [paymentsPage, setPaymentsPage] = useState(1);
   const [accountsPage, setAccountsPage] = useState(1);
   const [feedbackPage, setFeedbackPage] = useState(1);
   const [certsPage, setCertsPage] = useState(1);
@@ -331,109 +318,6 @@ export default function AdminDashboard() {
           </p>
           <p className="mt-1 text-xs text-[var(--text-muted)]">Via /api/run compiler</p>
         </div>
-      </div>
-
-      {/* Pending & Recent Certificate Payments (₱49 GCash / Maya) */}
-      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-extrabold text-[var(--text)]">
-            Certificate Payments · ₱49 GCash / Maya ({stats.certPayments?.length ?? 0})
-          </h2>
-          {(stats.certPayments?.filter((p) => p.status === 'pending').length ?? 0) > 0 && (
-            <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-bold text-amber-600 dark:text-amber-400">
-              {stats.certPayments?.filter((p) => p.status === 'pending').length} pending approval
-            </span>
-          )}
-        </div>
-        {!stats.certPayments || stats.certPayments.length === 0 ? (
-          <p className="mt-4 text-sm text-[var(--text-muted)]">No GCash/Maya payment proofs submitted yet.</p>
-        ) : (
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase text-[var(--text-subtle)]">
-                <tr>
-                  <th className="pb-3 pr-4">Learner</th>
-                  <th className="pb-3 pr-4">Track / Cert ID</th>
-                  <th className="pb-3 pr-4">Method &amp; Ref #</th>
-                  <th className="pb-3 pr-4">Status</th>
-                  <th className="pb-3 pr-4">Submitted</th>
-                  <th className="pb-3">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border)]">
-                {stats.certPayments
-                  .slice((paymentsPage - 1) * PAGE_SIZE, paymentsPage * PAGE_SIZE)
-                  .map((p) => (
-                  <tr key={p.id}>
-                    <td className="py-3 pr-4">
-                      <div className="font-semibold text-[var(--text)]">{p.learnerName}</div>
-                      {p.email && <div className="font-mono text-xs text-[var(--text-muted)]">{p.email}</div>}
-                    </td>
-                    <td className="py-3 pr-4">
-                      <div className="font-medium text-[var(--text)]">{p.courseTitle}</div>
-                      <div className="font-mono text-xs text-[var(--text-muted)]">{p.certId}</div>
-                    </td>
-                    <td className="py-3 pr-4">
-                      <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-bold uppercase text-[var(--accent)]">
-                        {p.method}
-                      </span>{' '}
-                      <span className="font-mono text-xs font-bold text-[var(--text)]">{p.referenceNo}</span>
-                    </td>
-                    <td className="py-3 pr-4 text-xs font-bold uppercase">
-                      {p.status === 'approved' ? (
-                        <span className="text-[var(--success)]">Approved</span>
-                      ) : p.status === 'rejected' ? (
-                        <span className="text-rose-500">Rejected</span>
-                      ) : (
-                        <span className="text-amber-600 dark:text-amber-400">Pending</span>
-                      )}
-                    </td>
-                    <td className="py-3 pr-4 font-mono text-xs text-[var(--text-muted)]">{p.createdAt}</td>
-                    <td className="py-3">
-                      {p.status === 'pending' ? (
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              await fetch(`${getApiBase()}/api/admin/payments/${p.id}/approve`, {
-                                method: 'POST',
-                                headers: { 'X-Admin-Key': adminKey },
-                              });
-                              void loadStats(adminKey);
-                            }}
-                            className="rounded-xl bg-[var(--success)] px-3 py-1.5 text-xs font-bold text-white hover:opacity-90"
-                          >
-                            Approve &amp; Unlock
-                          </button>
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              await fetch(`${getApiBase()}/api/admin/payments/${p.id}/reject`, {
-                                method: 'POST',
-                                headers: { 'X-Admin-Key': adminKey },
-                              });
-                              void loadStats(adminKey);
-                            }}
-                            className="rounded-xl bg-[var(--bg-muted)] px-3 py-1.5 text-xs font-semibold text-rose-500 hover:opacity-85"
-                          >
-                            Reject
-                          </button>
-                        </div>
-                      ) : (
-                        <span className="text-xs text-[var(--text-subtle)]">Done</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <Pager
-              page={paymentsPage}
-              totalItems={stats.certPayments.length}
-              onChange={setPaymentsPage}
-            />
-          </div>
-        )}
       </div>
 
       {/* 14-Day Traffic Bar Chart */}

@@ -15,53 +15,6 @@ export interface CloudSession {
   };
 }
 
-export interface ProCheckoutConfig {
-  enabled: boolean;
-  certEnabled?: boolean;
-  certUrl?: string;
-  certPricePhp?: number;
-  gcashNumber?: string;
-  gcashName?: string;
-  gcashQrUrl?: string;
-  mayaNumber?: string;
-  mayaQrUrl?: string;
-  monthlyUrl: string;
-  yearlyUrl: string;
-  lifetimeUrl: string;
-}
-
-export async function fetchProConfig(): Promise<ProCheckoutConfig> {
-  try {
-    const res = await fetch(`${getApiBase()}/api/pro/config`);
-    if (!res.ok) return { enabled: false, certEnabled: true, certUrl: '', certPricePhp: 49, monthlyUrl: '', yearlyUrl: '', lifetimeUrl: '' };
-    return (await res.json()) as ProCheckoutConfig;
-  } catch {
-    return { enabled: false, certEnabled: true, certUrl: '', certPricePhp: 49, monthlyUrl: '', yearlyUrl: '', lifetimeUrl: '' };
-  }
-}
-
-export async function submitCertificatePaymentProof(payload: {
-  certId: string;
-  learnerName: string;
-  courseTitle: string;
-  email?: string;
-  method: 'gcash' | 'maya';
-  referenceNo: string;
-}): Promise<{ ok: boolean; error?: string }> {
-  try {
-    const res = await fetch(`${getApiBase()}/api/certificates/payment-proof`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const data = (await res.json()) as { ok?: boolean; error?: string };
-    if (!res.ok) return { ok: false, error: data.error || 'Could not submit payment proof.' };
-    return { ok: true };
-  } catch {
-    return { ok: false, error: 'Network error. Please try again.' };
-  }
-}
-
 export async function fetchCurrentUser(
   token: string
 ): Promise<CloudSession['user'] | null> {
@@ -85,8 +38,6 @@ export interface VerifiedCertificate {
   score: number;
   total: number;
   issuedAt: string;
-  isPaid?: boolean;
-  paymentStatus?: 'paid' | 'pending' | 'rejected' | 'none';
 }
 
 export function getApiBase(): string {
