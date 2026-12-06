@@ -112,7 +112,7 @@ const jsonLd = {
     </header>
 
     {course.data.outcomes.length > 0 && (
-      <section class="mt-8 rounded-3xl bg-[var(--bg-elevated)] p-7">
+      <section class="dp-card mt-8 rounded-2xl p-6 sm:p-7">
         <h2 class="text-lg font-bold text-[var(--text)]">What you'll build & master</h2>
         <ul class="mt-4 grid grid-cols-1 gap-3 text-sm text-[var(--text-muted)] sm:grid-cols-2">
           {course.data.outcomes.map((item) => (
@@ -132,7 +132,7 @@ const jsonLd = {
 
       <div class="mt-6 space-y-6">
         {modules.map((mod, mIdx) => (
-          <div class="overflow-hidden rounded-3xl bg-[var(--bg-elevated)]">
+          <div class="dp-card overflow-hidden rounded-2xl">
             <div class="px-6 pt-5 pb-3">
               <span class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
                 Module {mIdx + 1}

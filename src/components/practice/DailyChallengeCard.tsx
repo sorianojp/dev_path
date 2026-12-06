@@ -22,7 +22,7 @@ export default function DailyChallengeCard() {
 
   return (
     <section className="mx-auto max-w-[82rem] px-5 pt-2 pb-6 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[var(--bg-elevated)] p-6 sm:p-7">
+      <div className="dp-card flex flex-wrap items-center justify-between gap-6 rounded-2xl p-6">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold text-[var(--accent)]">

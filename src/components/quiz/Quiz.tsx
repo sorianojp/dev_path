@@ -34,7 +34,7 @@ export default function Quiz({ title = 'Check Your Understanding', questions }: 
   };
 
   return (
-    <section className="not-prose my-10 rounded-3xl bg-[var(--bg-elevated)] p-6">
+    <section className="dp-card not-prose my-10 rounded-2xl p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <HelpCircle className="h-5 w-5 text-[var(--accent)]" />

@@ -46,7 +46,7 @@ export default function LessonStudyTools({ lessonKey, lessonTitle, courseTitle, 
   };
 
   return (
-    <div className="rounded-3xl bg-[var(--bg-elevated)] p-5">
+    <div className="dp-card rounded-2xl p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-subtle)]">
           <StickyNote className="h-4 w-4 text-[var(--accent)]" />

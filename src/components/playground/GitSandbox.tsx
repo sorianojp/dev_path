@@ -112,7 +112,7 @@ export default function GitSandbox({
   };
 
   return (
-    <div className="not-prose my-8 overflow-hidden rounded-3xl bg-[var(--bg-elevated)]">
+    <div className="not-prose my-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5">
         <div className="flex items-center gap-2.5">
           <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-[11px] font-bold uppercase text-white">

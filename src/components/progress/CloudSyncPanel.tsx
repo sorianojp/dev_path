@@ -203,7 +203,7 @@ export default function CloudSyncPanel() {
   if (session) {
     return (
       <div className="space-y-4">
-        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <div className="dp-card rounded-2xl p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--success-soft)] text-[var(--success)]">
@@ -367,7 +367,7 @@ export default function CloudSyncPanel() {
   }
 
   return (
-    <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+    <div className="dp-card rounded-2xl p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">

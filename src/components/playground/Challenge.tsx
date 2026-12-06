@@ -226,7 +226,7 @@ export default function Challenge({
   const allPassed = Boolean(results && results.length === tests.length && passedCount === tests.length);
 
   return (
-    <section className="not-prose my-10 overflow-hidden rounded-3xl bg-[var(--bg-elevated)]">
+    <section className="not-prose my-10 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] shadow-sm">
       {/* Header */}
       <div className="bg-[var(--accent-soft)] px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-2">

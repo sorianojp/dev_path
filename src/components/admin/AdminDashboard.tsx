@@ -288,7 +288,7 @@ export default function AdminDashboard() {
 
   if (!stats) {
     return (
-      <div className="mx-auto max-w-md rounded-3xl bg-[var(--bg-elevated)] p-8">
+      <div className="dp-card mx-auto max-w-md rounded-2xl p-8">
         <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
           <KeyRound className="h-6 w-6" />
         </div>
@@ -334,7 +334,7 @@ export default function AdminDashboard() {
             type="button"
             onClick={() => void loadStats(adminKey)}
             disabled={loading}
-            className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] transition hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2 text-sm font-semibold text-[var(--text)] transition hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -352,7 +352,7 @@ export default function AdminDashboard() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <div className="dp-card rounded-2xl p-6">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-subtle)]">
             <Eye className="h-4 w-4 text-[var(--accent)]" />
             Page Views
@@ -365,7 +365,7 @@ export default function AdminDashboard() {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <div className="dp-card rounded-2xl p-6">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-subtle)]">
             <Users className="h-4 w-4 text-[var(--accent)]" />
             Cloud Sync Accounts
@@ -376,7 +376,7 @@ export default function AdminDashboard() {
           <p className="mt-1 text-xs text-[var(--text-muted)]">Registered learners</p>
         </div>
 
-        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <div className="dp-card rounded-2xl p-6">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-subtle)]">
             <Award className="h-4 w-4 text-[var(--success)]" />
             Certificates Issued
@@ -389,7 +389,7 @@ export default function AdminDashboard() {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <div className="dp-card rounded-2xl p-6">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--text-subtle)]">
             <Terminal className="h-4 w-4 text-[var(--accent)]" />
             Live Code Runs
@@ -402,7 +402,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Pending & Recent Certificate Payments (₱49 GCash / Maya) */}
-      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+      <div className="dp-card rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-base font-extrabold text-[var(--text)]">
             Certificate Payments · ₱49 GCash / Maya ({stats.certPayments?.length ?? 0})
@@ -514,7 +514,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* 14-Day Traffic Bar Chart */}
-      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+      <div className="dp-card rounded-2xl p-6">
         <h2 className="text-base font-extrabold text-[var(--text)]">Page Views (Last 14 Days)</h2>
         <div className="mt-6 flex h-44 items-end gap-2">
           {stats.viewsByDay.map((d) => {
@@ -539,7 +539,7 @@ export default function AdminDashboard() {
 
       {/* Popular Tracks + Compiler Breakdown */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <div className="dp-card rounded-2xl p-6">
           <h2 className="text-base font-extrabold text-[var(--text)]">Most Popular Tracks</h2>
           {stats.topCourses.length === 0 ? (
             <p className="mt-4 text-sm text-[var(--text-muted)]">No course views logged yet.</p>
@@ -560,7 +560,7 @@ export default function AdminDashboard() {
           )}
         </div>
 
-        <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <div className="dp-card rounded-2xl p-6">
           <h2 className="text-base font-extrabold text-[var(--text)]">Live Compiler Usage</h2>
           {stats.runnerBreakdown.length === 0 ? (
             <p className="mt-4 text-sm text-[var(--text-muted)]">No live code runs logged yet.</p>
@@ -583,7 +583,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Store Orders (GCash / Maya) */}
-      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+      <div className="dp-card rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-base font-extrabold text-[var(--text)]">
             DevPath Store Orders ({storeOrders.length})
@@ -676,7 +676,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Registered Learner Accounts */}
-      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+      <div className="dp-card rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-base font-extrabold text-[var(--text)]">
             Registered Accounts ({stats.accounts?.length ?? 0})
@@ -786,7 +786,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Recent Feedback & Track Requests */}
-      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+      <div className="dp-card rounded-2xl p-6">
         <h2 className="text-base font-extrabold text-[var(--text)]">
           Learner Feedback &amp; Track Requests ({stats.recentFeedback?.length ?? 0})
         </h2>
@@ -824,7 +824,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Verified Certificates */}
-      <div className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+      <div className="dp-card rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-base font-extrabold text-[var(--text)]">
             Verified Certificates ({stats.recentCertificates.length})

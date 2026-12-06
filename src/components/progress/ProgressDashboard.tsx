@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Award, Bookmark, BookOpen, CheckCircle2, Crown, Download, FileText, Flame, Printer, ShieldCheck, StickyNote, Trash2 } from 'lucide-react';
+import { ArrowRight, Award, Bookmark, BookOpen, CheckCircle2, Download, Flame, Printer, ShieldCheck, StickyNote, Trash2 } from 'lucide-react';
 import CloudSyncPanel from '@/components/progress/CloudSyncPanel';
 import { getCloudSession } from '@/lib/cloudSync';
 import {
@@ -147,7 +147,7 @@ export default function ProgressDashboard({ courses }: Props) {
           </button>
         </div>
         {earnedCertificates.length === 0 ? (
-          <div className="mt-4 rounded-3xl bg-[var(--bg-elevated)] p-6 text-sm text-[var(--text-muted)]">
+          <div className="dp-card mt-4 rounded-2xl p-6 text-sm text-[var(--text-muted)]">
             No certificates earned yet. Pass any course&apos;s Final Exam with <strong>80% or higher</strong> to unlock your free downloadable PNG/SVG/PDF certificate!
           </div>
         ) : (

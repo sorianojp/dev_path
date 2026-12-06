@@ -96,24 +96,24 @@ export default function MockInterview({ roles }: Props) {
         {roles.map((role) => (
           <div
             key={role.id}
-            className="flex flex-col justify-between rounded-3xl bg-[var(--bg-elevated)] p-7 transition hover:-translate-y-0.5"
+            className="dp-card flex flex-col justify-between rounded-2xl p-6"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]">
                   <Briefcase className="h-5 w-5" />
                 </span>
-                <span className="rounded-full bg-[var(--bg-muted)] px-3 py-1 text-xs font-semibold text-[var(--text-muted)]">
+                <span className="rounded-full border border-[var(--border)] bg-[var(--bg-muted)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--text-muted)]">
                   {Math.min(QUESTION_COUNT, role.pool.length)} questions · 20 min
                 </span>
               </div>
-              <h2 className="mt-4 text-xl font-extrabold text-[var(--text)]">{role.title}</h2>
-              <p className="mt-2 text-sm text-[var(--text-muted)]">{role.description}</p>
+              <h2 className="mt-4 text-xl font-extrabold tracking-tight text-[var(--text)]">{role.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{role.description}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {role.topics.map((t) => (
                   <span
                     key={t}
-                    className="rounded-lg bg-[var(--bg-muted)] px-2.5 py-1 text-xs font-semibold text-[var(--text-muted)]"
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg-muted)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-muted)]"
                   >
                     {t}
                   </span>
@@ -124,7 +124,7 @@ export default function MockInterview({ roles }: Props) {
             <button
               type="button"
               onClick={() => startRole(role)}
-              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-strong)]"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--accent-strong)]"
             >
               <Play className="h-4 w-4" />
               <span>Start Timed Mock Interview</span>
@@ -168,7 +168,7 @@ export default function MockInterview({ roles }: Props) {
   return (
     <div className="space-y-8">
       {/* Top Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[var(--bg-elevated)] p-6">
+      <div className="dp-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
         <div>
           <button
             type="button"
@@ -212,7 +212,7 @@ export default function MockInterview({ roles }: Props) {
 
       {/* Topic Readiness Breakdown (after submit) */}
       {submitted && (
-        <section className="rounded-3xl bg-[var(--bg-elevated)] p-7">
+        <section className="dp-card rounded-2xl p-6 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${readinessLabel.bg} ${readinessLabel.color}`}>
@@ -276,7 +276,7 @@ export default function MockInterview({ roles }: Props) {
           const picked = answers[qIdx];
           const isRight = picked === q.answer;
           return (
-            <div key={qIdx} className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+            <div key={qIdx} className="dp-card rounded-2xl p-6">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span className="rounded-full bg-[var(--bg-muted)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--text-muted)]">
                   {q.topicLabel}
@@ -337,7 +337,7 @@ export default function MockInterview({ roles }: Props) {
       </div>
 
       {!submitted && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[var(--bg-elevated)] p-6">
+        <div className="dp-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
           <p className="text-xs text-[var(--text-muted)]">
             {answeredCount < questions.length
               ? `Answered ${answeredCount} of ${questions.length} questions. You can submit anytime or complete all questions.`

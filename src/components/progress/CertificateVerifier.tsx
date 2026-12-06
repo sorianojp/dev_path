@@ -52,12 +52,12 @@ export default function CertificateVerifier() {
           value={certId}
           onChange={(e) => setCertId(e.target.value)}
           placeholder="Enter Certificate ID (e.g. DP-JAVA-8K2P9Q)"
-          className="min-h-12 flex-1 rounded-2xl bg-[var(--bg-elevated)] px-5 py-3 font-mono text-sm text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--accent)]"
+          className="min-h-12 flex-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-3 font-mono text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20"
         />
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-strong)] disabled:opacity-60"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--accent-strong)] disabled:opacity-60"
         >
           <Search className="h-4 w-4" />
           <span>{loading ? 'Verifying...' : 'Verify Certificate'}</span>
@@ -65,7 +65,7 @@ export default function CertificateVerifier() {
       </form>
 
       {result && (
-        <div className="rounded-3xl bg-[var(--bg-elevated)] p-8">
+        <div className="dp-card rounded-2xl p-6 sm:p-8">
           <div className="inline-flex items-center gap-2 rounded-full bg-[var(--success-soft)] px-3.5 py-1.5 text-xs font-bold text-[var(--success)]">
             <CheckCircle2 className="h-4 w-4" />
             <span>Authentic DevPath Certificate</span>
@@ -121,7 +121,7 @@ export default function CertificateVerifier() {
       )}
 
       {notFound && (
-        <div className="flex items-start gap-3 rounded-3xl bg-rose-500/10 p-6 text-rose-700 dark:text-rose-300">
+        <div className="flex items-start gap-3 rounded-2xl border border-rose-500/25 bg-rose-500/10 p-6 text-rose-700 dark:text-rose-300">
           <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" />
           <div>
             <p className="text-sm font-bold">Certificate Not Found</p>

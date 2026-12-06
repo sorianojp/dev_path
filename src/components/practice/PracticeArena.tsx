@@ -484,7 +484,7 @@ export default function PracticeArena() {
             )}
           </div>
 
-          <div className="overflow-hidden rounded-3xl bg-[var(--bg-elevated)] shadow-sm">
+          <div className="dp-card overflow-hidden rounded-2xl">
             <div className="flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-muted)] px-4 py-2.5">
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Solution Editor

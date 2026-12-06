@@ -206,7 +206,7 @@ const siteJsonLd = {
               'min-h-10 rounded-full px-4 py-2 text-xs font-semibold transition',
               idx === 0
                 ? 'bg-[var(--accent)] text-white shadow-sm'
-                : 'bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text)]',
+                : 'border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]',
             ]}
           >
             {cat.label}
@@ -433,7 +433,7 @@ btn.addEventListener('click', () => {
           {references.slice(0, 6).map((ref) => (
             <a
               href={`/reference/${ref.id.replace(/\.mdx$/, '')}`}
-              class="flex items-start gap-3.5 rounded-2xl bg-[var(--bg-elevated)] p-5 transition hover:-translate-y-0.5"
+              class="dp-card flex items-start gap-3.5 rounded-2xl p-5"
             >
               <TrackIcon track={ref.data.category} size="sm" />
               <div class="min-w-0">
@@ -459,7 +459,7 @@ btn.addEventListener('click', () => {
         homeCatBtns.forEach((b) => {
           b.className = b === btn
             ? 'min-h-10 rounded-full px-4 py-2 text-xs font-semibold transition bg-[var(--accent)] text-white shadow-sm'
-            : 'min-h-10 rounded-full px-4 py-2 text-xs font-semibold transition bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text)]';
+            : 'min-h-10 rounded-full border border-[var(--border)] bg-[var(--bg-card)] px-4 py-2 text-xs font-semibold text-[var(--text-muted)] transition hover:border-[var(--border-strong)] hover:text-[var(--text)]';
         });
         homeCards.forEach((card) => {
           card.classList.toggle('hidden', cat !== 'all' && card.dataset.category !== cat);

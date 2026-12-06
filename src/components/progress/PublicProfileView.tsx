@@ -72,12 +72,12 @@ export default function PublicProfileView() {
           value={handleInput}
           onChange={(e) => setHandleInput(e.target.value)}
           placeholder="Enter learner handle (e.g. jp-dev)"
-          className="min-h-12 flex-1 rounded-2xl bg-[var(--bg-elevated)] px-5 py-3 text-sm text-[var(--text)] outline-none focus:ring-2 focus:ring-[var(--accent)]"
+          className="min-h-12 flex-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/20"
         />
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--accent-strong)] disabled:opacity-60"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--accent-strong)] disabled:opacity-60"
         >
           <Search className="h-4 w-4" />
           <span>{loading ? 'Loading...' : 'View Portfolio'}</span>
@@ -87,7 +87,7 @@ export default function PublicProfileView() {
       {profile && (
         <div className="space-y-6">
           {/* Header Card */}
-          <section className="rounded-3xl bg-[var(--bg-elevated)] p-8">
+          <section className="dp-card rounded-2xl p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-5">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent)] text-xl font-black text-white">
                 {initials}
@@ -175,7 +175,7 @@ export default function PublicProfileView() {
           </section>
 
           {/* Verified Certificates */}
-          <section className="rounded-3xl bg-[var(--bg-elevated)] p-7">
+          <section className="dp-card rounded-2xl p-6 sm:p-7">
             <h3 className="text-lg font-extrabold text-[var(--text)]">
               Verified Certificates ({profile.certificates.length})
             </h3>
@@ -220,7 +220,7 @@ export default function PublicProfileView() {
 
           {/* Active Tracks */}
           {Object.keys(profile.coursesProgress).length > 0 && (
-            <section className="rounded-3xl bg-[var(--bg-elevated)] p-7">
+            <section className="dp-card rounded-2xl p-6 sm:p-7">
               <h3 className="text-lg font-extrabold text-[var(--text)]">Tracks In Progress & Completed</h3>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {Object.entries(profile.coursesProgress)
@@ -244,7 +244,7 @@ export default function PublicProfileView() {
       )}
 
       {notFound && (
-        <div className="flex items-start gap-3 rounded-3xl bg-[var(--bg-elevated)] p-7">
+        <div className="dp-card flex items-start gap-3 rounded-2xl p-6 sm:p-7">
           <UserX className="mt-0.5 h-5 w-5 shrink-0 text-[var(--text-subtle)]" />
           <div>
             <p className="text-sm font-bold text-[var(--text)]">Learner Profile Not Found</p>

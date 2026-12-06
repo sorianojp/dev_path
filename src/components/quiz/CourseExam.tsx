@@ -447,7 +447,7 @@ export default function CourseExam({
     const pct = lessons.length > 0 ? Math.round((completedLessonsCount / lessons.length) * 100) : 0;
     const nextLesson = remainingLessons[0];
     return (
-      <div className="rounded-3xl bg-[var(--bg-elevated)] p-8">
+      <div className="dp-card rounded-2xl p-6 sm:p-8">
         <div className="flex items-start gap-4">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--warning-soft)] text-[var(--warning)]">
             <Lock className="h-6 w-6" />
@@ -516,7 +516,7 @@ export default function CourseExam({
     <div className="space-y-10">
       {/* Certificate Unlocked Panel */}
       {isUnlocked && (
-        <section className="rounded-3xl bg-[var(--success-soft)] p-6 sm:p-8">
+        <section className="rounded-2xl border border-[var(--success)]/30 bg-[var(--success-soft)] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--success)] text-white">
@@ -782,7 +782,7 @@ export default function CourseExam({
       )}
 
       {/* Exam Progress Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[var(--bg-elevated)] p-6">
+      <div className="dp-card flex flex-wrap items-center justify-between gap-4 rounded-2xl p-6">
         <div>
           <p className="text-sm font-bold text-[var(--text)]">
             {submitted
@@ -826,7 +826,7 @@ export default function CourseExam({
           const isRight = picked === q.answer;
 
           return (
-            <div key={qIdx} className="rounded-3xl bg-[var(--bg-elevated)] p-6">
+            <div key={qIdx} className="dp-card rounded-2xl p-6">
               <p className="text-sm font-bold text-[var(--text)]">
                 {qIdx + 1}. {q.question}
               </p>

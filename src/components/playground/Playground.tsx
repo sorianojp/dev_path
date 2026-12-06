@@ -220,7 +220,7 @@ export default function Playground({
   );
 
   return (
-    <div className="not-prose my-8 overflow-hidden rounded-3xl bg-[var(--bg-elevated)]">
+    <div className="not-prose my-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] shadow-sm">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-elevated)] px-4 py-3">
         <div className="flex items-center gap-3">

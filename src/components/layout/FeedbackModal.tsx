@@ -68,7 +68,7 @@ export default function FeedbackModal() {
             if (e.target === e.currentTarget) setOpen(false);
           }}
         >
-          <div className="w-full max-w-lg rounded-3xl bg-[var(--bg-elevated)] p-6 text-[var(--text)] shadow-2xl sm:p-7">
+          <div className="w-full max-w-lg rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 text-[var(--text)] shadow-2xl sm:p-7">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h2 id="feedback-modal-title" className="text-lg font-extrabold text-[var(--text)]">

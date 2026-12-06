@@ -66,7 +66,7 @@ export default function Exercise({
   const parts = template.split(/(\{\{\d+\}\})/g);
 
   return (
-    <section className="not-prose my-8 rounded-3xl bg-[var(--bg-elevated)] p-6">
+    <section className="dp-card not-prose my-8 rounded-2xl p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Code2 className="h-4 w-4 text-[var(--accent)]" />
