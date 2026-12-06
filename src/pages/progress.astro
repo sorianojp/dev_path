@@ -29,13 +29,16 @@ const summaries = await Promise.all(
   title="My Progress & Certificates"
   description="Track your completed lessons, exam scores, and download your earned DevPath certificates."
 >
-  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-    <header class="mb-10">
-      <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+  <div class="mx-auto max-w-[1140px] px-4 py-12 sm:px-6 lg:px-8">
+    <header class="mb-10 max-w-2xl">
+      <div class="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+        Learner Dashboard · {courses.length} Tracks
+      </div>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
         My Learning &amp; Certificates
       </h1>
-      <p class="mt-2 text-base text-[var(--text-muted)]">
-        View your progress across every track and download your free completion certificates, no account required.
+      <p class="mt-2.5 text-base leading-relaxed text-[var(--text-muted)]">
+        Track completed lessons, exam scores, bookmarks, and verified completion certificates across all {courses.length} tracks.
       </p>
     </header>
 

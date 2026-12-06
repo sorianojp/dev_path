@@ -8,29 +8,38 @@ import { getAllCoursesSorted, getCourseLessons, getLessonKey, getLessonSlug } fr
 const CATEGORY_MAP: Record<string, string> = {
   HTML: 'web',
   CSS: 'web',
+  'Tailwind CSS': 'web',
   JavaScript: 'web',
   TypeScript: 'web',
   React: 'web',
   'Next.js': 'web',
+  'Vue & Nuxt': 'web',
+  Flutter: 'web',
+  'Kotlin & Android': 'web',
   SQL: 'backend',
+  PostgreSQL: 'backend',
   PHP: 'backend',
+  Laravel: 'backend',
   Python: 'backend',
   'Node.js': 'backend',
+  Go: 'backend',
+  'AI Engineering': 'backend',
+  'Data Science & ML': 'backend',
   OOP: 'systems',
   C: 'systems',
   'C++': 'systems',
   Java: 'systems',
   'C#': 'systems',
+  Rust: 'systems',
   Git: 'devops',
   Linux: 'devops',
   Docker: 'devops',
+  Kubernetes: 'devops',
+  'Cloud & DevOps': 'devops',
+  Cybersecurity: 'devops',
+  'QA & Testing': 'devops',
   DSA: 'cs',
-  Go: 'backend',
-  PostgreSQL: 'backend',
   'System Design': 'cs',
-  'AI Engineering': 'backend',
-  Flutter: 'web',
-  Rust: 'systems',
 };
 
 const CATEGORIES = [
@@ -78,12 +87,15 @@ const catalogJsonLd = {
   description={`Explore all ${courses.length} free interactive software engineering courses on DevPath.`}
   jsonLd={catalogJsonLd}
 >
-  <div class="mx-auto max-w-[82rem] px-5 py-12 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-[1140px] px-4 py-12 sm:px-6 lg:px-8">
     <header class="mb-8 max-w-2xl">
-      <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+      <div class="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+        {courses.length} Free Tracks · Interactive Curriculum
+      </div>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
         Free Courses
       </h1>
-      <p class="mt-2 text-base text-[var(--text-muted)]">
+      <p class="mt-2.5 text-base leading-relaxed text-[var(--text-muted)]">
         Structured, hands-on courses with interactive code playgrounds, quizzes, and verifiable certificates.
       </p>
     </header>
@@ -98,10 +110,10 @@ const catalogJsonLd = {
             type="button"
             data-cat-btn={cat.id}
             class:list={[
-              'min-h-10 rounded-full px-4 py-2 text-xs font-semibold transition',
+              'min-h-9 rounded-xl border px-3.5 py-2 text-xs font-semibold transition',
               idx === 0
-                ? 'bg-[var(--accent)] text-white shadow-sm'
-                : 'bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text)]',
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
+                : 'border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]',
             ]}
           >
             {cat.label}
@@ -109,15 +121,15 @@ const catalogJsonLd = {
         ))}
       </div>
 
-      <div class="flex items-center gap-1 rounded-2xl bg-[var(--bg-muted)] p-1" role="group" aria-label="Filter by difficulty">
-        {['all', 'Beginner', 'Intermediate'].map((lvl, idx) => (
+      <div class="flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--bg-muted)] p-1" role="group" aria-label="Filter by difficulty">
+        {['all', 'Beginner', 'Intermediate', 'Advanced'].map((lvl, idx) => (
           <button
             type="button"
             data-lvl-btn={lvl}
             class:list={[
-              'min-h-9 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition',
+              'min-h-8 rounded-lg px-3 py-1.5 text-xs font-semibold transition',
               idx === 0
-                ? 'bg-[var(--bg-elevated)] text-[var(--text)] shadow-xs'
+                ? 'bg-[var(--bg-card)] text-[var(--text)] shadow-xs'
                 : 'text-[var(--text-muted)] hover:text-[var(--text)]',
             ]}
           >
@@ -127,32 +139,28 @@ const catalogJsonLd = {
       </div>
     </div>
 
-    <div id="courses-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div id="courses-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
       {courseCards.map(({ course, category, lessonRefs }) => (
         <article
           data-course-card
           data-category={category}
           data-difficulty={course.data.difficulty}
-          class="flex flex-col justify-between rounded-3xl bg-[var(--bg-elevated)] p-7 transition hover:-translate-y-0.5"
+          class="dp-card flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-0.5"
         >
           <div>
             <div class="flex items-start justify-between gap-3">
               <TrackIcon track={course.data.track} size="md" />
-              <span class="inline-flex items-center gap-1 rounded-full bg-[var(--bg-muted)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)]">
-                <svg class="h-3.5 w-3.5 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
+              <span class="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-muted)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-muted)]">
                 {course.data.difficulty} · ~{course.data.estimatedHours}h
               </span>
             </div>
 
-            <h2 class="mt-4 text-xl font-bold text-[var(--text)]">
+            <h2 class="mt-4 text-lg font-extrabold tracking-tight text-[var(--text)]">
               <a href={`/courses/${course.data.slug}`} class="hover:text-[var(--accent)]">
                 {course.data.title}
               </a>
             </h2>
-            <p class="mt-2 text-sm text-[var(--text-muted)]">{course.data.description}</p>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{course.data.description}</p>
           </div>
 
           <CourseCardFooter
@@ -165,7 +173,7 @@ const catalogJsonLd = {
       ))}
     </div>
 
-    <p id="courses-empty" class="mt-8 hidden rounded-3xl bg-[var(--bg-elevated)] p-8 text-center text-sm text-[var(--text-muted)]">
+    <p id="courses-empty" class="dp-card mt-8 hidden rounded-2xl p-8 text-center text-sm text-[var(--text-muted)]">
       No courses match that category and difficulty combination. Try switching to "All Levels".
     </p>
   </div>
@@ -197,8 +205,8 @@ const catalogJsonLd = {
         catButtons.forEach((b) => {
           const isAct = b === btn;
           b.className = isAct
-            ? 'min-h-10 rounded-full px-4 py-2 text-xs font-semibold transition bg-[var(--accent)] text-white shadow-sm'
-            : 'min-h-10 rounded-full px-4 py-2 text-xs font-semibold transition bg-[var(--bg-elevated)] text-[var(--text-muted)] hover:text-[var(--text)]';
+            ? 'min-h-9 rounded-xl border px-3.5 py-2 text-xs font-semibold transition border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
+            : 'min-h-9 rounded-xl border px-3.5 py-2 text-xs font-semibold transition border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text)]';
         });
         applyFilters();
       });
@@ -210,8 +218,8 @@ const catalogJsonLd = {
         lvlButtons.forEach((b) => {
           const isAct = b === btn;
           b.className = isAct
-            ? 'min-h-9 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition bg-[var(--bg-elevated)] text-[var(--text)] shadow-xs'
-            : 'min-h-9 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition text-[var(--text-muted)] hover:text-[var(--text)]';
+            ? 'min-h-8 rounded-lg px-3 py-1.5 text-xs font-semibold transition bg-[var(--bg-card)] text-[var(--text)] shadow-xs'
+            : 'min-h-8 rounded-lg px-3 py-1.5 text-xs font-semibold transition text-[var(--text-muted)] hover:text-[var(--text)]';
         });
         applyFilters();
       });

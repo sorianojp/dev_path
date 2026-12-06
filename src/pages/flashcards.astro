@@ -22,15 +22,15 @@ const totalCards = tracks.reduce((sum, t) => sum + t.cards.length, 0);
   title="Exam Review Flashcards"
   description={`Study ${totalCards} interactive software engineering flashcards across all ${tracks.length} DevPath tracks before taking certification exams.`}
 >
-  <div class="mx-auto max-w-[82rem] px-5 py-12 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-[1140px] px-4 py-12 sm:px-6 lg:px-8">
     <header class="mb-8 max-w-2xl">
-      <p class="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-        Quick Mobile Study Mode
-      </p>
-      <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+      <div class="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+        {totalCards} Review Cards · {tracks.length} Tracks
+      </div>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
         Exam Review Flashcards
       </h1>
-      <p class="mt-2 text-base text-[var(--text-muted)]">
+      <p class="mt-2.5 text-base leading-relaxed text-[var(--text-muted)]">
         Flip through {totalCards} engineering review cards across all {tracks.length} tracks. Use Spacebar to flip and Arrow keys to navigate.
       </p>
     </header>
