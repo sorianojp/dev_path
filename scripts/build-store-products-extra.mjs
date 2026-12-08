@@ -170,7 +170,11 @@ const portfolioIndex = `<!doctype html>
     .links a:hover { color:var(--text); }
     .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:10px; font-weight:700; font-size:14px; text-decoration:none; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); }
     .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .hero { padding:72px 0 48px; }
+    .hero { padding:64px 0 48px; display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap-reverse; }
+    .hero-copy { flex:1 1 480px; min-width:0; }
+    .avatar-wrap { position:relative; flex-shrink:0; width:172px; height:172px; }
+    .avatar { width:172px; height:172px; border-radius:999px; object-fit:cover; display:block; border:4px solid var(--card); box-shadow:0 0 0 1px var(--border), 0 18px 40px rgba(0,0,0,0.10); }
+    .avatar-dot { position:absolute; right:10px; bottom:10px; width:22px; height:22px; border-radius:999px; background:#10b981; border:3.5px solid var(--bg); box-shadow:0 2px 8px rgba(16,185,129,0.45); }
     .kicker { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; }
     h1 { font-size:clamp(32px,5vw,52px); line-height:1.08; letter-spacing:-0.04em; margin:14px 0; }
     .lead { font-size:17px; color:var(--muted); max-width:620px; }
@@ -201,13 +205,20 @@ const portfolioIndex = `<!doctype html>
 
   <main class="wrap">
     <div class="hero">
-      <div class="kicker">Software Engineer · Open to Remote Roles</div>
-      <h1>Building fast, reliable web &amp; AI software.</h1>
-      <p class="lead">Full-stack developer specializing in TypeScript, React, Python, and SQL. Focused on clean architecture, sub-200ms APIs, and shipping products users love.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:you@email.com">Hire / Contact Me</a>
-        <a class="btn" href="https://github.com/yourhandle" target="_blank">GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/yourhandle" target="_blank">LinkedIn</a>
+      <div class="hero-copy">
+        <div class="kicker">Software Engineer · Open to Remote Roles</div>
+        <h1>Building fast, reliable web &amp; AI software.</h1>
+        <p class="lead">Full-stack developer specializing in TypeScript, React, Python, and SQL. Focused on clean architecture, sub-200ms APIs, and shipping products users love.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:you@email.com">Hire / Contact Me</a>
+          <a class="btn" href="https://github.com/yourhandle" target="_blank">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/yourhandle" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+      <!-- Replace avatar.jpg with your own square headshot -->
+      <div class="avatar-wrap">
+        <img class="avatar" src="avatar.jpg" alt="Your Name portrait" width="172" height="172" />
+        <span class="avatar-dot" title="Open to remote roles"></span>
       </div>
     </div>
 
@@ -261,6 +272,7 @@ const portfolioIndex = `<!doctype html>
 </body>
 </html>`;
 fs.writeFileSync(path.join(p4Dir, 'index.html'), portfolioIndex, 'utf8');
+fs.copyFileSync(path.join(ROOT, 'scripts/assets/portfolio-avatar.jpg'), path.join(p4Dir, 'avatar.jpg'));
 
 const deployPdfHtml = `<!doctype html><html><head><meta charset="utf-8"><style>${makePublicationCss('Minimalist Dev Portfolio Deploy Guide')}</style></head><body>
 <div class="cover">
@@ -287,6 +299,7 @@ const deployPdfHtml = `<!doctype html><html><head><meta charset="utf-8"><style>$
   <h2>1. Customize <code>index.html</code></h2>
   <ul>
     <li>Replace <code>YourName</code>, initials <code>YN</code>, email, GitHub, and LinkedIn URLs.</li>
+    <li>Replace <code>avatar.jpg</code> with your own square portrait photo (keep the same filename).</li>
     <li>Swap the 3 project cards with your real GitHub repos and live demos.</li>
     <li>Paste your real DevPath Certificate IDs and <code>https://devpath.jpsoriano.dev/verify?id=...</code> links in the Certificates section.</li>
   </ul>
