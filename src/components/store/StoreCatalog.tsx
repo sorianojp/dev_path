@@ -666,18 +666,27 @@ export default function StoreCatalog() {
         )}
       </section>
 
-      {/* Free Promise Footer Note */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-4 text-xs text-[var(--text-muted)]">
+      {/* Free Promise & Terms Footer Note */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg-card)] px-5 py-4 text-xs text-[var(--text-muted)]">
         <span>
-          <strong className="text-[var(--text)]">100% Free Curriculum Guarantee:</strong> All 30 courses, 372 lessons, flashcards, and the 13-language playground remain completely free. Store purchases directly fund DevPath servers and new tracks.
+          <strong className="text-[var(--text)]">100% Free Curriculum Guarantee:</strong> All 34 courses, 420 lessons, flashcards, and 17 live sandboxes remain free forever. Purchases are governed by our{' '}
+          <a href="/terms" className="font-semibold text-[var(--accent)] hover:underline">Terms of Service &amp; Refund Policy</a>.
         </span>
-        <a
-          href="/contact"
-          className="inline-flex items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
-        >
-          <span>Need help?</span>
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
+        <div className="flex items-center gap-4">
+          <a
+            href="/terms"
+            className="font-semibold text-[var(--text)] hover:text-[var(--accent)] hover:underline"
+          >
+            Terms of Service
+          </a>
+          <a
+            href="/contact"
+            className="inline-flex items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
+          >
+            <span>Need help?</span>
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </div>
     </div>
   );
